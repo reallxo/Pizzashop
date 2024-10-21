@@ -1,32 +1,46 @@
 = Protokoll Gruppe 30
 
-Treffen am 21.10.2024
+Treffen am 18.10.2024
 
-Ort:      HSZ
-Beginn:   17:30
-Ende:     18:00
+Ort:      SLUB TextLab
+Beginn:   13:00
+Ende:     14:10
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-18.10.2024, 13:00 Uhr, SLUB TextLab
+22.10.2024, 18:00 Uhr, Discord
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
 - Simon Minch (Kunde)
+- Sergey Kreis (Scrum Master)
 - Khanh Nam Ha
 - Louis Jörg Großholz
 - Marius Tranitz
 - Max Schlesinger
 - Maximilian Bär
 - Oliver Fritz
-- Sergey Kreis
 
 == Bemerkungen
-- Kennenlernen der Gruppenteilnehmer und des Tutoren/Kunden
-- Vereinbarung sich jeden Mittwoch in der 4. DS mit dem Kunden zu treffen, Ort steht noch nicht fest
-- Vereinbarung sich jeden Dienstag in der 6. DS zu den Sprints zu treffen
+- der (vorläufige) Scrum Master wurde festgelegt
+- die Aufgabenstellung wurde besprochen
+- es wurde festgelegt dass die Gruppe sich für die Sprints jeden Dienstag 18 Uhr über Discord trifft
+- ich habe nicht alle Fragen mitschreiben können aber unter anderem wurden folgende Fragen gestellt:
+- Wie viele Öfen stehen zur Verfügung? -> steht noch nicht fest
+- Soll das System auch tracken welche Öfen benutzt werden? -> nicht sicher, möglicherweise mit Timer tracken
+- Was hat der Videoshop mit der Aufgabe zu tun? -> separates Projekt aber auch relevant für Abgabe, in 2. Und 3. Woche
+- Login nur mit Kundennummer und TAN? Ja -> Feststellung, dass das unpraktisch ist, Punkte 1-3 in der Aufgabenstellung können "ignoriert" werden, eigentlich nur 4. relevant
+- Soll die Seite in verschiedenen Sprachen verfügbar sein? Nur Deutsch, andere Sprachen optional
+- Wie wird überprüft, ob die Kaution zurückgegeben wurde? -> Mitarbeiter hakt es bei der Abgabe online im System ab
+- Ist die Einteilung der Aufgaben vorgegeben oder sollen wir es selbst einteilen? -> Zweiteres
+- Ist das Design und ein logischer Aufbau relevant? -> Logischer Aufbau ja, Design wäre schön aber eher zweitrangig
+- Wird angenommen, dass Lieferanten alle 15 Minuten wieder da sind? -> Ja, am besten Unterteilung in normale Mitarbeiter und Lieferanten
+- Sind Kunden vorgegeben? -> Nein, wir sollen uns Beispielkunden ausdenken, aber nur Beispiele zum Testen und Veranschaulichen da die Eröffnung ja erst in 4 Monaten ist
+- Müssen Spring Schnittstellen etc. eingebaut werden? -> Sollen eigentlich schon alle eingebaut und benutzt werden
+- Wie soll das Pair Programming zu 7. ablaufen? -> Einer soll alleine machen, keine 3er Gruppe
+- Pflichtenheft soll bis Woche 4 fertig sein
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -41,7 +55,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Erstes Treffen und entsprechend noch kein Fortschritt.
+Wir wollen/sollen uns schon mal auf die Videoshop Aufgabe vorbereiten. Die Aufgabenstellung wird erst beim nächsten Treffen angefangen. Wir müssen uns auf ein UML-Tool einigen.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
