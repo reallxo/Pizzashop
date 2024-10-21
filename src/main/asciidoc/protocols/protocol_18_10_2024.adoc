@@ -1,0 +1,54 @@
+= Protokoll Gruppe 30
+
+Treffen am 21.10.2024
+
+Ort:      HSZ
+Beginn:   17:30
+Ende:     18:00
+
+__Schriftführer:__ Marius Tranitz
+
+*Nächstes Treffen:* +
+18.10.2024, 13:00 Uhr, SLUB TextLab
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Simon Minch (Kunde)
+- Khanh Nam Ha
+- Louis Jörg Großholz
+- Marius Tranitz
+- Max Schlesinger
+- Maximilian Bär
+- Oliver Fritz
+- Sergey Kreis
+
+== Bemerkungen
+- Kennenlernen der Gruppenteilnehmer und des Tutoren/Kunden
+- Vereinbarung sich jeden Mittwoch in der 4. DS mit dem Kunden zu treffen, Ort steht noch nicht fest
+- Vereinbarung sich jeden Dienstag in der 6. DS zu den Sprints zu treffen
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|-     |-       |-      |-
+|===
+
+
+== Aktueller Stand
+Erstes Treffen und entsprechend noch kein Fortschritt.
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|-     |-     |-            |-                |-
+|===
