@@ -1,25 +1,32 @@
-= Protokoll Gruppe XX
+= Protokoll Gruppe 30
 
-Treffen am XX.XX.20XX
+Treffen am 21.10.2024
 
-Ort:      Ort des Treffens +
-Beginn:   xx:xx Uhr +
-Ende:     xx:xx Uhr
+Ort:      HSZ
+Beginn:   17:30
+Ende:     18:00
 
-__Schriftführer:__
+__Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-XX.XX.20XX, xx:xx Uhr, Ort des nächsten Treffens
+18.10.2024, 13:00 Uhr, SLUB TextLab
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
-- Teilnehmer 1
-- Teilnehmer 2
-- ...
+- Simon Minch (Kunde)
+- Khanh Nam Ha
+- Louis Jörg Großholz
+- Marius Tranitz
+- Max Schlesinger
+- Maximilian Bär
+- Oliver Fritz
+- Sergey Kreis
 
 == Bemerkungen
-Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
+- Kennenlernen der Gruppenteilnehmer und des Tutoren/Kunden
+- Vereinbarung sich jeden Mittwoch in der 4. DS mit dem Kunden zu treffen, Ort steht noch nicht fest
+- Vereinbarung sich jeden Dienstag in der 6. DS zu den Sprints zu treffen
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -29,13 +36,12 @@ Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entsch
 [option="headers"]
 |===
 |Issue |Aufgabe |Status |Bemerkung
-|…     |…       |…      |…
+|-     |-       |-      |-
 |===
 
 
 == Aktueller Stand
-Anmerkungen und Kritik zum aktuellen Stand der Software, den Diagrammen und den
-Dokumenten.
+Erstes Treffen und entsprechend noch kein Fortschritt.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -44,5 +50,5 @@ Dokumenten.
 [option="headers"]
 |===
 |Issue |Titel |Beschreibung |Verantwortlicher |Status
-|…     |…     |…            |…                |…
+|-     |-     |-            |-                |-
 |===
