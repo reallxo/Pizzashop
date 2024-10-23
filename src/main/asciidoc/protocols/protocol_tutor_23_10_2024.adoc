@@ -1,19 +1,20 @@
 = Protokoll Gruppe 30
 
-Treffen am 22.10.2024
+Treffen am 23.10.2024
 
-Ort:      Discord (online)
-Beginn:   19:00
-Ende:     20:00
+Ort:      HSZ/208
+Beginn:   13:00
+Ende:     14:00
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-23.10.2024, 13:00, HSZ/208
+29.10.2024, 19:00, Discord
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
+- Simon Minch (Kunde)
 - Sergey Kreis (Scrum Master)
 - Khanh Nam Ha
 - Louis Jörg Großholz
@@ -23,11 +24,20 @@ __Teilnehmer:__
 - Oliver Fritz
 
 == Bemerkungen
-- Festlegung der Gruppen fürs Pair Programming: Max und Maximilian, Louis und Nam, Oliver und Sergey, Marius als Springer
-- wir haben uns in das Videoshop-Projekt eingelesen und erste Eindrücke gesammelt
-- es wurden sich einige Fragen überlegt die morgen (23.10.2024) dem Kunden gestellt werden sollen, diese sind im nächsten Protokoll aufgelistet inklusive Kundenantworten
-- Einigung auf ein UML-Programm: Papyrus
-- es wurde sich etwas mit den zu verwendeten Frameworks beschäftigt
+- Folgende Fragen wurden dem Kunden gestellt:
+- Wie sollen die Daten gespeichert werden? Welche Datenbank? -> Sales Repositorien sind vorhanden und sollen mit String erweitert werden
+- Kann man nur als registrierter Kunde bestellen oder auch als Gast? -> Nur als registrierter Kunde
+- Soll man als Ersatz für die Punkte 1-3 zum Beispiel eine Bestätigungsmail verschicken oder komplett ohne Verifizierung oder ähnliches? -> Keine Bestätigung nötig
+- Soll es vorgegebene Pizzasorten geben oder nur individuell konfigurierbar? -> Paar fertige Pizzen, z.B. 5 verschiedene jeweils mit Bild
+- Nur für Desktop programmieren oder z.B. auch mobile Geräte? -> Mobil muss nicht sein
+- Muss Chef alles machen können? -> Ja, hat eigene Seite mit Personalliste, Personal ist anlegbar und entfernbar, das gleiche für Kunden, nicht nach Anwesenheit, sondern alle aufgelistet
+- Wie viele Standorte hat die Pizzeria? -> 3 Standorte
+- Soll Chef Möglichkeit haben die Ofen Anzahl zu ändern? -> Ja
+- Sollen Bestellungen stornierbar sein? -> Ja von beiden Parteien aus möglich bis zur Auslieferung
+- Ein Ofen wird frei wenn der Mitarbeiter auswählt dass er die Pizza nimmt? -> Ja
+- Brauchen wir ein Impressum? -> Nein
+- Wie stellt sich der Kunde die optimale Bestellerfahrung als Kunde vor? -> Man sieht ohne Anmeldung schon den Katalog, zur Bestellung muss man sich registrieren/einloggen, Standort wählen, Pizza zusammenklicken aus unterschiedlichem Katalog je nach Standort und Verfügbarkeit, danach kommen Salate, Getränke und ähnliches als Auswahl, Bezahlvorgang, Zahlungsmethode wählen Bar/Karte, Bestellbestätigung mit Lieferzeit
+- Wie stellt sich der Kunde die optimale Website als Mitarbeiter vor? -> Felder mit Pizza backen, liefern oder vor Ort Abholung, man kann sich die verschiedenen Bestellung in Übersicht angucken, sich selbst zum Backen zuweisen startet einen 5 Minuten Timer, ein Chef Account und mehrere Mitarbeiter Accounts
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -42,7 +52,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Beim nächsten Treffen mit dem Kunden werden einige gesammelte Fragen gestellt um Klarheit zu allen Aufgaben des anstehenden Projekts zu sammeln. Für den nächsten Sprint ist geplant mit dem Videoshop-Projekt anzufangen inklusive aller UML-Diagramme usw. sodass idealerweise schon ein großer Teil der Aufgabe fertig wird und in der Abgabewoche noch genug Zeit ist um potenzielle Fehler und andere Kleinigkeiten zu erledigen.
+Heute noch soll jeder angeben welchen Teil der Videoshop-Aufgabe er übernehmen möchte. Für den nächsten Sprint ist geplant mit dem Videoshop-Projekt anzufangen inklusive aller UML-Diagramme usw. sodass idealerweise schon ein großer Teil der Aufgabe fertig wird und in der Abgabewoche noch genug Zeit ist um potenzielle Fehler und andere Kleinigkeiten zu erledigen.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
