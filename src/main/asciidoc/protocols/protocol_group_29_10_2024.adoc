@@ -1,15 +1,15 @@
 = Protokoll Gruppe 30
 
-Treffen am 22.10.2024
+Treffen am 29.10.2024
 
 Ort:      Discord (online)
 Beginn:   19:00
-Ende:     20:00
+Ende:     20:30
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-23.10.2024, 13:00, HSZ/208
+30.10.2024, 13:00, HSZ/208
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
@@ -23,11 +23,9 @@ __Teilnehmer:__
 - Oliver Fritz
 
 == Bemerkungen
-- Festlegung der Gruppen fürs Pair Programming: Max und Maximilian, Louis und Nam, Oliver und Sergey, Marius als Springer
-- wir haben uns in das Videoshop-Projekt eingelesen und erste Eindrücke gesammelt
-- es wurden sich einige Fragen überlegt die morgen (23.10.2024) dem Kunden gestellt werden sollen, diese sind im nächsten Protokoll aufgelistet inklusive Kundenantworten
-- Einigung auf ein UML-Programm: Papyrus
-- es wurde sich etwas mit den zu verwendeten Frameworks beschäftigt
+- Besprechung zum Fortschritt der Videoshop-Aufgaben
+- Einteilung aller Aufgaben des Pflichtenheftes auf die einzelnen Gruppenmitglieder
+- Überlegung weiterer Fragen an den Tutor
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -42,7 +40,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Beim nächsten Treffen mit dem Kunden werden einige gesammelte Fragen gestellt um Klarheit zu allen Aufgaben des anstehenden Projekts zu sammeln. Für den nächsten Sprint ist geplant mit dem Videoshop-Projekt anzufangen inklusive aller UML-Diagramme usw. sodass idealerweise schon ein großer Teil der Aufgabe fertig wird und in der Abgabewoche noch genug Zeit ist um potenzielle Fehler und andere Kleinigkeiten zu erledigen.
+Die meisten Videoshop-Aufgaben sind abgeschlossen. Aufgaben für das Pflichtenheft sind verteilt und sollen bis zum Ende der Woche fertig werden. Es sind weitere Fragen aufgekommen die wir dem Tutor stellen werden.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
