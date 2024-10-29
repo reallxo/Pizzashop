@@ -6,9 +6,9 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 // See http://asciidoctor.org/docs/user-manual/#tables
 [option="headers"]
 |===
-|Woche |Max 1 |Max 2 |Sehrgay |Louis |Nam |Marius |Oliver |Meeting
-|1  |…   |…    |…    |70   |…    |…    |…    |120
-|2  |…   |…    |…    |200    |…    |…    |…    |80   
+|Woche |Max 1 |Max 2 |Sergey |Louis |Nam |Marius |Oliver |Meeting
+|1  |…   |…    |30    |70   |…    |…    |…    |120
+|2  |…   |…    |205    |200    |…    |…    |…    |80   
 |3  |…   |…    |…    |…    |…    |…    |…    |…    
 |4  |…   |…    |…    |…    |…    |…    |…    |…    
 |5  |…   |…    |…    |…    |…    |…    |…    |…    
