@@ -156,7 +156,8 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Name
 |Beschreibung
 
-|[F0010]
+[[F0010]]
+|<<F0010>>
 |v0.1
 |Authentifizierung/Anmeldung
 a|
@@ -167,7 +168,9 @@ Angabe der folgenden Informationen authentifizieren können:
 * E-Mail-Adresse
 * Passwort
 
-|[F0020]
+
+[[F0020]]
+|<<F0020>>
 |v0.1
 |Registrierung
 a|
@@ -178,37 +181,48 @@ Das System soll einem nicht authentifizierten Benutzer die Möglichkeit bieten, 
 * Lieferadress
 
 
-|[F0021]
+[[F0021]]
+|<<F0021>>
 |v0.1
 |Registrierung validieren
 a|
 Das System soll in der Lage sein, die von einem unregistrierten Benutzer angegebenen Daten zu validieren. Die Einzigartigkeit des Benutzernamens muss gewährleistet sein. Der Benutzer muss über Verstöße gegen Beschränkungen informiert werden.
 
-|[F0100]
+
+[[F0100]]
+|<<F0100>>
 |v0.1
 |Lager/Inventar
 a|
 Das System muss in der Lage sein, Daten über das Lager in einem Inventar dauerhaft zu speichern.
 
-|[F0101]
+
+[[F0101]]
+|<<F0101>>
 |v0.1
 |Lagerbestand reduzieren
 a|
 Das System muss in der Lage sein, den Bestand eines Produkts im Lager zu verringern.
 
-|[F0110]
+
+[[F0110]]
+|<<F0110>>
 |v0.1
 |Katalog ansehen
 a|
 Das System muss einem Benutzer die Möglichkeit geben, den Inhalt des Katalogs einzusehen.
 
-|[F0200]
+
+[[F0200]]
+|<<F0200>>
 |v0.1
 |Warenkorb
 a|
 Das System stellt jedem registrierten und authentifizierten Nutzer einen Warenkorb zur Verfügung, in dem er ausgewählte Produkte vorübergehend speichern kann.
 
-|[F0201]
+
+[[F0201]]
+|<<F0201>>
 |v0.1
 |Produkt zum Warenkorb hinzufügen
 a|
@@ -216,7 +230,9 @@ Das System bietet einem registrierten und authentifizierten Benutzer die Möglic
 
 Nichtauthentifizierte Benutzer werden aufgefordert, sich zu authentifizieren, um ihren Einkaufswagen zu sehen.
 
-|[F0210]
+
+[[F0210]]
+|<<F0210>>
 |v0.1
 |Warenkorb ansehen
 a|
@@ -227,50 +243,66 @@ Das System muss einem authentifizierten Benutzer die Möglichkeit geben, auf sei
 * Gesamtpreis für jedes Produkt (Preis x Anzahl des Produkts)
 * Gesamtpreis des Warenkorbs
 
-|[F0220]
+
+[[F0220]]
+|<<F0220>>
 |v0.1
 |Produkte im Warenkorb kaufen
 a|
-Das System muss einem authentifizierten Benutzer die Möglichkeit bieten, den Inhalt seines Warenkorbs zu kaufen. Beim Versuch, den Inhalt des Warenkorbs zu kaufen, muss die potenzielle Bestellung validiert werden ([F0230]). Eine Bestellung muss erstellt werden, wenn der Bestand ausreichend ist.
+Das System muss einem authentifizierten Benutzer die Möglichkeit bieten, den Inhalt seines Warenkorbs zu kaufen. Beim Versuch, den Inhalt des Warenkorbs zu kaufen, muss die potenzielle Bestellung validiert werden (<<F0230>>). Eine Bestellung muss erstellt werden, wenn der Bestand ausreichend ist.
 
-|[F0230]
+
+[[F0230]]
+|<<F0230>>
 |v0.1
 |Ausreichende Bestände validieren
 a|
 Das System muss in der Lage sein zu überprüfen, ob der aktuelle Bestand eines Produkts mindestens einer gewünschten Menge entspricht.
 
-|[F0240]
+
+[[F0240]]
+|<<F0240>>
 |v0.1
 |Bestellungen
 a|
 Das System muss in der Lage sein, Aufträge dauerhaft zu speichern.
 
-|[F0241]
+
+[[F0241]]
+|<<F0241>>
 |v0.1
 |Bestellung anlegen
 a|
 Das System muss in der Lage sein, eine Bestellung aus dem Inhalt eines Warenkorbs zu erstellen.
 Eine Bestellung wird mit dem Status „OFFEN“ initialisiert.
 
-|[F0242]
+
+[[F0242]]
+|<<F0242>>
 |v0.1
 |Bestellung bezahlen
 a|
 Das System muss die Möglichkeit bieten, eine bestehende „OFFENE“ Bestellung mit verschiedenen Zahlungsmethoden zu bezahlen. Nachdem der Auftrag bezahlt wurde, muss sein Status auf „BEZAHLT“ gesetzt werden.
 
-|[F0243]
+
+[[F0243]]
+|<<F0243>>
 |v0.1
 |Bestellung archivieren
 a|
 Das System muss in der Lage sein, einen Auftrag in der Bestellübersicht zu archivieren. Ein Auftrag wird archiviert, indem der Status auf „ABGESCHLOSSEN“ gesetzt wird.
 
-|[F0300]
+
+[[F0300]]
+|<<F0300>>
 |v0.1
 |Kundenliste anzeigen
 a|
 Das System muss einem Chef die Möglichkeit bieten, alle im System registrierten Kunden einzusehen.
 
-|[F0244]
+
+[[F0244]]
+|<<F0244>>
 |v0.1
 |Bestellungen ansehen
 a|
@@ -281,13 +313,17 @@ Für jede Bestellung werden die folgenden Informationen angezeigt:
 * Kunde, der den Auftrag erteilt hat
 * bezahlter GesamtpreisdesAuftrags
 
-|[F0245]
+
+[[F0245]]
+|<<F0245>>
 |v0.1
 |Bestellung erstellen
 a|
 Das System muss in der Lage sein, automatisch eine Bestellung zu erstellen, wenn ein Kunde die im Warenkorb befindlichen Produkte kaufen möchte. Die Bestellung muss mit der aktuellen Uhrzeit erstellt werden.
 
-|[F0300]
+
+[[F0300]]
+|<<F0300>>
 |v0.1
 |Inventar ansehen
 a|
@@ -303,7 +339,9 @@ angezeigt:
 * Name des Lebensmittels
 * Aktueller Bestand (Menge)
 
-|[F0400]
+
+[[F0400]]
+|<<F0400>>
 |v0.1
 |Kaution hinterlegen
 a|
@@ -312,14 +350,17 @@ eine Kaution für die Essgarnitur
 bei der Bestellung hinzuzufügen
 und anzuzeigen.
 
-|[F0401]
+
+[[F0401]]
+|<<F0401>>
 |v0.1
 |Kaution anzeigen
 a|
 Der Kautionsbetrag wird im Bestellverlauf/der Bestellübersicht und auf der Rechnung angezeigt
 
 
-|[F0402]
+[[F0402]]
+|<<F0402>>
 |v0.1
 |Kaution abhaken
 a|
@@ -329,7 +370,8 @@ dass die Essgarnitur
 zurückgegeben wurde.
 
 
-|[F0500]
+[[F0500]]
+|<<F0500>>
 |v0.1
 |Anzahl der Öfen ändern
 a|
@@ -338,7 +380,8 @@ Möglichkeit haben, die Anzahl
 der Öfen zu ändern.
 
 
-|[F0600]
+[[F0600]]
+|<<F0600>>
 |v0.1
 |Preise ändern
 a|
@@ -347,7 +390,8 @@ Möglichkeit haben, die Preise der
 Lebensmittel zu ändern.
 
 
-|[F0700]
+[[F0700]]
+|<<F0700>>
 |v0.1
 |Standort ändern
 a|
@@ -356,7 +400,8 @@ haben, einen der drei Standorte
 von Papa Pizza zu wählen.
 
 
-|[F0800]
+[[F0800]]
+|<<F0800>>
 |v0.1
 |Pizza backen
 a|
@@ -365,7 +410,9 @@ Mitarbeiter die Möglichkeit bieten,
 den Backprozess der Bestellung zu starten
 (5-Minuten-Timer).
 
-|[F0900]
+
+[[F0900]]
+|<<F0900>>
 |v0.1
 |Lieferstatus aktualisieren
 a|
@@ -376,7 +423,8 @@ sie auf “ABGESCHLOSSEN”
 setzen.
 
 
-|[F0910]
+[[F0910]]
+|<<F0910>>
 |v0.1
 |Lieferzeitraum angeben
 a|
@@ -384,7 +432,9 @@ Das System soll dem Kunden
 nach der Bestellung einen
 Lieferzeitraum nennen.
 
-|[F1000]
+
+[[F1000]]
+|<<F1000>>
 |v0.1
 |Bestellung stornieren
 a|
@@ -402,19 +452,25 @@ Bestellung zu stornieren.
 |Name
 |Beschreibung
 
-|[KF0010]
+
+[[KF0010]]
+|<<KF0010>>
 |v0.1
 |Sprachwechsel
 a|
 Der Benutzer kann zwischen Sprachen wechseln.
 
-|[KF0020]
+
+[[KF0020]]
+|<<KF0020>>
 |v0.1
 |Warnung bei geringem Lagerbestand
 a|
 Der Administrator bekommt eine Warnung, wenn der Bestand eines Produktes bzw. einer Zutat niedrig ist.
 
-|[KF0030]
+
+[[KF0030]]
+|<<KF0030>>
 |v0.1
 |Mobile Ansicht
 a|
@@ -857,10 +913,29 @@ Kunde - Allgemeiner Kunde (könnte auch Mitarbeiter/Chef sein, da diese ebenfall
 |===
 
 == Glossar
-Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
-Stakeholder essenziell ist, sollten hier aufgeführt werden.
-Insbesondere Begriffe der zu implementierenden Domäne wurden bereits beschrieben, jedoch gibt es meist mehr Begriffe, die einer Beschreibung bedürfen. +
-Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes (Auftraggeber)?
-
-== Offene Punkte
-Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
+[cols="1h, 4"]
+|===
+|Chef/Boss/Admin   |Synonyme für den Geschäftsführer des Pizzaladens
+|Login   |Erfolgreiche Authentifizierung nachdem übereinstimmende (und existierende) Daten eines Nutzers eingegeben wurden
+|Registrierung   |Prozess, bei dem ein neuer Account im System erstellt wird, welcher einen Nutzer repräsentiert
+|Rolle   |Die Rolle eines Nutzers (Boss, Kunde, Lieferant, …)
+|System   |Allgemeiner Begriff für das Softwaresystem, was während des Projektes implementiert werden soll
+|Nutzer   |Siehe [Klassen und Enumeration]
+|Papa Pizza   |Siehe [Klassen und Enumeration]
+|Lager/Inventar/Bestand   |Siehe [Klassen und Enumeration]
+|Status   |Siehe [Klassen und Enumeration]
+|Bestellung   |Siehe [Klassen und Enumeration]
+|Mitarbeiter   |Siehe [Klassen und Enumeration]
+|Warenkorb   |Siehe [Klassen und Enumeration]
+|Produkt   |Siehe [Klassen und Enumeration]
+|Pizza   |Siehe [Klassen und Enumeration]
+|Essen   |Siehe [Klassen und Enumeration]
+|Trinken   |Siehe [Klassen und Enumeration]
+|Lebensmittel   |Siehe [Klassen und Enumeration]
+|Zutat   |Siehe [Klassen und Enumeration]
+|Foto   |Siehe [Klassen und Enumeration]
+|Filiale   |Siehe [Klassen und Enumeration]
+|Kunde/autorisierter bzw. registrierter Nutzer   |Siehe [Klassen und Enumeration]
+|Timer   |Lässt die Zeit, die ein Ofen für eine Pizza braucht von 5min auf 0s runterticken.
+|…-Tab   |Steht für ein bestimmtes Menü/Interface
+|===
