@@ -596,11 +596,11 @@ Kunde - Allgemeiner Kunde (könnte auch Mitarbeiter/Chef sein, da diese ebenfall
 |{Result}     a|Der Preis des betroffenen Produkts passt sich zu dem neuen vom Boss angegebenen Preis an. Der neue Preis wird ebenfalls im Katalog aktualisiert <<AT0100>>.
 |===
 
-[[UC0200]]
+[[AT0200]]
 [cols="1h, 4"]
 |===
-|ID            |<<UC0200>>
-|Use Case      |<<AT0200>>
+|ID            |<<AT0200>>
+|Use Case      |<<UC0200>>
 |{Pre}        a|Der Nutzer ist autorisiert <<AT0000>> <<AT0010>>, hat bereits eine Filiale ausgewählt <<AT0110>> und hat somit Zugang zu seinem Warenkorb.
 |{Event}      a|Der autorisierte Nutzer wählt sich Produkte aus dem Produktkatalog aus <<AT0100>>, die er kaufen möchte und kann sie in seinen Warenkorb hinzufügen.
 |{Result}     a|Das betroffene Produkt sowie die Anzahl werden in seinem Warenkorb angezeigt. Entsprechend der Produkte und der Anzahlen wird der Gesamtpreis angepasst.
@@ -744,16 +744,6 @@ Kunde - Allgemeiner Kunde (könnte auch Mitarbeiter/Chef sein, da diese ebenfall
 |{Pre}        a|Der Nutzer ist autorisiert <<AT0000>>, als Mitarbeiter eingeloggt <<AT0000>> und als Bäcker aktiv. Er befindet sich in der Ofen-Ansicht und schaut sich einen Ofen an, dessen Timer nicht gestartet oder bereits beendet wurde <<AT0401>>.
 |{Event}      a|Der Bäcker wählt eine Bestellung aus, reserviert den freien Ofen und startet dann den Timer.
 |{Result}     a|Der Ofen wird von nun an als besetzt angezeigt und kann nicht mehr belegt werden bis der Timer gestoppt wurde <<AT0401>>.
-|===
-
-[[AT0401]]
-[cols="1h, 4"]
-|===
-|ID            |<<AT0401>>
-|Use Case      |<<UC0401>>
-|{Pre}        a|Der Nutzer ist autorisiert <<AT0000>>, als Mitarbeiter eingeloggt <<AT0000>> und als Bäcker aktiv. Er befindet sich in der Ofen-Ansicht und schaut sich einen Ofen an, dessen Timer gestartet wurde <<AT0400>>.
-|{Event}      a|Der Bäcker wählt einen bestimmten Ofen in der Ofen-Ansicht aus und stoppt den Timer.
-|{Result}     a|Der Timer des Ofens ist beendet, der Ofen ist ausgeschaltet und somit wieder frei.
 |===
 
 [[AT0401]]
