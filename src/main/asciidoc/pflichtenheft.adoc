@@ -13,18 +13,106 @@
 == Inhaltsverzeichnis
 toc::[]
 == Zusammenfassung
-Eine kurze Beschreibung des Dokuments. Wenige Absätze.
+Dieses Dokument stellt die Software-Anforderungsspezifikation (SRS) des Projekts Papa Pizza dar. Es soll einen Überblick über das zu erstellende Softwareprodukt geben und dient als Grundlage für die Kommunikation zwischen den Projektbeteiligten, hauptsächlich dem Kunden und dem Entwicklungsteam. 
+
+Dieses Dokument soll als Grundlage für einen Vertrag zwischen dem Auftraggeber und dem Auftragnehmer dienen und sollte daher validiert und auf Konsistenz geprüft werden. Die SRS beschreibt , was das gewünschte System zu erfüllen hat und teilweise, wie der Auftragnehmer die Lösung zu implementieren gedenkt.
 
 == Aufgabenstellung und Zielsetzung
-Text aus Aufgabenstellung kopieren und ggfs. präzisieren.
-Insbesondere ergänzen, welche Ziele mit dem Abschluss des Projektes erreicht werden sollen.
+Der Pizzaservice “Papa Pizza” möchte mit der Neueröffnung in 4 Monaten auch eine neue Software zur Verwaltung von Bestellungen und Lieferungen einsetzen. Die Software soll in allen drei Filialen benutzt werden und folgende Funktionen erfassen:
+
+*Bestellungen:*
+
+* Kunden können Pizzen selber zusammenstellen oder fertig zusammengestellte Pizzen aussuchen
+* Gratisgetränk ab Bestellwert über 30€ , 10% Abholerrabatt
+
+*Back- und Lieferprozess:*
+
+* Pizzen werden im 5-Minuten-Takt in Öfen gebacken → Anpassung der Anzahl von Öfen und Mitarbeiter quartalsweise an Kundenandrang
+* Kunde erhält voraussichtlichen Lieferzeitraum bei Bestellannahme viertelstündliche Lieferungen
+* Kunde kann bei Lieferung “Papa-Pizza-Essgarnitur” ausleihen (gegen Kaution)
+
+*Angebot:*
+
+* Salate, Getränke, Pizzen
+
+*Abrechnungen und Verwaltung:*
+
+* Pflege des Kunden- und Personalstamms sowie Sortiment
+* wöchentliche Abrechnungen
 
 == Produktnutzung
-In welchem Kontext soll das System später genutzt werden? Welche Rahmenbedingungen gelten?
-Zusätzlich kurze Einleitung für fachfremde Personen
+Das System wird von Papa Pizza als 2 Bestellungen vom Backen bis hin zur Lieferung
+organisieren. Administratoren haben Zugriff auf betriebliche Funktionen.
+
+Die Software wird innerhalb der Papa Pizza Filialen vom Personal für die Verwaltung der
+Geschäftsprozesse genutzt. Das System soll primär auf die Nutzung auf dem Desktop ausgerichtet sein.
+
+Die Hauptnutzer des Systems sind Kunden, die die typischen Navigationsschemata von
+Websites kennen sollten, sowie Personal und Administratoren, die nicht unbedingt einen
+technischen Hintergrund haben
+
+*Personal*
+
+* die Verwaltung und Verarbeitung der Bestellungen und Lieferungen
+* die Koordination von Pizzabäckern und Lieferboten
+* die Verwaltung des Sortiments,
+* die Pflege des Kunden- und Personalstamms
+* Überblick über Bestellungen und Backzeiten der Öfen
+* Lieferübersicht
+* Kaution verwaltung
+* Lager einsehen & ggf. nachbestellen
+
+*Kunden:*
+
+* Pizza selber zusammenstellen
+* Getränke, Salat, fertige Pizzen bestellen
+* Essgarnitur ausleihen
+
+*Admin:*
+
+* Preise ändern
+* wöchentliche Berichte einsehen
+* Personalverwaltung (promoten zu personal über Kundentabelle)
+* Öfen planen (vierteljährlich)
 
 == Interessensgruppen (Stakeholders)
-Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
+
+[options="header", cols="2, ^1, 4, 4"]
+|===
+|Name
+|Priorität (1..5)
+|Beschreibung
+|Ziele
+
+|Geschäftsführung/Chef/Admin
+|5
+|Hauptkunde des Projekts. Ebenfalls Administrator
+a|
+- effiziente Betriebsführung
+- Umsatzsteigerung
+- Übersicht über Umsätze
+
+|Entwickler
+|2
+|Verantwortlich für Software und dessen Wartung
+a|
+- erweiterbare Software
+- geringer Wartungsaufwand
+
+|Mitarbeiter (Lieferanten/Bäcker)
+|3
+|Mitarbeiter von Papa Pizza
+a|
+- Managen der Bestellungen und Lieferungen
+
+|Kunden
+|4
+|Hauptnutzer der Software. Generiert Umsatz
+a|
+- gute Nutzererfahrung
+- schneller Bestellprozess
+
+|===
 
 == Systemgrenze und Top-Level-Architektur
 
