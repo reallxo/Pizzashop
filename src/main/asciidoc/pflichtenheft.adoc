@@ -1,5 +1,6 @@
 :project_name: Name des Projekts
 :toc: left
+:toc-title: Inhaltsverzeichnis
 :numbered:
 = Pflichtenheft __{project_name}__
 
@@ -9,9 +10,6 @@
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
 |0.1     | In Arbeit   | 10.10.2021          | Autor       | Initiale Version
 |===
-
-== Inhaltsverzeichnis
-Dieses Dokument benötigt ein Inhaltsverzeichnis. Es existieren mehrere Einbindungsmöglichkeiten.
 
 == Zusammenfassung
 Eine kurze Beschreibung des Dokuments. Wenige Absätze.
