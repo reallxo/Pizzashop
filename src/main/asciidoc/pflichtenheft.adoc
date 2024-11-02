@@ -467,12 +467,404 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |===
 
 == Akzeptanztestfälle
-Mithilfe von Akzeptanztests wird geprüft, ob die Software die funktionalen Erwartungen und Anforderungen im Gebrauch
-erfüllt.
-Diese sollen und können aus den Anwendungsfallbeschreibungen und den UML-Sequenzdiagrammen abgeleitet werden.
-D.h., pro (komplexen) Anwendungsfall gibt es typischerweise mindestens ein Sequenzdiagramm (, welches ein
-Szenarium beschreibt). Für jedes Szenarium sollte es einen Akzeptanztestfall geben. Listen Sie alle Akzeptanztestfälle in tabellarischer Form auf.
-Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumenten (z.B. im Test-Plan) referenzieren zu können.
+Mit Akzeptanztestfällen wird festgestellt, ob das gelieferte Softwaresystem im tatsächlichen Einsatz die Anforderungen des Kunden erfüllt. Die folgende Tabelle zeigt, welche Abnahmetests das Softwaresystem am Ende des Projekts bestehen muss, um den Kunden zufriedenzustellen und den Vertrag (hinsichtlich der Anforderungen) abzuschließen.
+
+Achtung: In den Akzeptanztestfällen werden folgende Wörter miteinander gleichgesetzt
+Kunde - Allgemeiner Kunde (könnte auch Mitarbeiter/Chef sein, da diese ebenfalls einkaufen können)
+
+:Pre: Precondition(s)
+:Event: Event
+:Result: Expected Result
+
+[[AT0000]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0000>>
+|Use Case      |<<UC0000>>
+|{Pre}        a|Das System hat autorisierte Nutzer.
+|{Event}      a|Ein unautorisierter Nutzer greift auf den Login-Tab zu und gibt die Anmeldedaten (Name: Max Mustermann, Password: 1234) eines Nutzers ein, der im System existiert und drückt „Login“.
+|{Result}     a|Der Nutzer ist nun autorisiert als Max Mustermann. Der Nutzer wird zu einem Willkommen-Tab geführt, welcher eine personalisierte Begrüßungsnachricht anzeigt. Der Nutzer hat nun Zugriff auf alle Funktionalitäten, die für die Rolle „Kunde“ zugänglich sind.
+|===
+
+[[AT0001]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0001>>
+|Use Case      |<<UC0001>>
+|{Pre}        a|Ein autorisierter Nutzer <<AT0000>> verwendet das System.
+|{Event}      a|Ein autorisierter Nutzer <<AT0000>> klickt auf den „Logout“-Button.
+|{Result}     a|Er wird unautorisiert/ausgeloggt. Er verliert jedwede Funktionalität, welche nur autorisierten Nutzern oder Nutzern mit bestimmten Rollen zugänglich sind.
+|===
+
+[[AT0010]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0010>>
+|Use Case      |<<UC0010>>
+|{Pre}        a|Ein unautorisierter Nutzer verwendet das System.
+|{Event}      a|Ein unautorisierter Nutzer drückt den „Registrieren“-Button und gibt die benötigten Informationen (Name: Max Mustermann, Password: 1234, Adresse: Musterallee 23, Telefonnummer: 0123456789) an.
+|{Result}     a|Ein neues Kundenprofil mit den angegebenen Daten wird erstellt. Es ist möglich mit den neuen Nutzerdaten sich zu autorisieren. Der unautorisierte Nutzer bleibt unautorisiert und wird zur Startseite des Pizzashops weitergeleitet.
+|===
+
+[[AT0020]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0020>>
+|Use Case      |<<UC0020>>
+|{Pre}        a|Ein Mitarbeiter ist noch nicht als solcher im System registriert. Der Boss ist als Admin eingeloggt <<AT0000>>.
+|{Event}      a|In der Admin-Übersicht des Bosses befördert er ein angelegtes Nutzerkonto <<AT0010>> zum Mitarbeiter.
+|{Result}     a|Ein bestehendes Nutzerprofil wird zu einem Mitarbeiterprofil befördert. Der neue Mitarbeiter besitzt nun alle Funktionalitäten der Rolle „Mitarbeiter“.
+|===
+
+[[AT0021]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0021>>
+|Use Case      |<<UC0021>>
+|{Pre}        a|Der Boss ist als Admin eingeloggt <<AT0000>>.
+|{Event}      a|Der Boss klickt auf den „Nutzerdaten“-Button.
+|{Result}     a|Boss kann Daten aller Nutzerkonten sehen. Dazu zählen Name, Kontaktdaten, Anzahl der getätigten Bestellungen, Offene Kautionen.
+|===
+
+[[AT0022]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0022>>
+|Use Case      |<<UC0022>>
+|{Pre}        a|
+|{Event}      a|
+|{Result}     a|
+|===
+
+[[AT0110]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0110>>
+|Use Case      |<<UC0110>>
+|{Pre}        a|Ein allgemeiner Nutzer verwendet das System.
+|{Event}      a|Der autorisierte Nutzer <<AT0000>> drückt den „Angebot“-Button in der Navigationsleiste, oder wird beim öffnen der Seite als unautorisierter Nutzer dazu aufgefordert die Filiale auszuwählen von welcher er den Angebotskatalog sehen möchte.
+|{Result}     a|Den allgemeinen Nutzer wird nun das Angebot der speziellen Filiale angeboten.
+|===
+
+[[AT0100]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0100>>
+|Use Case      |<<UC0100>>
+|{Pre}        a|Ein allgemeiner Nutzer verwendet das System.
+|{Event}      a|Nach dem Wählen der Filiale <<AT0110>>, drückt der Nutzer den „Angebot“-Button in der Navigationsleiste.
+|{Result}     a|Der allgemeine Nutzer kann alle erwerbbaren Produkte sehen.
+|===
+
+[[AT0111]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0111>>
+|Use Case      |<<UC0111>>
+|{Pre}        a|Ein autorisierter Nutzer <<AT0000>> verwendet das System.
+|{Event}      a|Zunächst wählt der autorisierte Nutzer eine Filiale aus [AT0110]. Dann wählt er die Soße aus. Danach die Zutaten und deren Quantität. Zum Schluss klickt er auf den „Hinzufügen“-Button.
+|{Result}     a|Die benutzerdefinierte Pizza wird in den Warenkorb des autorisierten Nutzers hinzugefügt <<AT0200>>.
+|===
+
+[[AT0112]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0112>>
+|Use Case      |<<UC0112>>
+|{Pre}        a|Ein autorisierter Nutzer <<AT0000>> verwendet das System.
+|{Event}      a|Zunächst wählt der autorisierte Nutzer eine Filiale aus [AT0110]. Dann wählt er eine vorgefertigte Pizza aus. Zum Schluss klickt er auf den „Hinzufügen“-Button.
+|{Result}     a|Die vorgefertigte Pizza wird in den Warenkorb des autorisierten Nutzers hinzugefügt <<AT0200>>.
+|===
+
+[[AT0113]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0113>>
+|Use Case      |<<UC0113>>
+|{Pre}        a|Der Nutzer ist autorisiert <<AT0000>> und befindet sich im Katalog. 
+|{Event}      a|Der autorisierte Nutzer sucht sich aus einer Reihe von Getränken und Beilagen <<AT0100>> sein gewünschtes Produkt sowie die gewünschte Anzahl aus und kann sie entsprechend <<AT0200>> zu seinem Warenkorb hinzufügen.
+|{Result}     a|Die gewünschten Produkte und die Anzahlen landen in dem Warenkorb des Kunden <<AT0200>>.
+|===
+
+[[AT0120]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0120>>
+|Use Case      |<<UC0120>>
+|{Pre}        a|Der Nutzer ist autorisiert <<AT0000>> und als Boss eingeloggt <<AT0010>>. Er befindet sich in der Preisverwaltungs-Ansicht. 
+|{Event}      a|Der Boss klickt auf das jeweilige Feld, um die Preise zu ändern.
+|{Result}     a|Der Preis des betroffenen Produkts passt sich zu dem neuen vom Boss angegebenen Preis an. Der neue Preis wird ebenfalls im Katalog aktualisiert <<AT0100>>.
+|===
+
+[[UC0200]]
+[cols="1h, 4"]
+|===
+|ID            |<<UC0200>>
+|Use Case      |<<AT0200>>
+|{Pre}        a|Der Nutzer ist autorisiert <<AT0000>> <<AT0010>>, hat bereits eine Filiale ausgewählt <<AT0110>> und hat somit Zugang zu seinem Warenkorb.
+|{Event}      a|Der autorisierte Nutzer wählt sich Produkte aus dem Produktkatalog aus <<AT0100>>, die er kaufen möchte und kann sie in seinen Warenkorb hinzufügen.
+|{Result}     a|Das betroffene Produkt sowie die Anzahl werden in seinem Warenkorb angezeigt. Entsprechend der Produkte und der Anzahlen wird der Gesamtpreis angepasst.
+|===
+
+[[UC0210]]
+[cols="1h, 4"]
+|===
+|ID            |<<UC0210>>
+|Use Case      |<<AT0210>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> hat Produkte aus dem Produktkatalog <<AT0100>> in seinen Warenkorb hinzugefügt <<AT0200>>.
+|{Event}      a|Der autorisierte Nutzer klickt auf den Warenkorb, sieht seine ausgewählten Produkte und entfernt bestimmte Produkte mithilfe eines Buttons.
+|{Result}     a|Das betroffene Produkt verschwindet aus dem Warenkorb. Der Gesamtpreis des Warenkorbs wird angepasst.
+|===
+
+[[AT0211]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0211>>
+|Use Case      |<<UC0211>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> hat sich Produkte in seinen Warenkorb gepackt <<AT0200>> und der Gesamtpreis ist mindestens 30€.
+|{Event}      a|Dem autorisierten Nutzer wird die Möglichkeit gegeben, sich ein kostenloses Getränk zu seiner Bestellung hinzuzufügen.
+|{Result}     a|Das Getränk erscheint in dem Warenkorb <<AT0200>> des Kunden und kostet nichts.
+|===
+
+[[AT0212]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0212>>
+|Use Case      |<<UC0212>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> hat Produkte in seinem Warenkorb <<AT0200>>.
+|{Event}      a|Der autorisierte Nutzer hat im Warenkorb eine Ankreuzmöglichkeit „Garnitur dazu bestellen“ und aktiviert diese.
+|{Result}     a|Eine Kaution in Form eines Aufpreises vom 15€ wird berechnet, welche durch Rückgabe dem Kunden erstattet wird.
+|===
+
+[[AT0213]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0213>>
+|Use Case      |<<UC0213>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> hat Produkte in seinem Warenkorb <<AT0200>>.
+|{Event}      a|Der autorisierte Nutzer <<AT0000>> navigiert zu seinem Warenkorb <<AT0200>> und drückt dort entweder auf den Button „Lieferung“ oder „Abholen“.
+|{Result}     a|Die Präferenz des autorisieren Nutzers <<AT0000>> wird im System vorgemerkt.
+|===
+
+[[AT0214]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0214>>
+|Use Case      |<<UC0214>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> hat Produkte in seinem Warenkorb <<AT0200>> und eine Lieferart gemäß <<AT0213>> ausgewählt.
+|{Event}      a|In seinem Warenkorb klickt der autorisierte Nutzer <<AT0000>> auf den Button „kostenpflichtig bestellen“.
+|{Result}     a|Die benutzerdefinierte Bestellung wird gemäß <<AT0300>> erstellt.
+|===
+
+[[AT0300]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0300>>
+|Use Case      |<<UC0300>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> hat den Bestellprozess durch das Bezahlen der Waren <<AT0214>> erfolgreich abgeschlossen.
+|{Event}      a|Die Bestellung wird automatisch nach dem Bezahlvorgang <<AT0214>> erstellt.
+|{Result}     a|Die Bestellung wurde erfolgreich im System erstellt und in Auftrag gegeben.
+|===
+
+[[AT0310]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0310>>
+|Use Case      |<<UC0310>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> besitzt die Rolle „Lieferant“. Der Lieferant besitzt nicht bereits einen Auftrag und hält sich momentan in der Filiale auf.
+|{Event}      a|Der Lieferant drückt auf den Button „Aufträge“ und wählt sich einen Auftrag seiner Wahl aus, welcher nicht schon bearbeitet wird.
+|{Result}     a|Der Lieferant ist dem bestimmten Auftrag zugeordnet und darf ihn nun ausführen. Des Weiteren ist der Auftrag für alle anderen Lieferanten gesperrt.
+|===
+
+[[AT0311]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0311>>
+|Use Case      |<<UC0311>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> besitzt die Rolle „Lieferant“. Der Lieferant hat zuvor eine Bestellung gemäß <<AT0310>> angenommen und sie erfolgreich ausgeliefert.
+|{Event}      a|Der Lieferant drückt auf den Button „Aufträge“ und danach auf den Button „Abschließen“.
+|{Result}     a|Im System ist die Bestellung nun als abgeschlossen registriert und der Lieferant steht wieder für einen anderen Auftrag zur Verfügung.
+|===
+
+[[AT0320]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0320>>
+|Use Case      |<<UC0320>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> hat Produkte in seinem Warenkorb <<AT0200>> und hat seine Lieferart gemäß <<AT0213>> ausgewählt.
+|{Event}      a|Das System berechnet automatisch durch die gegebene Lieferart <<AT0213>> einen Rabatt. Wurde „Abholung“ ausgewählt, so wird ein Rabatt von 10% gewährt, sonst wird kein Rabatt gewährt.
+|{Result}     a|Der Rabatt wurde erfolgreich berechnet und der Gesamtpreis angepasst.
+|===
+
+[[AT0321]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0321>>
+|Use Case      |<<UC0321>>
+|{Pre}        a|Ein registrierter Nutzer <<AT0000>> hatte eine Bestellung abgeschlossen <<AT0311>>, bei der er sich eine Garnitur dazu bestellt hatte <<AT0212>>.
+|{Event}      a|Innerhalb des Systems wird dem Nutzer eine Kaution berechnet (analog zu <<AT0212>>).
+|{Result}     a|Im System wird der betroffene Nutzer und ein Kautionsstatus gespeichert, welcher in der Bestellübersicht zu sehen ist <<AT0340>>.
+|===
+
+[[AT0322]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0322>>
+|Use Case      |<<UC0322>>
+|{Pre}        a|Ein registrierter Nutzer <<AT0000>> hatte eine Bestellung abgeschlossen <<AT0311>>, bei der er sich eine Garnitur dazu bestellt hatte <<AT0212>>.
+|{Event}      a|Der Nutzer gibt die Garnitur zurück <<AT1110>>.
+|{Result}     a|Dem Nutzer wird die 15€ Kaution zurückerstattet und die Kaution steht im System von nun an nicht mehr offen.
+|===
+
+[[AT0330]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0330>>
+|Use Case      |<<UC0330>>
+|{Pre}        a|Der Nutzer ist registriert <<AT0000>> und hat eine Bestellung abgeschlossen <<AT0311>>.
+|{Event}      a|Der Nutzer storniert seine Bestellung, wodurch sie abgebrochen wird und ihm der Bestellwert zurückerstattet wird.
+|{Result}     a|In der Bestellübersicht <<AT0340>> wird die Bestellung von nun an als „STORNIERT“ angezeigt und der betroffene Nutzer hat sein Geld erfolgreich zurückerhalten.
+|===
+
+[[AT0340]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0340>>
+|Use Case      |<<UC0340>>
+|{Pre}        a|Der Nutzer ist autorisiert <<AT0000>> und als Mitarbeiter eingeloggt <<AT0000>>.
+|{Event}      a|Der Mitarbeiter geht auf die Bestellübersicht.
+|{Result}     a|Dem Mitarbeiter wird eine Liste aller laufenden und vergangenen Bestellungen präsentiert.
+|===
+
+[[AT0400]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0400>>
+|Use Case      |<<UC0400>>
+|{Pre}        a|Der Nutzer ist autorisiert <<AT0000>>, als Mitarbeiter eingeloggt <<AT0000>> und als Bäcker aktiv. Er befindet sich in der Ofen-Ansicht und schaut sich einen Ofen an, dessen Timer nicht gestartet oder bereits beendet wurde <<AT0401>>.
+|{Event}      a|Der Bäcker wählt eine Bestellung aus, reserviert den freien Ofen und startet dann den Timer.
+|{Result}     a|Der Ofen wird von nun an als besetzt angezeigt und kann nicht mehr belegt werden bis der Timer gestoppt wurde <<AT0401>>.
+|===
+
+[[AT0401]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0401>>
+|Use Case      |<<UC0401>>
+|{Pre}        a|Der Nutzer ist autorisiert <<AT0000>>, als Mitarbeiter eingeloggt <<AT0000>> und als Bäcker aktiv. Er befindet sich in der Ofen-Ansicht und schaut sich einen Ofen an, dessen Timer gestartet wurde <<AT0400>>.
+|{Event}      a|Der Bäcker wählt einen bestimmten Ofen in der Ofen-Ansicht aus und stoppt den Timer.
+|{Result}     a|Der Timer des Ofens ist beendet, der Ofen ist ausgeschaltet und somit wieder frei.
+|===
+
+[[AT0401]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0401>>
+|Use Case      |<<UC0401>>
+|{Pre}        a|Der Nutzer ist autorisiert <<AT0000>>, als Mitarbeiter eingeloggt <<AT0000>> und als Bäcker aktiv. Er befindet sich in der Ofen-Ansicht und schaut sich einen Ofen an, dessen Timer gestartet wurde <<AT0400>>.
+|{Event}      a|Der Bäcker wählt einen bestimmten Ofen in der Ofen-Ansicht aus und stoppt den Timer.
+|{Result}     a|Der Timer des Ofens ist beendet, der Ofen ist ausgeschaltet und somit wieder frei.
+|===
+
+[[AT0410]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0410>>
+|Use Case      |<<UC0410>>
+|{Pre}        a|Der Nutzer ist autorisiert <<AT0000>> und als Boss eingeloggt <<AT0000>>. Er befindet sich in der Mitarbeiterverwaltungs-Ansicht.
+|{Event}      a|Der Boss passt die Ofenanzahl im System an je nach Bedarf an.
+|{Result}     a|Die Ofenanzahl wird nach Eingabe durch den Boss angepasst.
+|===
+
+[[AT0500]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0500>>
+|Use Case      |<<UC0500>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> ist als Boss eingeloggt.
+|{Event}      a|Der Boss geht auf die Ansicht „Bestand“.
+|{Result}     a|Der Boss sieht den aktuellen Bestand des Pizzashops. Darunter die Anzahlen der vorhandenen Zutaten, Getränken und Beilagen.
+|===
+
+[[AT0510]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0510>>
+|Use Case      |<<UC0501>>
+|{Pre}        a|Der autorisierte Nutzer <<AT0000>> ist als „Boss“ eingeloggt. Die aufzufüllenden Zutaten sind im Laden vorhanden oder die im System angegebene Bestandsmenge ist fehlerhaft.
+|{Event}      a|Der Boss geht auf die Ansicht „Bestand“ <<AT0500>>. Der Boss erhöht die Anzahl der entsprechenden Inventargegenstände.
+|{Result}     a|Im System werden die entsprechenden Inventargegenstände aufgefüllt.
+|===
+
+[[AT0510]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0510>>
+|Use Case      |<<UC0510>>
+|{Pre}        a|Ein autorisierter Nutzer <<AT0000>> hat eine Bestellung erfolgreich eingereicht <<AT0300>>.
+|{Event}      a|Die Mengen der Zutaten gehörig zu der bestimmten Bestellung werden automatisch im System verringert, nachdem eine Bestellung getätigt wurde <<AT0300>>.
+|{Result}     a|Die Mengen sind erfolgreich geringer als vor der Bestellung.
+|===
+
+[[AT1000]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT1000>>
+|Use Case      |<<UC1000>>
+|{Pre}        a|Siehe <<AT0400>>.
+|{Event}      a|Der Bäcker drückt den „An-Knopf“ des Ofens.
+|{Result}     a|Die Pizza befindet sich in der Herstellung.
+|===
+
+[[AT1001]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT1001>>
+|Use Case      |<<UC1001>>
+|{Pre}        a|Siehe <<AT0330>>.
+|{Event}      a|Der Bäcker stoppt den Timer <<AT0401>> und schaltet den Ofen aus.
+|{Result}     a|Innerhalb des Systems wird der Ofen nun als frei angezeigt.
+|===
+
+[[AT1002]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT1002>>
+|Use Case      |<<UC1002>>
+|{Pre}        a|Ein autorisierter Nutzer <<AT0000>>, welcher als Mitarbeiter eingeloggt ist <<AT0000>> und als Bäcker tätig hat eine Bestellung angenommen <<AT0310>> und den Timer für den Ofen gestartet <<AT0400>>.
+|{Event}      a|Der Timer läuft ab und wird gestoppt <<AT0401>>.
+|{Result}     a|Die Pizza ist bereit zur Abholung bzw. Lieferung und der Ofen ist frei.
+|===
+
+[[AT1100]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT1100>>
+|Use Case      |<<UC1100>>
+|{Pre}        a|Ein autorisierter Nutzer <<AT0000>> schließt eine Bestellung ab, bei der er eine Garnitur dazu bestellt <<AT0311>> <<AT0212>>.
+|{Event}      a|Siehe <<AT0311>>.
+|{Result}     a|Die betroffene Garnitur wird dem Kunden ausgeliehen.
+|===
+
+[[AT1110]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT1110>>
+|Use Case      |<<UC1110>>
+|{Pre}        a|Ein autorisierter Nutzer <<AT0000>> hat eine Bestellung erfolgreich abgeschlossen <<AT0311>>, dabei eine Garnitur dazu bestellt <<AT0212>>.
+|{Event}      a|Der Nutzer gibt die zu der Bestellung hinzugefügte Garnitur zurück.
+|{Result}     a|Der Nutzer bekommt die Kaution zurückerstattet und innerhalb des Systems wird vermerkt, dass die Kaution nicht mehr offen ist.
+|===
+
+[[AT1200]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT1200>>
+|Use Case      |<<UC1200>>
+|{Pre}        a|Ein autorisierter Nutzer <<AT0000>> hat eine Bestellung erfolgreich abgeschlossen <<AT0311>> und dabei die Option „Abholung“ ausgewählt.
+|{Event}      a|Der Nutzer besucht den Pizzaladen persönlich und holt sich seine Bestellung ab.
+|{Result}     a|Der Kunde hat sich seine Bestellung abgeholt und die betroffene Bestellung ändert im System ihren Status zu ABGESCHLOSSEN. Hatte der Nutzer dabei eine Garnitur bestellt <<AT0212>>, so bleibt die Kaution vermerkt.
+|===
 
 == Glossar
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
