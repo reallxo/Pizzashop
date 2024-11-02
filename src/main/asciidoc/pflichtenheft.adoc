@@ -13,18 +13,106 @@
 == Inhaltsverzeichnis
 toc::[]
 == Zusammenfassung
-Eine kurze Beschreibung des Dokuments. Wenige Absätze.
+Dieses Dokument stellt die Software-Anforderungsspezifikation (SRS) des Projekts Papa Pizza dar. Es soll einen Überblick über das zu erstellende Softwareprodukt geben und dient als Grundlage für die Kommunikation zwischen den Projektbeteiligten, hauptsächlich dem Kunden und dem Entwicklungsteam. 
+
+Dieses Dokument soll als Grundlage für einen Vertrag zwischen dem Auftraggeber und dem Auftragnehmer dienen und sollte daher validiert und auf Konsistenz geprüft werden. Die SRS beschreibt , was das gewünschte System zu erfüllen hat und teilweise, wie der Auftragnehmer die Lösung zu implementieren gedenkt.
 
 == Aufgabenstellung und Zielsetzung
-Text aus Aufgabenstellung kopieren und ggfs. präzisieren.
-Insbesondere ergänzen, welche Ziele mit dem Abschluss des Projektes erreicht werden sollen.
+Der Pizzaservice “Papa Pizza” möchte mit der Neueröffnung in 4 Monaten auch eine neue Software zur Verwaltung von Bestellungen und Lieferungen einsetzen. Die Software soll in allen drei Filialen benutzt werden und folgende Funktionen erfassen:
+
+*Bestellungen:*
+
+* Kunden können Pizzen selber zusammenstellen oder fertig zusammengestellte Pizzen aussuchen
+* Gratisgetränk ab Bestellwert über 30€ , 10% Abholerrabatt
+
+*Back- und Lieferprozess:*
+
+* Pizzen werden im 5-Minuten-Takt in Öfen gebacken → Anpassung der Anzahl von Öfen und Mitarbeiter quartalsweise an Kundenandrang
+* Kunde erhält voraussichtlichen Lieferzeitraum bei Bestellannahme viertelstündliche Lieferungen
+* Kunde kann bei Lieferung “Papa-Pizza-Essgarnitur” ausleihen (gegen Kaution)
+
+*Angebot:*
+
+* Salate, Getränke, Pizzen
+
+*Abrechnungen und Verwaltung:*
+
+* Pflege des Kunden- und Personalstamms sowie Sortiment
+* wöchentliche Abrechnungen
 
 == Produktnutzung
-In welchem Kontext soll das System später genutzt werden? Welche Rahmenbedingungen gelten?
-Zusätzlich kurze Einleitung für fachfremde Personen
+Das System wird von Papa Pizza als 2 Bestellungen vom Backen bis hin zur Lieferung
+organisieren. Administratoren haben Zugriff auf betriebliche Funktionen.
+
+Die Software wird innerhalb der Papa Pizza Filialen vom Personal für die Verwaltung der
+Geschäftsprozesse genutzt. Das System soll primär auf die Nutzung auf dem Desktop ausgerichtet sein.
+
+Die Hauptnutzer des Systems sind Kunden, die die typischen Navigationsschemata von
+Websites kennen sollten, sowie Personal und Administratoren, die nicht unbedingt einen
+technischen Hintergrund haben
+
+*Personal*
+
+* die Verwaltung und Verarbeitung der Bestellungen und Lieferungen
+* die Koordination von Pizzabäckern und Lieferboten
+* die Verwaltung des Sortiments,
+* die Pflege des Kunden- und Personalstamms
+* Überblick über Bestellungen und Backzeiten der Öfen
+* Lieferübersicht
+* Kaution verwaltung
+* Lager einsehen & ggf. nachbestellen
+
+*Kunden:*
+
+* Pizza selber zusammenstellen
+* Getränke, Salat, fertige Pizzen bestellen
+* Essgarnitur ausleihen
+
+*Admin:*
+
+* Preise ändern
+* wöchentliche Berichte einsehen
+* Personalverwaltung (promoten zu personal über Kundentabelle)
+* Öfen planen (vierteljährlich)
 
 == Interessensgruppen (Stakeholders)
-Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
+
+[options="header", cols="2, ^1, 4, 4"]
+|===
+|Name
+|Priorität (1..5)
+|Beschreibung
+|Ziele
+
+|Geschäftsführung/Chef/Admin
+|5
+|Hauptkunde des Projekts. Ebenfalls Administrator
+a|
+- effiziente Betriebsführung
+- Umsatzsteigerung
+- Übersicht über Umsätze
+
+|Entwickler
+|2
+|Verantwortlich für Software und dessen Wartung
+a|
+- erweiterbare Software
+- geringer Wartungsaufwand
+
+|Mitarbeiter (Lieferanten/Bäcker)
+|3
+|Mitarbeiter von Papa Pizza
+a|
+- Managen der Bestellungen und Lieferungen
+
+|Kunden
+|4
+|Hauptnutzer der Software. Generiert Umsatz
+a|
+- gute Nutzererfahrung
+- schneller Bestellprozess
+
+|===
 
 == Systemgrenze und Top-Level-Architektur
 
@@ -61,10 +149,278 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 == Funktionale Anforderungen
 
 === Muss-Kriterien
-Was das zu erstellende Programm auf alle Fälle leisten muss.
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Beschreibung
+
+|[F0010]
+|v0.1
+|Authentifizierung/Anmeldung
+a|
+Das System muss in öffentlich zugängliche Teile und in Teile, die für den Zugriff eine Authentifizierung erfordern, 
+unterteilt werden können. Wenn ein Benutzer im System vorhanden ist (registrierter Benutzer), muss er sich durch 
+Angabe der folgenden Informationen authentifizieren können:
+
+* E-Mail-Adresse
+* Passwort
+
+|[F0020]
+|v0.1
+|Registrierung
+a|
+Das System soll einem nicht authentifizierten Benutzer die Möglichkeit bieten, sich zu registrieren, nach dem er das Navigations element „Registrieren“ aufgerufen hat. Die folgenden Informationen sind zu übermitteln:
+
+* Benutzername
+* Passwort
+* Lieferadress
+
+
+|[F0021]
+|v0.1
+|Registrierung validieren
+a|
+Das System soll in der Lage sein, die von einem unregistrierten Benutzer angegebenen Daten zu validieren. Die Einzigartigkeit des Benutzernamens muss gewährleistet sein. Der Benutzer muss über Verstöße gegen Beschränkungen informiert werden.
+
+|[F0100]
+|v0.1
+|Lager/Inventar
+a|
+Das System muss in der Lage sein, Daten über das Lager in einem Inventar dauerhaft zu speichern.
+
+|[F0101]
+|v0.1
+|Lagerbestand reduzieren
+a|
+Das System muss in der Lage sein, den Bestand eines Produkts im Lager zu verringern.
+
+|[F0110]
+|v0.1
+|Katalog ansehen
+a|
+Das System muss einem Benutzer die Möglichkeit geben, den Inhalt des Katalogs einzusehen.
+
+|[F0200]
+|v0.1
+|Warenkorb
+a|
+Das System stellt jedem registrierten und authentifizierten Nutzer einen Warenkorb zur Verfügung, in dem er ausgewählte Produkte vorübergehend speichern kann.
+
+|[F0201]
+|v0.1
+|Produkt zum Warenkorb hinzufügen
+a|
+Das System bietet einem registrierten und authentifizierten Benutzer die Möglichkeit, ein Produkt in der gewünschten Menge in seinen Warenkorb zu legen. Beim Hinzufügen eines Produkts wird ein Eintrag im Warenkorb des authentifizierten Benutzers erstellt. 
+
+Nichtauthentifizierte Benutzer werden aufgefordert, sich zu authentifizieren, um ihren Einkaufswagen zu sehen.
+
+|[F0210]
+|v0.1
+|Warenkorb ansehen
+a|
+Das System muss einem authentifizierten Benutzer die Möglichkeit geben, auf seinen Warenkorb zu zugreifen. Der Einkaufswagen muss Folgendes auflisten:
+
+* ausgewählte Lebensmitteln
+* Ausgewählte Menge
+* Gesamtpreis für jedes Produkt (Preis x Anzahl des Produkts)
+* Gesamtpreis des Warenkorbs
+
+|[F0220]
+|v0.1
+|Produkte im Warenkorb kaufen
+a|
+Das System muss einem authentifizierten Benutzer die Möglichkeit bieten, den Inhalt seines Warenkorbs zu kaufen. Beim Versuch, den Inhalt des Warenkorbs zu kaufen, muss die potenzielle Bestellung validiert werden ([F0230]). Eine Bestellung muss erstellt werden, wenn der Bestand ausreichend ist.
+
+|[F0230]
+|v0.1
+|Ausreichende Bestände validieren
+a|
+Das System muss in der Lage sein zu überprüfen, ob der aktuelle Bestand eines Produkts mindestens einer gewünschten Menge entspricht.
+
+|[F0240]
+|v0.1
+|Bestellungen
+a|
+Das System muss in der Lage sein, Aufträge dauerhaft zu speichern.
+
+|[F0241]
+|v0.1
+|Bestellung anlegen
+a|
+Das System muss in der Lage sein, eine Bestellung aus dem Inhalt eines Warenkorbs zu erstellen.
+Eine Bestellung wird mit dem Status „OFFEN“ initialisiert.
+
+|[F0242]
+|v0.1
+|Bestellung bezahlen
+a|
+Das System muss die Möglichkeit bieten, eine bestehende „OFFENE“ Bestellung mit verschiedenen Zahlungsmethoden zu bezahlen. Nachdem der Auftrag bezahlt wurde, muss sein Status auf „BEZAHLT“ gesetzt werden.
+
+|[F0243]
+|v0.1
+|Bestellung archivieren
+a|
+Das System muss in der Lage sein, einen Auftrag in der Bestellübersicht zu archivieren. Ein Auftrag wird archiviert, indem der Status auf „ABGESCHLOSSEN“ gesetzt wird.
+
+|[F0300]
+|v0.1
+|Kundenliste anzeigen
+a|
+Das System muss einem Chef die Möglichkeit bieten, alle im System registrierten Kunden einzusehen.
+
+|[F0244]
+|v0.1
+|Bestellungen ansehen
+a|
+Das System muss einem Chef die Möglichkeit bieten, alle Aufträge mit dem Status „ABGESCHLOSSEN“ einzusehen. 
+Für jede Bestellung werden die folgenden Informationen angezeigt: 
+
+* Zeitstempel der Erstellung
+* Kunde, der den Auftrag erteilt hat
+* bezahlter GesamtpreisdesAuftrags
+
+|[F0245]
+|v0.1
+|Bestellung erstellen
+a|
+Das System muss in der Lage sein, automatisch eine Bestellung zu erstellen, wenn ein Kunde die im Warenkorb befindlichen Produkte kaufen möchte. Die Bestellung muss mit der aktuellen Uhrzeit erstellt werden.
+
+|[F0300]
+|v0.1
+|Inventar ansehen
+a|
+Das System muss dem Chef die
+Möglichkeit bieten, den Bestand
+und den aktuellen Lagerbestand
+einzusehen.
+
+Die folgenden Informationen
+werden für jedes Produkt
+angezeigt:
+
+* Name des Lebensmittels
+* Aktueller Bestand (Menge)
+
+|[F0400]
+|v0.1
+|Kaution hinterlegen
+a|
+Das System muss ermöglichen,
+eine Kaution für die Essgarnitur
+bei der Bestellung hinzuzufügen
+und anzuzeigen.
+
+|[F0401]
+|v0.1
+|Kaution anzeigen
+a|
+Der Kautionsbetrag wird im Bestellverlauf/der Bestellübersicht und auf der Rechnung angezeigt
+
+
+|[F0402]
+|v0.1
+|Kaution abhaken
+a|
+Nach Rückgabe der Essgarnitur
+kann ein Mitarbeiter abhaken,
+dass die Essgarnitur
+zurückgegeben wurde.
+
+
+|[F0500]
+|v0.1
+|Anzahl der Öfen ändern
+a|
+Der Administrator soll die
+Möglichkeit haben, die Anzahl
+der Öfen zu ändern.
+
+
+|[F0600]
+|v0.1
+|Preise ändern
+a|
+Der Admistrator soll die
+Möglichkeit haben, die Preise der
+Lebensmittel zu ändern.
+
+
+|[F0700]
+|v0.1
+|Standort ändern
+a|
+Der Kunde soll die Möglichkeit
+haben, einen der drei Standorte
+von Papa Pizza zu wählen.
+
+
+|[F0800]
+|v0.1
+|Pizza backen
+a|
+Das System muss dem
+Mitarbeiter die Möglichkeit bieten,
+den Backprozess der Bestellung zu starten
+(5-Minuten-Timer).
+
+|[F0900]
+|v0.1
+|Lieferstatus aktualisieren
+a|
+Ein Mitarbeiter kann vor der Lieferung den Status der Bestellung
+auf “IN LIEFERUNG” setzen. Bei
+Ankunft der Bestellung kann er
+sie auf “ABGESCHLOSSEN”
+setzen.
+
+
+|[F0910]
+|v0.1
+|Lieferzeitraum angeben
+a|
+Das System soll dem Kunden
+nach der Bestellung einen
+Lieferzeitraum nennen.
+
+|[F1000]
+|v0.1
+|Bestellung stornieren
+a|
+Im System soll ein Kunde die
+Möglichkeit haben, seine
+Bestellung zu stornieren.
+
+|===
 
 === Kann-Kriterien
-Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Beschreibung
+
+|[KF0010]
+|v0.1
+|Sprachwechsel
+a|
+Der Benutzer kann zwischen Sprachen wechseln.
+
+|[KF0020]
+|v0.1
+|Warnung bei geringem Lagerbestand
+a|
+Der Administrator bekommt eine Warnung, wenn der Bestand eines Produktes bzw. einer Zutat niedrig ist.
+
+|[KF0030]
+|v0.1
+|Mobile Ansicht
+a|
+Die Benutzeroberfläche passt sich für eine optimierte Ansicht auf Mobilgeräten an.
+
+|===
 
 == Nicht-Funktionale Anforderungen
 
