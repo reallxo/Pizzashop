@@ -149,10 +149,278 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 == Funktionale Anforderungen
 
 === Muss-Kriterien
-Was das zu erstellende Programm auf alle Fälle leisten muss.
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Beschreibung
+
+|[F0010]
+|v0.1
+|Authentifizierung/Anmeldung
+a|
+Das System muss in öffentlich zugängliche Teile und in Teile, die für den Zugriff eine Authentifizierung erfordern, 
+unterteilt werden können. Wenn ein Benutzer im System vorhanden ist (registrierter Benutzer), muss er sich durch 
+Angabe der folgenden Informationen authentifizieren können:
+
+* E-Mail-Adresse
+* Passwort
+
+|[F0020]
+|v0.1
+|Registrierung
+a|
+Das System soll einem nicht authentifizierten Benutzer die Möglichkeit bieten, sich zu registrieren, nach dem er das Navigations element „Registrieren“ aufgerufen hat. Die folgenden Informationen sind zu übermitteln:
+
+* Benutzername
+* Passwort
+* Lieferadress
+
+
+|[F0021]
+|v0.1
+|Registrierung validieren
+a|
+Das System soll in der Lage sein, die von einem unregistrierten Benutzer angegebenen Daten zu validieren. Die Einzigartigkeit des Benutzernamens muss gewährleistet sein. Der Benutzer muss über Verstöße gegen Beschränkungen informiert werden.
+
+|[F0100]
+|v0.1
+|Lager/Inventar
+a|
+Das System muss in der Lage sein, Daten über das Lager in einem Inventar dauerhaft zu speichern.
+
+|[F0101]
+|v0.1
+|Lagerbestand reduzieren
+a|
+Das System muss in der Lage sein, den Bestand eines Produkts im Lager zu verringern.
+
+|[F0110]
+|v0.1
+|Katalog ansehen
+a|
+Das System muss einem Benutzer die Möglichkeit geben, den Inhalt des Katalogs einzusehen.
+
+|[F0200]
+|v0.1
+|Warenkorb
+a|
+Das System stellt jedem registrierten und authentifizierten Nutzer einen Warenkorb zur Verfügung, in dem er ausgewählte Produkte vorübergehend speichern kann.
+
+|[F0201]
+|v0.1
+|Produkt zum Warenkorb hinzufügen
+a|
+Das System bietet einem registrierten und authentifizierten Benutzer die Möglichkeit, ein Produkt in der gewünschten Menge in seinen Warenkorb zu legen. Beim Hinzufügen eines Produkts wird ein Eintrag im Warenkorb des authentifizierten Benutzers erstellt. 
+
+Nichtauthentifizierte Benutzer werden aufgefordert, sich zu authentifizieren, um ihren Einkaufswagen zu sehen.
+
+|[F0210]
+|v0.1
+|Warenkorb ansehen
+a|
+Das System muss einem authentifizierten Benutzer die Möglichkeit geben, auf seinen Warenkorb zu zugreifen. Der Einkaufswagen muss Folgendes auflisten:
+
+* ausgewählte Lebensmitteln
+* Ausgewählte Menge
+* Gesamtpreis für jedes Produkt (Preis x Anzahl des Produkts)
+* Gesamtpreis des Warenkorbs
+
+|[F0220]
+|v0.1
+|Produkte im Warenkorb kaufen
+a|
+Das System muss einem authentifizierten Benutzer die Möglichkeit bieten, den Inhalt seines Warenkorbs zu kaufen. Beim Versuch, den Inhalt des Warenkorbs zu kaufen, muss die potenzielle Bestellung validiert werden ([F0230]). Eine Bestellung muss erstellt werden, wenn der Bestand ausreichend ist.
+
+|[F0230]
+|v0.1
+|Ausreichende Bestände validieren
+a|
+Das System muss in der Lage sein zu überprüfen, ob der aktuelle Bestand eines Produkts mindestens einer gewünschten Menge entspricht.
+
+|[F0240]
+|v0.1
+|Bestellungen
+a|
+Das System muss in der Lage sein, Aufträge dauerhaft zu speichern.
+
+|[F0241]
+|v0.1
+|Bestellung anlegen
+a|
+Das System muss in der Lage sein, eine Bestellung aus dem Inhalt eines Warenkorbs zu erstellen.
+Eine Bestellung wird mit dem Status „OFFEN“ initialisiert.
+
+|[F0242]
+|v0.1
+|Bestellung bezahlen
+a|
+Das System muss die Möglichkeit bieten, eine bestehende „OFFENE“ Bestellung mit verschiedenen Zahlungsmethoden zu bezahlen. Nachdem der Auftrag bezahlt wurde, muss sein Status auf „BEZAHLT“ gesetzt werden.
+
+|[F0243]
+|v0.1
+|Bestellung archivieren
+a|
+Das System muss in der Lage sein, einen Auftrag in der Bestellübersicht zu archivieren. Ein Auftrag wird archiviert, indem der Status auf „ABGESCHLOSSEN“ gesetzt wird.
+
+|[F0300]
+|v0.1
+|Kundenliste anzeigen
+a|
+Das System muss einem Chef die Möglichkeit bieten, alle im System registrierten Kunden einzusehen.
+
+|[F0244]
+|v0.1
+|Bestellungen ansehen
+a|
+Das System muss einem Chef die Möglichkeit bieten, alle Aufträge mit dem Status „ABGESCHLOSSEN“ einzusehen. 
+Für jede Bestellung werden die folgenden Informationen angezeigt: 
+
+* Zeitstempel der Erstellung
+* Kunde, der den Auftrag erteilt hat
+* bezahlter GesamtpreisdesAuftrags
+
+|[F0245]
+|v0.1
+|Bestellung erstellen
+a|
+Das System muss in der Lage sein, automatisch eine Bestellung zu erstellen, wenn ein Kunde die im Warenkorb befindlichen Produkte kaufen möchte. Die Bestellung muss mit der aktuellen Uhrzeit erstellt werden.
+
+|[F0300]
+|v0.1
+|Inventar ansehen
+a|
+Das System muss dem Chef die
+Möglichkeit bieten, den Bestand
+und den aktuellen Lagerbestand
+einzusehen.
+
+Die folgenden Informationen
+werden für jedes Produkt
+angezeigt:
+
+* Name des Lebensmittels
+* Aktueller Bestand (Menge)
+
+|[F0400]
+|v0.1
+|Kaution hinterlegen
+a|
+Das System muss ermöglichen,
+eine Kaution für die Essgarnitur
+bei der Bestellung hinzuzufügen
+und anzuzeigen.
+
+|[F0401]
+|v0.1
+|Kaution anzeigen
+a|
+Der Kautionsbetrag wird im Bestellverlauf/der Bestellübersicht und auf der Rechnung angezeigt
+
+
+|[F0402]
+|v0.1
+|Kaution abhaken
+a|
+Nach Rückgabe der Essgarnitur
+kann ein Mitarbeiter abhaken,
+dass die Essgarnitur
+zurückgegeben wurde.
+
+
+|[F0500]
+|v0.1
+|Anzahl der Öfen ändern
+a|
+Der Administrator soll die
+Möglichkeit haben, die Anzahl
+der Öfen zu ändern.
+
+
+|[F0600]
+|v0.1
+|Preise ändern
+a|
+Der Admistrator soll die
+Möglichkeit haben, die Preise der
+Lebensmittel zu ändern.
+
+
+|[F0700]
+|v0.1
+|Standort ändern
+a|
+Der Kunde soll die Möglichkeit
+haben, einen der drei Standorte
+von Papa Pizza zu wählen.
+
+
+|[F0800]
+|v0.1
+|Pizza backen
+a|
+Das System muss dem
+Mitarbeiter die Möglichkeit bieten,
+den Backprozess der Bestellung zu starten
+(5-Minuten-Timer).
+
+|[F0900]
+|v0.1
+|Lieferstatus aktualisieren
+a|
+Ein Mitarbeiter kann vor der Lieferung den Status der Bestellung
+auf “IN LIEFERUNG” setzen. Bei
+Ankunft der Bestellung kann er
+sie auf “ABGESCHLOSSEN”
+setzen.
+
+
+|[F0910]
+|v0.1
+|Lieferzeitraum angeben
+a|
+Das System soll dem Kunden
+nach der Bestellung einen
+Lieferzeitraum nennen.
+
+|[F1000]
+|v0.1
+|Bestellung stornieren
+a|
+Im System soll ein Kunde die
+Möglichkeit haben, seine
+Bestellung zu stornieren.
+
+|===
 
 === Kann-Kriterien
-Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Beschreibung
+
+|[KF0010]
+|v0.1
+|Sprachwechsel
+a|
+Der Benutzer kann zwischen Sprachen wechseln.
+
+|[KF0020]
+|v0.1
+|Warnung bei geringem Lagerbestand
+a|
+Der Administrator bekommt eine Warnung, wenn der Bestand eines Produktes bzw. einer Zutat niedrig ist.
+
+|[KF0030]
+|v0.1
+|Mobile Ansicht
+a|
+Die Benutzeroberfläche passt sich für eine optimierte Ansicht auf Mobilgeräten an.
+
+|===
 
 == Nicht-Funktionale Anforderungen
 
