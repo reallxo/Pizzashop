@@ -1,4 +1,4 @@
-w:project_name: Papa Pizza
+:project_name: Papa Pizza
 :toc: macro
 :toc-title: 
 :numbered:
