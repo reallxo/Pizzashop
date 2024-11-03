@@ -1,4 +1,4 @@
-:project_name: Papa Pizza
+w:project_name: Papa Pizza
 :toc: macro
 :toc-title: 
 :numbered:
@@ -1039,9 +1039,9 @@ Mit Akzeptanztestfällen wird festgestellt, ob das gelieferte Softwaresystem im 
 Achtung: In den Akzeptanztestfällen werden folgende Wörter miteinander gleichgesetzt
 Kunde - Allgemeiner Kunde (könnte auch Mitarbeiter/Chef sein, da diese ebenfalls einkaufen können)
 
-:Pre: Precondition(s)
-:Event: Event
-:Result: Expected Result
+:Pre: Voraussetzung(en)
+:Event: Ereignis
+:Result: Erwartetes Ergebnis
 
 [[AT0000]]
 [cols="1h, 4"]
@@ -1098,19 +1098,9 @@ Kunde - Allgemeiner Kunde (könnte auch Mitarbeiter/Chef sein, da diese ebenfall
 |===
 |ID            |<<AT0022>>
 |Use Case      |<<UC0022>>
-|{Pre}        a|
-|{Event}      a|
-|{Result}     a|
-|===
-
-[[AT0110]]
-[cols="1h, 4"]
-|===
-|ID            |<<AT0110>>
-|Use Case      |<<UC0110>>
-|{Pre}        a|Ein allgemeiner Nutzer verwendet das System.
-|{Event}      a|Der autorisierte Nutzer <<AT0000>> drückt den „Angebot“-Button in der Navigationsleiste, oder wird beim öffnen der Seite als unautorisierter Nutzer dazu aufgefordert die Filiale auszuwählen von welcher er den Angebotskatalog sehen möchte.
-|{Result}     a|Den allgemeinen Nutzer wird nun das Angebot der speziellen Filiale angeboten.
+|{Pre}        a|Der Boss ist als Admin eingeloggt und ist in den Nutzerdaten <<AT0021>>.
+|{Event}      a|Der Boss wählt den Nutzer oder Mitarbeiter aus und löscht diesen, diese Operation muss er nochmal bestätigen.
+|{Result}     a|Der Nutzer oder Mitarbeiter wurde gelöscht und kann sich folgend nicht mehr einloggen.
 |===
 
 [[AT0100]]
@@ -1121,6 +1111,16 @@ Kunde - Allgemeiner Kunde (könnte auch Mitarbeiter/Chef sein, da diese ebenfall
 |{Pre}        a|Ein allgemeiner Nutzer verwendet das System.
 |{Event}      a|Nach dem Wählen der Filiale <<AT0110>>, drückt der Nutzer den „Angebot“-Button in der Navigationsleiste.
 |{Result}     a|Der allgemeine Nutzer kann alle erwerbbaren Produkte sehen.
+|===
+
+[[AT0110]]
+[cols="1h, 4"]
+|===
+|ID            |<<AT0110>>
+|Use Case      |<<UC0110>>
+|{Pre}        a|Ein allgemeiner Nutzer verwendet das System.
+|{Event}      a|Der autorisierte Nutzer <<AT0000>> drückt den „Angebot“-Button in der Navigationsleiste, oder wird beim öffnen der Seite als unautorisierter Nutzer dazu aufgefordert die Filiale auszuwählen von welcher er den Angebotskatalog sehen möchte.
+|{Result}     a|Den allgemeinen Nutzer wird nun das Angebot der speziellen Filiale angeboten.
 |===
 
 [[AT0111]]
