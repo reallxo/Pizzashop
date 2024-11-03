@@ -1036,8 +1036,41 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 |===
-|Klasse/Enumeration |Beschreibung |
-|…                  |…            |
+|Klasse/Enumeration |Beschreibung
+|Papa Pizza |Zentrale Klasse des Systems, welche den Pizzaladen selbst repräsentiert
+|Nutzer |Allgemeine Repräsentation einer echten Person
+|Registrierter Nutzer |Allgemeine Repräsentation einer echten Person, welche eine Repräsentation im System besitzt. Diese wird nur dann erstellt, wenn sich ein Nutzer im System registriert.
+|Mitarbeiter  |Ein Nutzer, welcher als genereller Mitarbeiter des Pizzaladens registriert ist. Diese Klasse wird nicht instanziiert, da sie abstrakt ist.
+|Lieferant |Ein Nutzer, welcher als Lieferant des Pizzaladens registriert ist. Diese Klasse ist eine Spezialisierung der Mitarbeiter-Klasse.
+|Bäcker |Ein Nutzer, welcher als Bäcker des Pizzaladens registriert ist. Diese Klasse ist eine Spezialisierung der Mitarbeiter-Klasse
+|Boss  |Ein Nutzer, welcher als Administrator/Chef des Pizzaladens registriert ist. Diese Klasse ist eine Spezialisierung der Mitarbeiter-Klasse.
+|Filiale |Allgemeine Repräsentation einer Filiale des Pizzaladens.
+|Inventar |Ein Inventar repräsentiert den Lagerbestand des Pizzaladens. Kann in diesem Projekt als ein allgemeines Lager betrachtet werden.
+|Inventargegenstand |Repräsentiert die Anzahl eines Lebensmittels im Inventar.
+|Produktkatalog |Ein Produktkatalog ist eine Gruppe von Lebensmittel, die im Geschäft angeboten und durch den Nutzer erkundet werden können.
+|Warenkorb |Ein Warenkorb ist ein temporärer Speicher von Produkten, die der Kunde aussucht. Sollte ein Kunde sich dazu entscheiden, die ausgewählten Produkte zu kaufen, wird eine Bestellung erstellt.
+|Bestellung  |Eine Bestellung wird genutzt, um die Produkte, die der Kunde kaufen möchte, zu repräsentieren. Eine Bestellung kann variierende Status einnehmen passend zu dem momentanen Verarbeitungsschritt des Einkaufs.
+|Status  |Status repräsentiert den momentanen Verarbeitungsschritt, der zur betroffenen Bestellung gehört. 
+
+OFFEN: Die Bestellung wurde vom System erstellt, jedoch noch nicht
+verarbeitet.
+
+BEZAHLT: Der Kunde hat seine Bestellung bezahlt.
+
+IM OFEN: Sollte der Kunde eine oder mehr Pizzen bestellt haben, so befinden sie sich nun im Ofen. Die benötigten Zutaten werden im Inventar reduziert.
+
+IN LIEFERUNG: Der Backprozess ist abgeschlossen und die Pizza wird durch einen Lieferanten an den Kunden geliefert.
+
+ABGESCHLOSSEN: Die Bestellung wurde erfolgreich abgeschlossen und der Kunde hat seine Bestellung erhalten.
+
+STORNIERT: Die Bestellung wurde durch den Kunden oder den Chef abgebrochen.
+|Produkt |Repräsentiert die Anzahl der Lebensmittel im Warenkorb.
+|Lebensmittel |Allgemeines Produkt des Pizzaladens.
+|Essen |Essen ist eine mögliche Art von Lebensmittel, welche zur Kategorisierung genutzt wird.
+|Trinken |Trinken ist eine mögliche Art von Lebensmittel, welche zur Kategorisierung genutzt wird.
+|Pizza  |Pizza ist eine mögliche Art von Essen, bei der der Kunde sich Zutaten selbst zusammenstellen oder alternativ aus einer Auswahl von bereits vorgefertigten Gerichten wählen kann.
+|Zutat  |Zutaten sind Bestandteile von Pizzen.
+|Foto  |Fotos werden im Produktkatalog angezeigt, um die Lebensmittel zu repräsentieren
 |===
 
 == Akzeptanztestfälle
