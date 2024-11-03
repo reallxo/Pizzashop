@@ -1008,24 +1008,22 @@ Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein m
 
 == GUI Prototyp
 
-In diesem Kapitel soll ein Entwurf der Navigationsmöglichkeiten und Dialoge des Systems erstellt werden.
-Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wie sein System visuell umgesetzt werden soll.
-Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
-
 === Überblick: Dialoglandkarte
-Erstellen Sie ein Übersichtsdiagramm, das das Zusammenspiel Ihrer Masken zur Laufzeit darstellt. Also mit welchen Aktionen zwischen den Masken navigiert wird.
-//Die nachfolgende Abbildung zeigt eine an die Pinnwand gezeichnete Dialoglandkarte. Ihre Karte sollte zusätzlich die Buttons/Funktionen darstellen, mit deren Hilfe Sie zwischen den Masken navigieren.
+Die nachfolgende Abbildung zeigt eine an die Pinnwand gezeichnete Dialoglandkarte. Ihre Karte sollte zusätzlich die Buttons/Funktionen darstellen, mit deren Hilfe Sie zwischen den Masken navigieren.
 
 image::./models/analysis/dialogmap/dialogkarte.png[title="Dialoglandkarte des {project_name} Projekts"]
 
 === Dialogbeschreibung
-Für jeden Dialog:
 
-1. Kurze textuelle Dialogbeschreibung eingefügt: Was soll der jeweilige Dialog? Was kann man damit tun? Überblick?
-2. Maskenentwürfe (Screenshot, Mockup)
-3. Maskenelemente (Ein/Ausgabefelder, Aktionen wie Buttons, Listen, …)
-4. Evtl. Maskendetails, spezielle Widgets
-
+image::./models/analysis/GUI Prototyp/Prototyp_Standort.png[title="Landing Page zur Auswahl des Standortes"]
+image::./models/analysis/GUI Prototyp/Prototyp_Einloggen.png[title="Login Screen bzw. Regestrierungsscreen"]
+image::./models/analysis/GUI Prototyp/Prototyp_Pizza.png[title="Screen zur Auswahl der geewünschten Pizza"]
+image::./models/analysis/GUI Prototyp/Prototyp_Getranke.png[title="Screen zur Auswahl der Getränke und Salte"]
+image::./models/analysis/GUI Prototyp/Prototyp_Zahlungsvorgang.png[title="Screen zur Abschließung der Bezahlung"]
+image::./models/analysis/GUI Prototyp/Prototyp_Bestellbestatigung.png[title="Anzeige der Bestellestätitung bei erfolgreicher Zahlung"]
+image::./models/analysis/GUI Prototyp/Prototyp_Ofenubersicht.png[title="Overview über die Auslastung der Pizzaöfen"]
+image::./models/analysis/GUI Prototyp/Prototyp_Steuerzentrale.png[title="Übersicht der Internen Funktionen"]
+image::./models/analysis/GUI Prototyp/Prototyp_Bestellverlauf.png[title="Kundenüberischt des eigenen Bestellverlaufes"]
 == Datenmodell
 
 === Überblick: Klassendiagramm
