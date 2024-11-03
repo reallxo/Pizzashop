@@ -141,10 +141,551 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
 
 === Anwendungsfallbeschreibungen
-Dieser Unterabschnitt beschreibt die Anwendungsfälle. In dieser Beschreibung müssen noch nicht alle Sonderfälle und Varianten berücksichtigt werden. Schwerpunkt ist es, die wichtigsten Anwendungsfälle des Systems zu finden. Wichtig sind solche Anwendungsfälle, die für den Auftraggeber, den Nutzer den größten Nutzen bringen.
-Für komplexere Anwendungsfälle ein UML-Sequenzdiagramm ergänzen.
-Einfache Anwendungsfälle mit einem Absatz beschreiben.
-Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem einzigen zusammengefasst werden.
+[[UC0000]]
+|===
+|ID                         |<<UC0000>>
+|Name                       |Login
+|Beschreibung               |Der registrierte User soll sich in seinen Account einloggen können.
+|Akteure                    |Registrierter User
+|Auslöser                   |Der User will sich in sein Kunden-, Mitarbeiter- oder Bosskonto einloggen.
+|Voraussetzung              |Er muss sich registriert haben. Er darf nicht bereits eingeloggt sein.
+|Essenzielle Schritte       a|
+- Auf den „Login“-Button drücken
+- Username/-email eingeben
+- Passwort eingeben
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0001]]
+|===
+|ID                         |<<UC0001>>
+|Name                       |Logout
+|Beschreibung               |Der eingeloggte User will sich ausloggen.
+|Akteure                    |Registrierter User
+|Auslöser                   |Der User
+|Voraussetzung              |Der User muss eingeloggt sein.
+|Essenzielle Schritte       a|* Der User drückt auf den „Logout“-Button
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0002]]
+|===
+|ID                         |<<UC0002>>
+|Name                       |Eigenes Konto schließen
+|Beschreibung               |Der registrierte User soll die Möglichkeit haben, seinen Account selbst zu schließen.
+|Akteure                    |Registrierter User
+|Auslöser                   |Der registrierte User will nicht mehr die Rechte vom aktuellen Rang besitzen und in Zukunft nicht Gebrauch davon machen.
+|Voraussetzung              |User ist eingeloggt.
+|Essenzielle Schritte       a|- User geht auf „Konto schließen“
+                             - User wird darum gebeten, es erneut zu bestätigen und ob er sich sicher sei.
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0010]]
+|===
+|ID                         |<<UC0010>>
+|Name                       |Registrieren
+|Beschreibung               |Der unregistrierte User erstellt sich ein Kundenkonto.
+|Akteure                    |Unregistrierter User
+|Auslöser                   |Der User will von einer Aktivität Gebrauch machen, auf die der unregistrierte User kein Recht hat.
+|Voraussetzung              |User ist nicht bereits registriert.
+|Essenzielle Schritte       a|- Auf „Registrieren“-Knopf drücken
+                             - Name eingeben
+                             - Passwort eingeben
+                             - Adresse angeben
+                             - Telefonnummer angeben
+|Erweiterung                a|- Andere Kontaktdaten ergänzen (Emailadresse etc.)
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0020]]
+|===
+|ID                         |<<UC0020>>
+|Name                       |Mitarbeiter promoten
+|Beschreibung               |Boss promotet Kundenkonto zu Mitarbeiterkonto.
+|Akteure                    |Boss, Mitarbeiter
+|Auslöser                   |Boss will einen neuen Mitarbeiter einstellen.
+|Voraussetzung              |Mitarbeiter ist nicht bereits als Mitarbeiter registriert. Mitarbeiter besitzt Kundenkonto.
+|Essenzielle Schritte       a|- Boss loggt sich in Admin-Konto ein
+                             - Boss drückt auf „Zu Mitarbeiter erheben“
+                             - Boss wählt Kundenkonto aus
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0021]]
+|===
+|ID                         |<<UC0021>>
+|Name                       |Daten sehen
+|Beschreibung               |Boss kann Daten aller User-Konten sehen. Dazu zählen Name, Kontaktdaten, Anzahl Bestellungen; jedoch nicht das Passwort.
+|Akteure                    |Boss
+|Auslöser                   |Boss benötigt entsprechende Daten oder mit Einverständnis der User soll eine Statistik o.Ä. erstellt werden.
+|Voraussetzung              a|- Boss muss eingeloggt sein.
+|Essenzielle Schritte       a|- Boss klickt auf „Nutzerdaten“-Button
+|Erweiterung                a|- Offene Kautionen werden angezeigt
+                             - Nach Anliegen des Boss’ relevante Daten anzeigen
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0022]]
+|===
+|ID                         |<<UC0022>>
+|Name                       |Konto schließen
+|Beschreibung               |Der Boss will von einem Kunden oder Mitarbeiter das Konto schließen.
+|Akteure                    |Boss
+|Auslöser                   |Ein Kunde will nicht mehr bei „Papa-Pizza“ bestellen und ist sich dem sicher. Ein Mitarbeiter hat oder wurde gekündigt.
+|Voraussetzung              |Der Boss ist eingeloggt.
+|Essenzielle Schritte       a|- Der Boss drückt auf „Konto entfernen“
+                             - Der Boss wählt Nutzer aus Liste aus
+                             - Der Boss muss in einem Dialog oder Alert bestätigen
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0100]]
+|===
+|ID                         |<<UC0100>>
+|Name                       |Angebot sehen
+|Beschreibung               |Der Nutzer kann alle erwerbbaren Produkte sehen.
+|Akteure                    |Nutzer
+|Auslöser                   |Der Nutzer interessiert sich für das Angebot der Lebensmittel.
+|Voraussetzung              |-
+|Essenzielle Schritte       |Der Nutzer geht auf den „Angebot“-Button in der Navigationsleiste
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0110]]
+|===
+|ID                         |<<UC0110>>
+|Name                       |Filiale wählen
+|Beschreibung               |Der Kunde wählt aus, von welcher Filiale er den Angebotskatalog sehen möchte.
+|Akteure                    |Kunde
+|Auslöser                   |Der Kunde will ein Angebot entsprechend der ausgewählten Filiale erhalten. Der Standort ist ggf. gelegener, der Kunde will stöbern oder das Angebot ist subjektiv vielversprechender.
+|Voraussetzung              |Der Kunde ist eingeloggt.
+|Essenzielle Schritte       a|- Der Kunde geht auf den „Angebots“-Tab in der Navigationsleiste
+                             - Der Kunde wählt die entsprechende Filiale aus
+|Erweiterung                a|- Eine neue Filiale öffnet zukünftig und kann hinzugefügt werden
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0111]]
+|===
+|ID                         |<<UC0111>>
+|Name                       |Pizza zusammenstellen
+|Beschreibung               |Der Kunde kann sich aus den Zutaten seiner Wahl eine Custom-Pizza erstellen und zu seinem Warenkorb (entsprechend <<UC0200>>) hinzufügen.
+|Akteure                    |Kunde
+|Auslöser                   |Der Kunde will eine Pizza komplett nach Zutaten der eigenen Präferenz zusammenstellen.
+|Voraussetzung              a|- Entsprechende Zutaten sind auf Vorrat.
+|Essenzielle Schritte       a|- Kunde wählt Filiale aus
+                             - Kunde wählt Soße aus
+                             - Kunde wählt Zutaten + Quantität der Zutaten aus
+                             - Kunde drückt auf „Hinzufügen“
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0112]]
+|===
+|ID                         |<<UC0112>>
+|Name                       |Pizza-Template wählen
+|Beschreibung               |Der Kunde darf ein vorher vorgefertigtes Template als Pizza auswählen und (entsprechend <<UC0200>>) zu seinem Warenkorb hinzufügen.
+|Akteure                    |Kunde
+|Auslöser                   |Kunde will sich nicht den Aufwand machen, eine Pizza komplett nach <<UC0111>> selbst zusammenzustellen.
+|Voraussetzung              |Zutaten sind auf Vorrat.
+|Essenzielle Schritte       a|- Kunde wählt Filiale aus
+                             - Kunde wählt Template aus
+                             - Kunde drückt auf Hinzufügen
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0113]]
+|===
+|ID                         |<<UC0113>>
+|Name                       |Getränke und Beilagen wählen
+|Beschreibung               |Kunde kann Getränk oder Beilagen wie Salat auswählen und (entsprechend <<UC0200>>) seinem Warenkorb hinzufügen.
+|Akteure                    |Kunde
+|Auslöser                   |Kunde will neben Hauptgericht ein Getränk oder Beilage dazubestellen.
+|Voraussetzung              |-
+|Essenzielle Schritte       a|- Kunde wählt Filiale aus
+                             - Kunde wählt Produkt seiner Wahl aus
+                             - Kunde drückt auf „Hinzufügen“
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0120]]
+|===
+|ID                         |<<UC0120>>
+|Name                       |Preise ändern
+|Beschreibung               |Boss kann Preise von Speisen, Beilagen und Getränken verändern.
+|Akteure                    |Boss
+|Auslöser                   |Boss will Preise erhöhen aufgrund von zu wenig Umsatz oder teureren Zutaten oder ggf. auch senken.
+|Voraussetzung              |Boss ist eingeloggt.
+|Essenzielle Schritte       a|- Boss drückt „Preise ändern“
+                             - Boss wählt Produkt aus
+                             - Boss gibt neuen Preis ein
+                             - Boss drückt ändern
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0200]]
+|===
+|ID                         |<<UC0200>>
+|Name                       |Produkt hinzufügen
+|Beschreibung               |Warenkorb des Kunden wird um ein zuvor ausgewähltes Produkt erweitert.
+|Akteure                    |Kunde
+|Auslöser                   |Kunde wählt Pizza, Getränk oder Beilage aus.
+|Voraussetzung              |<<UC0111>>, <<UC0112>>, <<UC0113>>
+|Essenzielle Schritte       |-
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0210]]
+|===
+|ID                         |<<UC0210>>
+|Name                       |Produkt entfernen
+|Beschreibung               |Kunde kann ein in <<UC0200>> hinzugefügtes Produkt wieder aus Warenkorb entfernen.
+|Akteure                    |Kunde
+|Auslöser                   |Kunde hat sich umentschieden oder Produkt per Missclick hinzugefügt.
+|Voraussetzung              |Warenkorb ist nicht leer.
+|Essenzielle Schritte       a|- Kunde drückt auf „Warenkorb“
+                             - Kunde wählt ungewolltes Produkt aus
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0211]]
+|===
+|ID                         |<<UC0211>>
+|Name                       |Gratisgetränk wählen
+|Beschreibung               |Der Kunde wählt ab Mindesbestellwert ein nicht kostenpflichtiges Getränk aus.
+|Akteure                    |Kunde
+|Auslöser                   |Kunde erreicht Mindestbestellwert und ist nun im Warenkorb.
+|Voraussetzung              |Kunde hat eine Bestellung von mindestens 30 Euro.
+|Essenzielle Schritte       a|- Kunde drückt auf „Warenkorb“
+                             - Kunde wählt Gratisgetränk aus
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0212]]
+|===
+|ID                         |<<UC0212>>
+|Name                       |Garnitur dazubestellen
+|Beschreibung               |Der Kunde bestellt „Papa-Pizza“-Essgarnitur. Kaution wird berechnet (<<UC0321>>) doch wird durch Rückgabe (<<UC1110>>) erstattet (<<UC0322>>). Kaution ist als 15€ Aufpreis in Bestellwert enthalten.
+|Akteure                    |Kunde
+|Auslöser                   |Kunde will mit Essgarnitur essen.
+|Voraussetzung              |-
+|Essenzielle Schritte       a|- Kunde drückt auf „Warenkorb“
+                             - Kunde drückt auf „Garnitur dazubestellen“
+|Erweiterung                a|- Mehrere Garnituren pro Kunde dazubestellen
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0213]]
+|===
+|ID                         |<<UC0213>>
+|Name                       |Lieferung oder Abholen
+|Beschreibung               |Der Kunde darf entscheiden, ob seine Pizza geliefert werden soll oder er sie selbst in der Filiale abholt, es wird dann ein Rabatt berechnet (<<UC0320>>).
+|Akteure                    |Kunde
+|Auslöser                   |Kunde will sich entweder liefern lassen oder sie selbst abholen.
+|Voraussetzung              |Warenkorb ist nicht leer.
+|Essenzielle Schritte       a|- Kunde drückt auf Warenkorb
+                             - Kunde drückt auf „Lieferung“ oder „Abholen“
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0214]]
+|===
+|ID                         |<<UC0214>>
+|Name                       |Bezahlen
+|Beschreibung               |Der Kunde will seine Bestellung bezahlen und die Bestellung wird (entsprechend <<UC0300>>) erstellt.
+|Akteure                    |Kunde
+|Auslöser                   |Kunde will nun Bestellung aufgeben.
+|Voraussetzung              |Warenkorb ist nicht leer. Bestellung oder Abholung ist ausgewählt.
+|Essenzielle Schritte       a|- Kunde geht auf „Warenkorb“
+                             - Kunde wurde mit <<UC0213>> konfrontiert
+                             - Kunde geht auf „kostenpflichtig bestellen“
+|Erweiterung                a|- Verschiedene Zahlungsmittel hinzufügen
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0300]]
+|===
+|ID                         |<<UC0300>>
+|Name                       |(Bestellung) Wird erstellt
+|Beschreibung               |Die Bestellung wird nach dem Bezahlvorgang des Kunden erstellt (<<UC0214>>).
+|Akteure                    |-
+|Auslöser                   |Bestellung wurde bezahlt und somit in Auftrag gegeben.
+|Voraussetzung              |<<UC0214>>
+|Essenzielle Schritte       |-
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0310]]
+|===
+|ID                         |<<UC0310>>
+|Name                       |Annehmen
+|Beschreibung               |Lieferant kann die Bestellung als Auftrag annehmen und darf sie somit ausliefern.
+|Akteure                    |Lieferant
+|Auslöser                   |Lieferant will Auftrag annehmen.
+|Voraussetzung              |Lieferant besitzt nicht bereits einen Auftrag. Lieferant hält sich in der Filiale auf.
+|Essenzielle Schritte       a|- Lieferant drückt auf „Aufträge“
+                             - Lieferant wählt Auftrag seiner Wahl aus
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0311]]
+|===
+|ID                         |<<UC0311>>
+|Name                       |Abschließen
+|Beschreibung               |Lieferant gibt an, dass er seine Bestellung ausgeliefert hat.
+|Akteure                    |Lieferant
+|Auslöser                   |Lieferant steht wieder für einen Auftrag zur Verfügung.
+|Voraussetzung              |Lieferant hat zuvor Bestellung in <<UC0310>> angenommen und zum Kunden gebracht.
+|Essenzielle Schritte       a|- Lieferant drückt auf „Aufträge“
+                             - Lieferant drückt auf „Abschließen“
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0320]]
+|===
+|ID                         |<<UC0320>>
+|Name                       |Rabatt berechnen
+|Beschreibung               |Aufgerufen von <<UC0213>> wird bei Auswahl von Abholung ein Rabatt von 10% auf den Bestellwert berechnet.
+|Akteure                    |-
+|Auslöser                   |<<UC0213>>
+|Voraussetzung              |Abholung ausgewählt
+|Essenzielle Schritte       |Siehe <<UC0213>>
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0321]]
+|===
+|ID                         |<<UC0321>>
+|Name                       |Kaution berechnen
+|Beschreibung               |Nach Ausleihen der Garnitur wird 15€ Aufpreis auf Bestellwert berechnet.
+|Akteure                    |-
+|Auslöser                   |Garnitur ausgeliehen (<<UC1100>>), ausgelöst durch dazubestellte Garnitur (<<UC0212>>).
+|Voraussetzung              |-
+|Essenzielle Schritte       |Siehe <<UC0212>>
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0322]]
+|===
+|ID                         |<<UC0322>>
+|Name                       |Kaution erstatten
+|Beschreibung               |Nach Rückgabe der Garnitur (<<UC1110>>) wird die Kaution von 15€ erstattet.
+|Akteure                    |-
+|Auslöser                   |<<UC1110>>
+|Voraussetzung              |-
+|Essenzielle Schritte       |-
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0330]]
+|===
+|ID                         |<<UC0330>>
+|Name                       |Stornieren
+|Beschreibung               |Kunde will seine Bestellung stornieren. Nach erfolgreicher Stornierung wird der Bestellwert erstattet.
+|Akteure                    |Kunde
+|Auslöser                   |Kunde hat sich aus verschiedensten Gründen umentschieden und will die Bestellung abbrechen.
+|Voraussetzung              |Bestellung wurde erstellt <<UC0300>>. Bestellung befindet sich noch im Ofen, also <<UC1002>> „Pizza rausnehmen“ ist noch nicht eingetreten.
+|Essenzielle Schritte       a|- Kunde drückt „Bestellung“
+                             - Kunde drückt „Stornieren“
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0340]]
+|===
+|ID                         |<<UC0340>>
+|Name                       |Einsehen
+|Beschreibung               |Registrierte User können ihre eigene Bestellhistorie sehen. Boss kann von allen registrierten Usern Bestellhistorie und aktuell laufende Bestellungen sehen.
+|Akteure                    |Boss, Registrierter User
+|Auslöser                   |Boss braucht Daten von Bestellung(en)
+|Voraussetzung              |-
+|Essenzielle Schritte       a|- Boss geht auf „Bestellungen“
+                             - Boss wählt „laufende Bestellungen“ oder „frühere Bestellungen“
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0400]]
+|===
+|ID                         |<<UC0400>>
+|Name                       |Timer starten
+|Beschreibung               |Bäcker startet Timer für Ofen, welcher dann ebenfalls gestartet wird.
+|Akteure                    |Bäcker
+|Auslöser                   |Bäcker wählt Bestellung aus, für welche er Timer von Pizza startet.
+|Voraussetzung              |Timer ist nicht bereits an für jeweilige Pizza. Ein Ofen ist frei.
+|Essenzielle Schritte       a|- Bäcker geht auf Timer starten
+                             - Bäcker wählt Pizza aus
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0401]]
+|===
+|ID                         |<<UC0401>>
+|Name                       |Timer stoppen
+|Beschreibung               |Timer muss nach Stornierung (<<UC0330>>) gestoppt werden, was den Ofen ausstellt (<<UC1001>>).
+|Akteure                    |Bäcker
+|Auslöser                   |<<UC0330>>
+|Voraussetzung              |-
+|Essenzielle Schritte       a|- Bäcker geht auf „Öfen“
+                             - Bäcker wählt Ofen aus und drückt „Stoppen“
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0410]]
+|===
+|ID                         |<<UC0410>>
+|Name                       |Anzahl ändern
+|Beschreibung               |Boss kann vierteljährlich Ofenanzahl nach Bedarf hoch- oder runterstellen.
+|Akteure                    |Boss
+|Auslöser                   |Zu hohe Auslastung der Öfen => höhere Anzahl. Zu viele freie Öfen => niedrigere Anzahl.
+|Voraussetzung              |Bei Runterstellen der Anzahl sind nicht alle Öfen in Betrieb.
+|Essenzielle Schritte       a|- Boss geht auf Tab „Öfen“
+                             - Boss stellt Regler nach Bedarf hoch oder runter
+|Erweiterung                a|- Boss kann zu beliebigem Zeitpunkt Anzahl verändern
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0500]]
+|===
+|ID                         |<<UC0500>>
+|Name                       |Bestand sehen
+|Beschreibung               |Boss sieht von welchen Zutaten, Getränken und Beilagen noch wieviel vorhanden ist.
+|Akteure                    |Boss
+|Auslöser                   |Boss braucht Information über Lagerbestand, bspw. um nachzubestellen.
+|Voraussetzung              |-
+|Essenzielle Schritte       a|- Boss geht auf „Bestand“
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0501]]
+|===
+|ID                         |<<UC0501>>
+|Name                       |Bestand auffüllen
+|Beschreibung               |Boss kann nach Lieferung die Quantität von Zutaten und Getränken erhöhen.
+|Akteure                    |Boss
+|Auslöser                   |Lieferung eingetroffen. Fehlerhafte Bestandsmenge.
+|Voraussetzung              |Aufgefüllte Zutaten wirklich vorhanden.
+|Essenzielle Schritte       a|- Boss geht auf „Bestand“
+                             - Boss erhöht Anzahl von entsprechender Zutat
+|Erweiterung                |- Bestand aktiv niedriger stellen
+|Funktionale Voraussetzung  |
+|===
+
+[[UC0510]]
+|===
+|ID                         |<<UC0510>>
+|Name                       |Menge reduzieren
+|Beschreibung               |Die Menge an Zutaten wird nach Abschließen einer Bestellung reduziert (<<UC0300>>).
+|Akteure                    |-
+|Auslöser                   |<<UC0300>> ausgelöst von bezahlendem Kunden <<UC0214>>.
+|Voraussetzung              |Siehe <<UC0214>>
+|Essenzielle Schritte       |-
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC1000]]
+|===
+|ID                         |<<UC1000>>
+|Name                       |Anstellen
+|Beschreibung               |Nach Starten des Timers (<<UC0400>>) startet der Bäcker den Ofen.
+|Akteure                    |Bäcker
+|Auslöser                   |Timer wird gestartet <<UC0400>>.
+|Voraussetzung              |Siehe <<UC0400>>
+|Essenzielle Schritte       a|- Bäcker betätigt den An-Knopf auf Ofen
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC1001]]
+|===
+|ID                         |<<UC1001>>
+|Name                       |Ausstellen
+|Beschreibung               |Bäcker muss nach Stornierung (<<UC0330>>) Timer stoppen (<<UC0401>>) und Ofen ausschalten.
+|Akteure                    |Bäcker
+|Auslöser                   |<<UC0330>>, <<UC0401>>
+|Voraussetzung              |-
+|Essenzielle Schritte       a|- Bäcker betätigt den Aus-Knopf auf Ofen
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC1002]]
+|===
+|ID                         |<<UC1002>>
+|Name                       |Pizza rausnehmen
+|Beschreibung               |Die Pizza muss nach Ablaufen des Timers bei Annahme der Bestellung (<<UC0310>>) oder Abholung (<<UC1200>>) aus dem Ofen genommen werden.
+|Akteure                    |Bäcker
+|Auslöser                   |<<UC0310>> oder <<UC1200>>
+|Voraussetzung              |Der Timer muss zuvor abgelaufen sein.
+|Essenzielle Schritte       a|- Pizza wird aus Ofen geholt
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC1100]]
+|===
+|ID                         |<<UC1100>>
+|Name                       |(Garnitur) Ausleihen
+|Beschreibung               |Garnitur wird von Kunden im Warenkorb dazugwählt (<<UC0212>>), Garnitur wird also ausgeliehen und Kaution draufgerechnet (<<UC0321>>).
+|Akteure                    |-
+|Auslöser                   |<<UC0212>>
+|Voraussetzung              |-
+|Essenzielle Schritte       |-
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC1110]]
+|===
+|ID                         |<<UC1110>>
+|Name                       |Zurückgeben
+|Beschreibung               |Der Kunde gibt die ausgeliehene Garnitur zurück, woraufhin seine Kaution erstattet wird (<<UC0322>>).
+|Akteure                    |Kunde
+|Auslöser                   |Kunde will Kaution erstattet bekommen.
+|Voraussetzung              |Kaution ist nicht nach vier Wochen verfallen.
+|Essenzielle Schritte       |-
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
+[[UC1200]]
+|===
+|ID                         |<<UC1200>>
+|Name                       |Abholen
+|Beschreibung               |Kunde holt nach Auswahl „Abholen“ in <<UC0213>> seine Bestellung ab, die noch aus dem Ofen geholt werden muss (<<UC1002>>).
+|Akteure                    |Kunde
+|Auslöser                   |Bestellung ist fertiggestellt.
+|Voraussetzung              |Timer ist abgelaufen (siehe <<UC1002>>).
+|Essenzielle Schritte       |-
+|Erweiterung                |-
+|Funktionale Voraussetzung  |
+|===
+
 
 == Funktionale Anforderungen
 
@@ -156,8 +697,8 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 |Name
 |Beschreibung
 
-[[F0010]]
-|<<F0010>>
+
+|[[F0010]]<<F0010>>
 |v0.1
 |Authentifizierung/Anmeldung
 a|
@@ -169,8 +710,7 @@ Angabe der folgenden Informationen authentifizieren können:
 * Passwort
 
 
-[[F0020]]
-|<<F0020>>
+|[[F0020]]<<F0020>>
 |v0.1
 |Registrierung
 a|
@@ -181,48 +721,42 @@ Das System soll einem nicht authentifizierten Benutzer die Möglichkeit bieten, 
 * Lieferadress
 
 
-[[F0021]]
-|<<F0021>>
+|[[F0021]]<<F0021>>
 |v0.1
 |Registrierung validieren
 a|
 Das System soll in der Lage sein, die von einem unregistrierten Benutzer angegebenen Daten zu validieren. Die Einzigartigkeit des Benutzernamens muss gewährleistet sein. Der Benutzer muss über Verstöße gegen Beschränkungen informiert werden.
 
 
-[[F0100]]
-|<<F0100>>
+|[[F0100]]<<F0100>>
 |v0.1
 |Lager/Inventar
 a|
 Das System muss in der Lage sein, Daten über das Lager in einem Inventar dauerhaft zu speichern.
 
 
-[[F0101]]
-|<<F0101>>
+|[[F0101]]<<F0101>>
 |v0.1
 |Lagerbestand reduzieren
 a|
 Das System muss in der Lage sein, den Bestand eines Produkts im Lager zu verringern.
 
 
-[[F0110]]
-|<<F0110>>
+|[[F0110]]<<F0110>>
 |v0.1
 |Katalog ansehen
 a|
 Das System muss einem Benutzer die Möglichkeit geben, den Inhalt des Katalogs einzusehen.
 
 
-[[F0200]]
-|<<F0200>>
+|[[F0200]]<<F0200>>
 |v0.1
 |Warenkorb
 a|
 Das System stellt jedem registrierten und authentifizierten Nutzer einen Warenkorb zur Verfügung, in dem er ausgewählte Produkte vorübergehend speichern kann.
 
 
-[[F0201]]
-|<<F0201>>
+|[[F0201]]<<F0201>>
 |v0.1
 |Produkt zum Warenkorb hinzufügen
 a|
@@ -231,8 +765,7 @@ Das System bietet einem registrierten und authentifizierten Benutzer die Möglic
 Nichtauthentifizierte Benutzer werden aufgefordert, sich zu authentifizieren, um ihren Einkaufswagen zu sehen.
 
 
-[[F0210]]
-|<<F0210>>
+|[[F0210]]<<F0210>>
 |v0.1
 |Warenkorb ansehen
 a|
@@ -244,32 +777,28 @@ Das System muss einem authentifizierten Benutzer die Möglichkeit geben, auf sei
 * Gesamtpreis des Warenkorbs
 
 
-[[F0220]]
-|<<F0220>>
+|[[F0220]]<<F0220>>
 |v0.1
 |Produkte im Warenkorb kaufen
 a|
 Das System muss einem authentifizierten Benutzer die Möglichkeit bieten, den Inhalt seines Warenkorbs zu kaufen. Beim Versuch, den Inhalt des Warenkorbs zu kaufen, muss die potenzielle Bestellung validiert werden (<<F0230>>). Eine Bestellung muss erstellt werden, wenn der Bestand ausreichend ist.
 
 
-[[F0230]]
-|<<F0230>>
+|[[F0230]]<<F0230>>
 |v0.1
 |Ausreichende Bestände validieren
 a|
 Das System muss in der Lage sein zu überprüfen, ob der aktuelle Bestand eines Produkts mindestens einer gewünschten Menge entspricht.
 
 
-[[F0240]]
-|<<F0240>>
+|[[F0240]]<<F0240>>
 |v0.1
 |Bestellungen
 a|
 Das System muss in der Lage sein, Aufträge dauerhaft zu speichern.
 
 
-[[F0241]]
-|<<F0241>>
+|[[F0241]]<<F0241>>
 |v0.1
 |Bestellung anlegen
 a|
@@ -277,32 +806,28 @@ Das System muss in der Lage sein, eine Bestellung aus dem Inhalt eines Warenkorb
 Eine Bestellung wird mit dem Status „OFFEN“ initialisiert.
 
 
-[[F0242]]
-|<<F0242>>
+|[[F0242]]<<F0242>>
 |v0.1
 |Bestellung bezahlen
 a|
 Das System muss die Möglichkeit bieten, eine bestehende „OFFENE“ Bestellung mit verschiedenen Zahlungsmethoden zu bezahlen. Nachdem der Auftrag bezahlt wurde, muss sein Status auf „BEZAHLT“ gesetzt werden.
 
 
-[[F0243]]
-|<<F0243>>
+|[[F0243]]<<F0243>>
 |v0.1
 |Bestellung archivieren
 a|
 Das System muss in der Lage sein, einen Auftrag in der Bestellübersicht zu archivieren. Ein Auftrag wird archiviert, indem der Status auf „ABGESCHLOSSEN“ gesetzt wird.
 
 
-[[F0300]]
-|<<F0300>>
+|[[F0300]]<<F0300>>
 |v0.1
 |Kundenliste anzeigen
 a|
 Das System muss einem Chef die Möglichkeit bieten, alle im System registrierten Kunden einzusehen.
 
 
-[[F0244]]
-|<<F0244>>
+|[[F0244]]<<F0244>>
 |v0.1
 |Bestellungen ansehen
 a|
@@ -314,16 +839,14 @@ Für jede Bestellung werden die folgenden Informationen angezeigt:
 * bezahlter GesamtpreisdesAuftrags
 
 
-[[F0245]]
-|<<F0245>>
+|[[F0245]]<<F0245>>
 |v0.1
 |Bestellung erstellen
 a|
 Das System muss in der Lage sein, automatisch eine Bestellung zu erstellen, wenn ein Kunde die im Warenkorb befindlichen Produkte kaufen möchte. Die Bestellung muss mit der aktuellen Uhrzeit erstellt werden.
 
 
-[[F0300]]
-|<<F0300>>
+|[[F0300]]<<F0300>>
 |v0.1
 |Inventar ansehen
 a|
@@ -340,8 +863,7 @@ angezeigt:
 * Aktueller Bestand (Menge)
 
 
-[[F0400]]
-|<<F0400>>
+|[[F0400]]<<F0400>>
 |v0.1
 |Kaution hinterlegen
 a|
@@ -351,16 +873,14 @@ bei der Bestellung hinzuzufügen
 und anzuzeigen.
 
 
-[[F0401]]
-|<<F0401>>
+|[[F0401]]<<F0401>>
 |v0.1
 |Kaution anzeigen
 a|
 Der Kautionsbetrag wird im Bestellverlauf/der Bestellübersicht und auf der Rechnung angezeigt
 
 
-[[F0402]]
-|<<F0402>>
+|[[F0402]]<<F0402>>
 |v0.1
 |Kaution abhaken
 a|
@@ -370,8 +890,7 @@ dass die Essgarnitur
 zurückgegeben wurde.
 
 
-[[F0500]]
-|<<F0500>>
+|[[F0500]]<<F0500>>
 |v0.1
 |Anzahl der Öfen ändern
 a|
@@ -380,8 +899,7 @@ Möglichkeit haben, die Anzahl
 der Öfen zu ändern.
 
 
-[[F0600]]
-|<<F0600>>
+|[[F0600]]<<F0600>>
 |v0.1
 |Preise ändern
 a|
@@ -390,8 +908,7 @@ Möglichkeit haben, die Preise der
 Lebensmittel zu ändern.
 
 
-[[F0700]]
-|<<F0700>>
+|[[F0700]]<<F0700>>
 |v0.1
 |Standort ändern
 a|
@@ -400,8 +917,7 @@ haben, einen der drei Standorte
 von Papa Pizza zu wählen.
 
 
-[[F0800]]
-|<<F0800>>
+|[[F0800]]<<F0800>>
 |v0.1
 |Pizza backen
 a|
@@ -411,8 +927,7 @@ den Backprozess der Bestellung zu starten
 (5-Minuten-Timer).
 
 
-[[F0900]]
-|<<F0900>>
+|[[F0900]]<<F0900>>
 |v0.1
 |Lieferstatus aktualisieren
 a|
@@ -423,8 +938,7 @@ sie auf “ABGESCHLOSSEN”
 setzen.
 
 
-[[F0910]]
-|<<F0910>>
+|[[F0910]]<<F0910>>
 |v0.1
 |Lieferzeitraum angeben
 a|
@@ -433,8 +947,7 @@ nach der Bestellung einen
 Lieferzeitraum nennen.
 
 
-[[F1000]]
-|<<F1000>>
+|[[F1000]]<<F1000>>
 |v0.1
 |Bestellung stornieren
 a|
@@ -453,24 +966,21 @@ Bestellung zu stornieren.
 |Beschreibung
 
 
-[[KF0010]]
-|<<KF0010>>
+|[[KF0010]]<<KF0010>>
 |v0.1
 |Sprachwechsel
 a|
 Der Benutzer kann zwischen Sprachen wechseln.
 
 
-[[KF0020]]
-|<<KF0020>>
+|[[KF0020]]<<KF0020>>
 |v0.1
 |Warnung bei geringem Lagerbestand
 a|
 Der Administrator bekommt eine Warnung, wenn der Bestand eines Produktes bzw. einer Zutat niedrig ist.
 
 
-[[KF0030]]
-|<<KF0030>>
+|[[KF0030]]<<KF0030>>
 |v0.1
 |Mobile Ansicht
 a|
@@ -512,6 +1022,7 @@ Für jeden Dialog:
 === Überblick: Klassendiagramm
 UML-Analyseklassendiagramm
 
+[[KlassenundEnumeration]]
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
 
@@ -920,22 +1431,22 @@ Kunde - Allgemeiner Kunde (könnte auch Mitarbeiter/Chef sein, da diese ebenfall
 |Registrierung   |Prozess, bei dem ein neuer Account im System erstellt wird, welcher einen Nutzer repräsentiert
 |Rolle   |Die Rolle eines Nutzers (Boss, Kunde, Lieferant, …)
 |System   |Allgemeiner Begriff für das Softwaresystem, was während des Projektes implementiert werden soll
-|Nutzer   |Siehe [Klassen und Enumeration]
-|Papa Pizza   |Siehe [Klassen und Enumeration]
-|Lager/Inventar/Bestand   |Siehe [Klassen und Enumeration]
-|Status   |Siehe [Klassen und Enumeration]
-|Bestellung   |Siehe [Klassen und Enumeration]
-|Mitarbeiter   |Siehe [Klassen und Enumeration]
-|Warenkorb   |Siehe [Klassen und Enumeration]
-|Produkt   |Siehe [Klassen und Enumeration]
-|Pizza   |Siehe [Klassen und Enumeration]
-|Essen   |Siehe [Klassen und Enumeration]
-|Trinken   |Siehe [Klassen und Enumeration]
-|Lebensmittel   |Siehe [Klassen und Enumeration]
-|Zutat   |Siehe [Klassen und Enumeration]
-|Foto   |Siehe [Klassen und Enumeration]
-|Filiale   |Siehe [Klassen und Enumeration]
-|Kunde/autorisierter bzw. registrierter Nutzer   |Siehe [Klassen und Enumeration]
+|Nutzer   |Siehe <<KlassenundEnumeration>>
+|Papa Pizza   |Siehe <<KlassenundEnumeration>>
+|Lager/Inventar/Bestand   |Siehe <<KlassenundEnumeration>>
+|Status   |Siehe <<KlassenundEnumeration>>
+|Bestellung   |Siehe <<KlassenundEnumeration>>
+|Mitarbeiter   |Siehe <<KlassenundEnumeration>>
+|Warenkorb   |Siehe <<KlassenundEnumeration>>
+|Produkt   |Siehe <<KlassenundEnumeration>>
+|Pizza   |Siehe <<KlassenundEnumeration>>
+|Essen   |Siehe <<KlassenundEnumeration>>
+|Trinken   |Siehe <<KlassenundEnumeration>>
+|Lebensmittel   |Siehe <<KlassenundEnumeration>>
+|Zutat   |Siehe <<KlassenundEnumeration>>
+|Foto   |Siehe <<KlassenundEnumeration>>
+|Filiale   |Siehe <<KlassenundEnumeration>>
+|Kunde/autorisierter bzw. registrierter Nutzer   |Siehe <<KlassenundEnumeration>>
 |Timer   |Lässt die Zeit, die ein Ofen für eine Pizza braucht von 5min auf 0s runterticken.
 |…-Tab   |Steht für ein bestimmtes Menü/Interface
 |===
