@@ -142,6 +142,7 @@ Die Pizzeria Papa Pizza hat insgesamt fünf verschiedene Akteure. Darunter der B
 
 === Überblick Anwendungsfalldiagramm
 Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
+image::./models/analysis/use-case diagram/Use_Case_Diagram1.png[]
 
 === Anwendungsfallbeschreibungen
 [[UC0000]]
