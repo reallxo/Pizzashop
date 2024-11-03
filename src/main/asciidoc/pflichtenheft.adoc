@@ -126,15 +126,18 @@ Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm
 
 === Akteure
 
-Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darauf zugreifen. Dokumentieren Sie die Akteure in einer Tabelle. Diese Tabelle gibt einen Überblick über die Akteure und beschreibt sie kurz. Die Tabelle hat also mindestens zwei Spalten (Akteur Name und Kommentar).
-Weitere relevante Spalten können bei Bedarf ergänzt werden.
+Die Pizzeria Papa Pizza hat insgesamt fünf verschiedene Akteure. Darunter der Backer, der Lieferant, der Boss und der registrierte- und nicht registrierte Nutzer. Diese übernehmen alle Prozesse in der Pizzeria.
 
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 [cols="1,4"]
 |===
 |Name |Beschreibung
-|...  |...
+|Bäcker  | Teil der Mitarbeiter, kümmert sich um das Bedienen der Öfen, holt sich dafür Zutaten aus dem Lager. Hat Zugriff auf die Bestellungen.
+|Lieferant | Teil der Mitarbeiter, kümmert sich um das Ausliefern der Pizzen. Hat Zugriff auf das Lager.
+|Boss | Ist der Chef der Pizzeria, kümmert sich um das gesamte Management der Pizzeria. Kann Nutzer löschen, den Katalog anpassen, das Lager überprüfen, sowie die Zusammenstellung der Öfen ändern. Tritt somit als Administrator der Pizzeria auf.
+|registrierter Nutzer | Ist in der Lage eine Bestellung abzugeben, kann somit zum Kunden werden. Hat Zugriff auf sein Konto, sowie auf den Katalog. Beinhaltet auch die Mitarbeiter sowie den Boss, da diese auch Bestellungen abgeben können.
+|nicht registrierter Nutzer | Hat Zugriff auf den Katalog, um sich das Angebot anzuschauen. Muss sich zuerst registrieren um Bestellungen abgeben zu können.
 |===
 
 === Überblick Anwendungsfalldiagramm
