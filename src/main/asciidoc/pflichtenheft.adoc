@@ -1008,12 +1008,98 @@ Die Benutzeroberfläche passt sich für eine optimierte Ansicht auf Mobilgeräte
 |===
 
 == Nicht-Funktionale Anforderungen
+Dieser Abschnitt gibt einen Überblick über die nicht-funktionalen (NF) Anforderungen des Projekts {project_name}. Diese Anforderungen beschreiben, wie das System funktioniert und innerhalb welcher Grenzen es arbeiten soll.
 
 === Qualitätsziele
-TODO
+Die folgende Tabelle zeigt, in welchem Umfang die Qualitätsanforderungen erfüllt werden müssen. Die zugehörige Priorität wird jeweils mit einem "x" markiert, wobei 5 die höchste Priorität darstellt.
+
+[options="header", cols="3h, ^1, ^1, ^1, ^1, ^1"]
+|===
+|Qualitätsanspruch           | 1 | 2 | 3 | 4 | 5
+|Gebrauchstauglichkeit          |   |   |   |  |x
+|Leistungseffizienz               |   |   |  |x   |
+|Kompatibilität                 |   |   | x  |  |
+|Interaktionsfähigkeit                 |   | x  |   |  |
+|Zuverlässigkeit                 |   |   |   |  |x
+|Sicherheit                 |   |   |  x |  |
+|Wartbarkeit                 |   |   |  x |  |
+|Flexibilität                 |   |  x |   |  |
+|===
+
+Gebrauchstauglichkeit: Die Benutzerfreundlichkeit des Systems, also wie einfach und intuitiv das System für den Anwender zu bedienen ist.
+
+Leistungseffizienz: Die Fähigkeit des Systems, Aufgaben schnell und ressourcenschonend zu erledigen. Dies umfasst Aspekte wie Reaktionszeiten und Speichernutzung.
+
+Kompatibilität: Die Fähigkeit des Systems, mit anderen Systemen, Plattformen oder Software zusammenzuarbeiten.
+
+Interaktionsfähigkeit: Das Maß, in dem das System mit anderen Systemen oder Komponenten kommunizieren und Informationen austauschen kann.
+
+Zuverlässigkeit: Die Beständigkeit und Stabilität des Systems, d.h., wie oft das System ohne Fehler funktioniert und seine Aufgaben korrekt erfüllt.
+
+Sicherheit: Die Fähigkeit des Systems, Daten vor unbefugtem Zugriff und Manipulation zu schützen und Sicherheitsrisiken zu minimieren.
+
+Wartbarkeit: Die Leichtigkeit, mit der das System aktualisiert, repariert und angepasst werden kann, um langfristig funktionstüchtig zu bleiben.
+
+Flexibilität: Die Fähigkeit des Systems, sich an neue Anforderungen oder Änderungen in der Umgebung anzupassen, ohne dass umfassende Änderungen nötig sind.
 
 === Konkrete Nicht-Funktionale Anforderungen
-TODO
+Folgende Tabelle zeigt die Nicht-Funktionalen Anforderungen jeweils mit einer ID sowie einer kurzen Beschreibung gekennzeichnet.
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Beschreibung
+
+|[[NF0010]]<<NF0010>>
+|v0.1
+|Gebrauchstauglichkeit - Intuition
+a|
+Das System soll intuitiv und ohne Vorkenntnisse bedienbar sein.
+
+|[[NF0020]]<<NF0020>>
+|v0.1
+|Leistungseffizienz - Ladezeiten
+a|
+Das System soll laden ohne Verzögerungen die länger als drei Sekunden dauern.
+
+|[[NF0030]]<<NF0030>>
+|v0.1
+|Kompatibilität - Verfügbarkeit
+a|
+Das System soll mit gängigen Webbrowsern wie Chrome oder Firefox erreichbar sein.
+
+|[[NF0040]]<<NF0040>>
+|v0.1
+|Zuverlässigkeit - Fehleranfälligkeit
+a|
+Das System soll idealerweise fehlerfrei sein, aber wenigstens ohne Fehler, die den Bestellprozess einschränken.
+
+|[[NF0050]]<<NF0050>>
+|v0.1
+|Sicherheit - Passwortspeicherung
+a|
+Passwörter der Benutzer sollen nur als Hash-Werte gespeichert werden, um Diebstahl zu verhindern.
+
+|[[NF0060]]<<NF0060>>
+|v0.1
+|Wartbarkeit - Dokumentation
+a|
+Es soll dokumentiert werden, welche Funktionen Codestellen haben, um spätere Änderungen einfacher zu gestalten.
+
+|[[NF0070]]<<NF0070>>
+|v0.1
+|Flexibilität – Programmiersprache
+a|
+Das System soll in gebräuchlichen Programmiersprachen entwickelt werden, um auch mit zukünftigen Entwicklungen klarzukommen.
+
+|[[NF0080]]<<NF0080>>
+|v0.1
+|Erreichbarkeit - Betriebszeit
+a|
+Das System soll eine Betriebszeit von mindestens 99,5 % erreichen.
+
+|===
 
 == GUI Prototyp
 
