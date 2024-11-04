@@ -8,7 +8,7 @@
 [cols="1, 1, 1, 1, 4"]
 |===
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
-|0.1     | In Arbeit   | 02.11.2024          | Sergey Kreis, Oliver Fritz...      | Initiale Version
+|0.2     | In Arbeit   | 04.11.2024          | Sergey Kreis, Oliver Fritz...      | Großteil fertiggestellt
 |===
 == Inhaltsverzeichnis
 toc::[]
@@ -41,8 +41,8 @@ Der Pizzaservice “Papa Pizza” möchte mit der Neueröffnung in 4 Monaten auc
 * wöchentliche Abrechnungen
 
 == Produktnutzung
-Das System wird von Papa Pizza als 2 Bestellungen vom Backen bis hin zur Lieferung
-organisieren. Administratoren haben Zugriff auf betriebliche Funktionen.
+Das System wird von Papa Pizza benutzt, um Bestellungen, vom Backen bis hin zur Lieferung
+zu organisieren. Administratoren haben Zugriff auf betriebliche Funktionen.
 
 Die Software wird innerhalb der Papa Pizza Filialen vom Personal für die Verwaltung der
 Geschäftsprozesse genutzt. Das System soll primär auf die Nutzung auf dem Desktop ausgerichtet sein.
@@ -76,6 +76,7 @@ technischen Hintergrund haben
 * Öfen planen (vierteljährlich)
 
 == Interessensgruppen (Stakeholders)
+Aufführung der verschiedenen Interessengruppen, dazugehörig jeweils die Priorität, die Beschreibung sowie wichtige Ziele für jede Gruppe im Projektbezug.
 
 [options="header", cols="2, ^1, 4, 4"]
 |===
@@ -117,16 +118,20 @@ a|
 == Systemgrenze und Top-Level-Architektur
 
 === Kontextdiagramm
+Folgendes Diagramm zeigt die verschiedenen Akteure im Kontext mit dem System von Papa Pizza:
+
 image::./models/analysis/context-and-top-level/system_context.jpg[title="Kontextdiagramm des {project_name} Projekts"]
 
 === Top-Level-Architektur
+Im folgenden Komponentendiagramm wird gezeigt welche Verbindungen die Akteure zu den verschiedenen Komponenten besitzen:
+
 image::./models/analysis/context-and-top-level/top_level_arch.jpg[title="Top-Level-Architektur des {project_name} Projekts"]
 
 == Anwendungsfälle
 
 === Akteure
 
-Die Pizzeria Papa Pizza hat insgesamt fünf verschiedene Akteure. Darunter der Backer, der Lieferant, der Boss und der registrierte- und nicht registrierte Nutzer. Diese übernehmen alle Prozesse in der Pizzeria.
+Die Pizzeria Papa Pizza hat insgesamt fünf verschiedene Akteure. Darunter der Backer, der Lieferant, der Boss und der registrierte- und nicht registrierte Nutzer. Diese Akteure übernehmen alle Prozesse in der Pizzeria.
 
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
@@ -141,11 +146,12 @@ Die Pizzeria Papa Pizza hat insgesamt fünf verschiedene Akteure. Darunter der B
 |===
 
 === Überblick Anwendungsfalldiagramm
-Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt.
+Anwendungsfall-Diagramm, dieses stellt alle Anwendungsfälle der Pizzeria Papa Pizza und deren Zugehörigkeit zu den Akteuren dar.
 
 image::./models/analysis/use-case diagram/Use_Case_Diagram1.png[title="Anwendungsfall-Diagramm des {project_name} Projekts"]
 
 === Anwendungsfallbeschreibungen
+Detaillierte Beschreibung aller oben dargestellter Anwendungsfälle.
 [[UC0000]]
 |===
 |ID                         |<<UC0000>>
@@ -220,6 +226,7 @@ image::./models/analysis/use-case diagram/Use_Case_Diagram1.png[title="Anwendung
 |Erweiterung                |-
 |Funktionale Voraussetzung  |
 |===
+
 image::./models/analysis/sequence-diagrams/Sequence_Diagram4.png[title="Sequenzdiagramm für <<UC0002>>, <<UC0010>> und <<UC0020>>."]
 
 [[UC0021]]
@@ -700,6 +707,7 @@ image::./models/analysis/sequence-diagrams/Sequence_Diagram2.png[title="Sequenzd
 == Funktionale Anforderungen
 
 === Muss-Kriterien
+Detaillierte Aufzählung der verschiedenen Muss-Kriterien, welche für die Pizzeria Papa Pizza eine tragende Rolle spielen.
 [options="header", cols="2h, 1, 3, 12"]
 |===
 |ID
@@ -968,6 +976,7 @@ Bestellung zu stornieren.
 |===
 
 === Kann-Kriterien
+Kriterien, welche in der Umsetzung optional sind, allerdings trotzdem die Funktionen der Software sinnvoll erweitern würden.
 [options="header", cols="2h, 1, 3, 12"]
 |===
 |ID
@@ -1009,9 +1018,13 @@ TODO
 == GUI Prototyp
 
 === Überblick: Dialoglandkarte
+Folgende Grafik gibt einen Überblick über die verschiedenen Seiten und deren Verbindungen zueinander.
+
 image::./models/analysis/dialogmap/dialogkarte.png[title="Dialoglandkarte des {project_name} Projekts"]
 
 === Dialogbeschreibung
+
+Sammlung von Oberflächenentwürfen für jede der oben aufgeführten Seiten:
 
 image::./models/analysis/GUI Prototyp/Prototyp_Standort.png[title="Landing Page zur Auswahl des Standortes"]
 image::./models/analysis/GUI Prototyp/Prototyp_Einloggen.png[title="Login Screen bzw. Regestrierungsscreen"]
@@ -1025,10 +1038,14 @@ image::./models/analysis/GUI Prototyp/Prototyp_Bestellverlauf.png[title="Kunden�
 == Datenmodell
 
 === Überblick: Klassendiagramm
+
+Nach gründlicher Analyse der Projektanforderung wurde folgendes UML-Analyseklassendiagramm erstellt, hier werden alle geplanten Klassen, sowie deren Vererbung zueinander und Nutzung voneinander dargestellt.
+
 image::./models/analysis/aUML/aUML_Papa_Pizza.jpg[title="Analyseklassendiagramm des {project_name} Projekts"]
 
 [[KlassenundEnumeration]]
 === Klassen und Enumerationen
+
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben.
 
 [options="header"]
@@ -1071,6 +1088,8 @@ STORNIERT: Die Bestellung wurde durch den Kunden oder den Chef abgebrochen.
 |===
 
 == Akzeptanztestfälle
+Ausführliche Zusammenführung aller Akzeptanztestfälle für jeden der in <<Anwendungsfallbeschreibungen>> aufgeführten Use-Cases.
+
 In den Akzeptanztestfällen sind die Wörter Kunde und registrierter Nutzer gleichgesetzt. Sollte mit "registrierter Nutzer" nicht der Kunde sondern ein Mitarbeiter gemeint sein, ist dies explizit als Rolle angegeben.
 
 :Pre: Voraussetzung(en)
@@ -1458,6 +1477,8 @@ In den Akzeptanztestfällen sind die Wörter Kunde und registrierter Nutzer glei
 |===
 
 == Glossar
+Allgemeines Glossar zur textuellen Definition verschiedener Begriffe im Projektumfeld.
+
 [cols="1h, 4"]
 |===
 |Chef/Boss/Admin   |Synonyme für den Geschäftsführer des Pizzaladens
