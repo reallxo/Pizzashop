@@ -1,15 +1,15 @@
 = Protokoll Gruppe 30
 
-Treffen am 29.10.2024
+Treffen am 30.10.2024
 
-Ort:      Discord (online)
-Beginn:   19:00
-Ende:     20:30
+Ort:      SE2/102
+Beginn:   13:00
+Ende:     13:30
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-30.10.2024, 13:00, HSZ/208
+05.11.2024, 19:00, online
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
@@ -24,8 +24,14 @@ __Teilnehmer:__
 
 == Bemerkungen
 - Besprechung zum Fortschritt der Videoshop-Aufgaben
-- Einteilung aller Aufgaben des Pflichtenheftes auf die einzelnen Gruppenmitglieder
-- Überlegung weiterer Fragen an den Tutor
+- Weitere Fragen an den Tutor gestellt:
+- Was ist eine Dialogmap? -> mehrere Bilder von GUI, Verknüpfung zwischen diesen, wie UML praktisch, mit Pfeilen oder ähnlichem, Navigation
+Ist Inhaltsverzeichnis einfach Table of Contents was schon vorhanden ist? -> ist das gleiche, einfach kopieren
+Was wird bei Stakeholder erwartet, Tabelle oder Diagramm? -> kleine Tabelle, von Videoshop übernehmen
+GUI-Prototype nur 1-2 Hauptseiten oder alle möglichen Menüs vorbereiten? -> soll schon eigentlich alles sein
+Soll man von den Fertigpizzen noch einzelne Sachen runternehmen oder hinzufügen können? -> eher Bonus, sollten eigentlich nicht änderbar sein
+Was zählt alles zur Meeting Zeit? -> alle Meetings, auch mit Tutor zählen rein
+
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -40,7 +46,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Die meisten Videoshop-Aufgaben sind abgeschlossen. Aufgaben für das Pflichtenheft sind verteilt und sollen bis zum Ende der Woche fertig werden. Es sind weitere Fragen aufgekommen die wir dem Tutor stellen werden.
+Die meisten Videoshop-Aufgaben sind abgeschlossen. Aufgaben für das Pflichtenheft wurden angefangen. 
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
