@@ -26,11 +26,11 @@ __Teilnehmer:__
 - Besprechung zum Fortschritt der Videoshop-Aufgaben
 - Weitere Fragen an den Tutor gestellt:
 - Was ist eine Dialogmap? -> mehrere Bilder von GUI, Verknüpfung zwischen diesen, wie UML praktisch, mit Pfeilen oder ähnlichem, Navigation
-Ist Inhaltsverzeichnis einfach Table of Contents was schon vorhanden ist? -> ist das gleiche, einfach kopieren
-Was wird bei Stakeholder erwartet, Tabelle oder Diagramm? -> kleine Tabelle, von Videoshop übernehmen
-GUI-Prototype nur 1-2 Hauptseiten oder alle möglichen Menüs vorbereiten? -> soll schon eigentlich alles sein
-Soll man von den Fertigpizzen noch einzelne Sachen runternehmen oder hinzufügen können? -> eher Bonus, sollten eigentlich nicht änderbar sein
-Was zählt alles zur Meeting Zeit? -> alle Meetings, auch mit Tutor zählen rein
+- Ist Inhaltsverzeichnis einfach Table of Contents was schon vorhanden ist? -> ist das gleiche, einfach kopieren
+- Was wird bei Stakeholder erwartet, Tabelle oder Diagramm? -> kleine Tabelle, von Videoshop übernehmen
+- GUI-Prototype nur 1-2 Hauptseiten oder alle möglichen Menüs vorbereiten? -> soll schon eigentlich alles sein
+- Soll man von den Fertigpizzen noch einzelne Sachen runternehmen oder hinzufügen können? -> eher Bonus, sollten eigentlich nicht änderbar sein
+- Was zählt alles zur Meeting Zeit? -> alle Meetings, auch mit Tutor zählen rein
 
 
 == Retrospektive des letzten Sprints
