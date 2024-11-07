@@ -8,7 +8,11 @@ import org.salespointframework.quantity.Metric;
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.quantity.Quantity;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
 
+@Component
+@Order(20)
 public class InventoryInitializer implements DataInitializer{
 
 	private final UniqueInventory<ingredient> inventory;
