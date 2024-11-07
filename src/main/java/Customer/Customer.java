@@ -14,21 +14,21 @@ import jakarta.persistence.OneToOne;
 import java.io.Serializable;
 import java.util.UUID;
 
-import Customer.Customer.CustomerIdentifier;
-
 @Entity
-public class Customer extends AbstractAggregateRoot<CustomerIdentifier> {
-
-	private @EmbeddedId CustomerIdentifier id = new CustomerIdentifier();
-
-	private String address, phone;
+public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier> {
+	
+	@EmbeddedId
+	private  CustomerIdentifier id = new CustomerIdentifier();
 
 	@OneToOne
 	private UserAccount userAccount;
 
+	// Customer Attributes to register
+	private String address, phone;
+
 	// To-Do: Fix Constructor
-	@SuppressWarnings("unused")
-	private Customer() {}
+	// REVISIT -> @SuppressWarnings("unused")
+	protected Customer() {}
 
 	public Customer(UserAccount userAccount, String address, String phone) {
 		this.userAccount = userAccount;
@@ -65,24 +65,25 @@ public class Customer extends AbstractAggregateRoot<CustomerIdentifier> {
 	public static final class CustomerIdentifier implements Identifier, Serializable {
 
 		private static final long serialVersionUID = 7740660930809051850L;
-		private final UUID identifier;
+		private final UUID id;
 
 		// To-Do: Fix Constructor
-		private CustomerIdentifier() {
+		// REVISIT -> WAS PRIVATE BEFORE
+		protected CustomerIdentifier() {
 			this(UUID.randomUUID());
 		}
 
-		CustomerIdentifier(UUID identifier) {
-			this.identifier = identifier;
+		CustomerIdentifier(UUID id) {
+			this.id = id;
 		}
 
 		@Override
 		public int hashCode() {
 
-			final int prime = 31;
+			final int prime = 37;
 			int result = 1;
 
-			result = prime * result + (identifier == null ? 0 : identifier.hashCode());
+			result = prime * result + (id == null ? 0 : id.hashCode());
 
 			return result;
 		}
@@ -90,15 +91,13 @@ public class Customer extends AbstractAggregateRoot<CustomerIdentifier> {
 		@Override
 		public boolean equals(Object obj) {
 
-			if (obj == this) {
-				return true;
-			}
+			if (obj == this)  
+				return true; 
 
-			if (!(obj instanceof CustomerIdentifier that)) {
+			if (!(obj instanceof CustomerIdentifier that)) 
 				return false;
-			}
-
-			return this.identifier.equals(that.identifier);
+			
+			return this.id.equals(that.id);
 		}
 	}
 }
