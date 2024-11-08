@@ -8,21 +8,22 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
-public class InventoryController {
+class InventoryController {
 	private final UniqueInventory<UniqueInventoryItem> inventory;
 
 	InventoryController(UniqueInventory<UniqueInventoryItem> inventory) {this.inventory = inventory;}
 
-	public void reduceQuantity(UniqueInventoryItem item, int quantity) {
+	void reduceQuantity(UniqueInventoryItem item, int quantity) {
 		item.decreaseQuantity(Quantity.of(quantity));
 	}
-	public void increaseQuantity(UniqueInventoryItem item, int quantity) {
+	void increaseQuantity(UniqueInventoryItem item, int quantity) {
 		item.increaseQuantity(Quantity.of(quantity));
 	}
 	@GetMapping("/inventory")
 	String inventory(Model model) {
 
 		model.addAttribute("inventory", inventory.findAll());
+		System.out.println("inventory created");
 
 		return "inventory";
 	}

@@ -1,31 +1,32 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html(title=#{inventory.title})}">
 <head>
-    <meta charset="utf-8">
-    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
-    <title th:text="#{inventory.title}">Inventory</title>
 </head>
 <body>
-    <p th:text="#{inventory.text}"></p>
-        <table class="ui celled table">
-            <thead>
-            <tr>
-                <th>Zutat</th>
-                <th>Preis</th>
-                <th>Metric</th>
-                <th>Stückzahl</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="ingredient : ${inventory}">
-                <td th:text="${ingredient.product.name}">Salami</td>
-                <td th:text="${ingredient.product.price}">1€</td>
-                <td th:text="${ingredient.product.metric}">KG</td>
-                <td th:text="${{ingredient.quantity}}">10</td>
-            </tr>
-            </tbody>
-        </table>
+    <section layout:fragment="content">
+        <p th:text="#{inventory.text}"></p>
+            <table class="ui celled table">
+                <thead>
+                <tr>
+                    <th>Zutat</th>
+                    <th>Preis</th>
+                    <th>Metric</th>
+                    <th>Stückzahl</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${inventory}">
+                    <td th:text="${item.ingredient.name}">Salami</td>
+                    <td th:text="${item.ingredient.price}">1€</td>
+                    <td th:text="${item.ingredient.metric}">KG</td>
+                    <td th:text="${{item.quantity}}">10</td>
+                </tr>
+                </tbody>
+            </table>
+        <p>Test</p>
+    </section>
 </body>
 </html>

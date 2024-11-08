@@ -13,11 +13,11 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Order(20)
-public class InventoryInitializer implements DataInitializer{
+class InventoryInitializer implements DataInitializer{
 
 	private final UniqueInventory<UniqueInventoryItem> inventory;
 
-	public InventoryInitializer(UniqueInventory<UniqueInventoryItem> inventory) {
+	InventoryInitializer(UniqueInventory<UniqueInventoryItem> inventory) {
 		this.inventory = inventory;
 	}
 	@Override
@@ -30,5 +30,6 @@ public class InventoryInitializer implements DataInitializer{
 		inventory.save(new UniqueInventoryItem(new Ingredient("Salat", Money.of(2.5, EURO), Metric.UNIT), Quantity.of(10)));
 		inventory.save(new UniqueInventoryItem(new Ingredient("Wasser", Money.of(1, EURO), Metric.LITER), Quantity.of(10)));
 		inventory.save(new UniqueInventoryItem(new Ingredient("Cola", Money.of(2, EURO), Metric.LITER), Quantity.of(10)));
+		System.out.println("Inventory initialized");
 	}
 }
