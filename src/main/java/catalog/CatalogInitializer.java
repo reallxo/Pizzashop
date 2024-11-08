@@ -4,13 +4,11 @@ import java.util.HashSet;
 import static org.salespointframework.core.Currencies.*;
 
 import org.javamoney.moneta.Money;
-import org.salespointframework.catalog.Product;
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.quantity.Metric;
-import org.salespointframework.quantity.Quantity;
 import org.springframework.stereotype.Component;
 
-import inventory.ingredient;
+import inventory.Ingredient;
 
 @Component
 public class CatalogInitializer implements DataInitializer { 
@@ -23,8 +21,8 @@ public class CatalogInitializer implements DataInitializer {
     
     @Override
 	public void initialize() {
-        var ingredient = new ingredient(new Product("Salami", Money.of(1, EURO), Metric.KILOGRAM), Quantity.of(10));
-        var set = new HashSet<ingredient>();
+        var ingredient = new Ingredient("Salami", Money.of(1, EURO), Metric.KILOGRAM);
+        var set = new HashSet<Ingredient>();
         set.add(ingredient);
 
         catalog.add(new CatalogItem(set, "test name", "img path"));
