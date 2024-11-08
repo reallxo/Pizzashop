@@ -13,12 +13,6 @@ class InventoryController {
 
 	InventoryController(UniqueInventory<UniqueInventoryItem> inventory) {this.inventory = inventory;}
 
-	void reduceQuantity(UniqueInventoryItem item, int quantity) {
-		item.decreaseQuantity(Quantity.of(quantity));
-	}
-	void increaseQuantity(UniqueInventoryItem item, int quantity) {
-		item.increaseQuantity(Quantity.of(quantity));
-	}
 	@GetMapping("/inventory")
 	String inventory(Model model) {
 

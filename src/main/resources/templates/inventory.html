@@ -13,20 +13,17 @@
                 <tr>
                     <th>Zutat</th>
                     <th>Preis</th>
-                    <th>Metric</th>
-                    <th>Stückzahl</th>
+                    <th>Menge</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="item : ${inventory}">
-                    <td th:text="${item.ingredient.name}">Salami</td>
-                    <td th:text="${item.ingredient.price}">1€</td>
-                    <td th:text="${item.ingredient.metric}">KG</td>
+                    <td th:text="${item.product.name}">Salami</td>
+                    <td th:text="${item.product.price}">1€</td>
                     <td th:text="${{item.quantity}}">10</td>
                 </tr>
                 </tbody>
             </table>
-        <p>Test</p>
     </section>
 </body>
 </html>

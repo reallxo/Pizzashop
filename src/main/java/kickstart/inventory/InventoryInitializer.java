@@ -16,20 +16,27 @@ import org.springframework.stereotype.Component;
 class InventoryInitializer implements DataInitializer{
 
 	private final UniqueInventory<UniqueInventoryItem> inventory;
+	private final IngredientCatalog catalog;
 
-	InventoryInitializer(UniqueInventory<UniqueInventoryItem> inventory) {
+	InventoryInitializer(UniqueInventory<UniqueInventoryItem> inventory, IngredientCatalog catalog) {
 		this.inventory = inventory;
+		this.catalog = catalog;
 	}
 	@Override
 	public void initialize() {
-		//initialize ingredients
-		inventory.save(new UniqueInventoryItem(new Ingredient("Salami", Money.of(1, EURO), Metric.KILOGRAM), Quantity.of(10, Metric.KILOGRAM)));
-		inventory.save(new UniqueInventoryItem(new Ingredient("Schinken", Money.of(1.5, EURO), Metric.KILOGRAM), Quantity.of(10, Metric.KILOGRAM)));
-		inventory.save(new UniqueInventoryItem(new Ingredient("Käse", Money.of(2, EURO), Metric.KILOGRAM), Quantity.of(10, Metric.KILOGRAM)));
-		inventory.save(new UniqueInventoryItem(new Ingredient("Teig", Money.of(3, EURO), Metric.KILOGRAM), Quantity.of(10, Metric.KILOGRAM)));
-		inventory.save(new UniqueInventoryItem(new Ingredient("Salat", Money.of(2.5, EURO), Metric.UNIT), Quantity.of(10, Metric.UNIT)));
-		inventory.save(new UniqueInventoryItem(new Ingredient("Wasser", Money.of(1, EURO), Metric.LITER), Quantity.of(10, Metric.LITER)));
-		inventory.save(new UniqueInventoryItem(new Ingredient("Cola", Money.of(2, EURO), Metric.LITER), Quantity.of(10, Metric.LITER)));
+		//initialize items
+		catalog.save(new Ingredient("Salami", Money.of(1, EURO), Metric.KILOGRAM));
+		catalog.save(new Ingredient("Salami", Money.of(1, EURO), Metric.KILOGRAM));
+		catalog.save(new Ingredient("Schinken", Money.of(1.5, EURO), Metric.KILOGRAM));
+		catalog.save(new Ingredient("Käse", Money.of(2, EURO), Metric.KILOGRAM));
+		catalog.save(new Ingredient("Teig", Money.of(3, EURO), Metric.KILOGRAM));
+		catalog.save(new Ingredient("Salat", Money.of(2.5, EURO), Metric.UNIT));
+		catalog.save(new Ingredient("Wasser", Money.of(1, EURO), Metric.LITER));
+		catalog.save(new Ingredient("Cola", Money.of(2, EURO), Metric.LITER));
+
+		catalog.findAll().forEach(ingredient -> {
+			inventory.save(new UniqueInventoryItem(ingredient, Quantity.of(10, ingredient.getMetric(ingredient))));
+		});
 		System.out.println("Inventory initialized");
 	}
 }
