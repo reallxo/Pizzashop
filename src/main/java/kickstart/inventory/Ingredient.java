@@ -1,4 +1,4 @@
-package inventory;
+package kickstart.inventory;
 
 import org.salespointframework.catalog.Product;
 import org.salespointframework.quantity.Metric;

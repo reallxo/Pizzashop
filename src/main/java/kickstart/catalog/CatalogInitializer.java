@@ -1,4 +1,4 @@
-package catalog;
+package kickstart.catalog;
 
 import java.util.HashSet;
 import static org.salespointframework.core.Currencies.*;
@@ -7,8 +7,9 @@ import org.javamoney.moneta.Money;
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.quantity.Metric;
 import org.springframework.stereotype.Component;
+import org.salespointframework.catalog.Catalog;
 
-import inventory.Ingredient;
+import kickstart.inventory.Ingredient;
 
 @Component
 public class CatalogInitializer implements DataInitializer { 
@@ -25,6 +26,6 @@ public class CatalogInitializer implements DataInitializer {
         var set = new HashSet<Ingredient>();
         set.add(ingredient);
 
-        catalog.add(new CatalogItem(set, "test name", "img path"));
+        catalog.save(new CatalogItem(set, "test name", "img path"));
 	}
 }

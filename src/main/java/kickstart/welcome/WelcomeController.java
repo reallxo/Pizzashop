@@ -26,9 +26,4 @@ public class WelcomeController {
 	public String index() {
 		return "welcome";
 	}
-
-	@RequestMapping("/inventory")
-	public String inventory() {
-		return "inventory";
-	}
 }

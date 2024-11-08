@@ -1,4 +1,4 @@
-package catalog;
+package kickstart.catalog;
 
 import java.util.HashSet;
 import java.util.Set;

@@ -1,4 +1,4 @@
-package inventory;
+package kickstart.inventory;
 
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;

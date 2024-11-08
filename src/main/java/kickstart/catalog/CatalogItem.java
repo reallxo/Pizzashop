@@ -1,10 +1,10 @@
-package catalog;
+package kickstart.catalog;
 
 import java.util.Set;
 
 import com.mysema.commons.lang.Assert;
 
-import inventory.Ingredient;
+import kickstart.inventory.Ingredient;
 
 
 public class CatalogItem{
