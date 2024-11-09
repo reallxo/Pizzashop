@@ -11,14 +11,16 @@ import org.salespointframework.quantity.Quantity;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import kickstart.catalog.ProductCatalog;
+
 @Component
 @Order(20)
 class InventoryInitializer implements DataInitializer{
 
 	private final UniqueInventory<UniqueInventoryItem> inventory;
-	private final IngredientCatalog catalog;
+	private final ProductCatalog catalog;
 
-	InventoryInitializer(UniqueInventory<UniqueInventoryItem> inventory, IngredientCatalog catalog) {
+	InventoryInitializer(UniqueInventory<UniqueInventoryItem> inventory, ProductCatalog catalog) {
 		this.inventory = inventory;
 		this.catalog = catalog;
 	}
@@ -35,7 +37,7 @@ class InventoryInitializer implements DataInitializer{
 		catalog.save(new Ingredient("Cola", Money.of(2, EURO), Metric.LITER));
 
 		catalog.findAll().forEach(ingredient -> {
-			inventory.save(new UniqueInventoryItem(ingredient, Quantity.of(10, ingredient.getMetric(ingredient))));
+			inventory.save(new UniqueInventoryItem(ingredient, Quantity.of(10, ingredient.getMetric())));
 		});
 		System.out.println("Inventory initialized");
 	}

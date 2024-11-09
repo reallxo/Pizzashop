@@ -1,27 +1,23 @@
 package kickstart.catalog;
 
-import java.util.Set;
+import javax.money.MonetaryAmount;
+import org.salespointframework.catalog.Product;
+import org.salespointframework.quantity.Metric;
+import jakarta.persistence.Entity;
 
-import com.mysema.commons.lang.Assert;
 
-import kickstart.inventory.Ingredient;
+@Entity
+public abstract class CatalogItem extends Product {
 
+    protected Metric metric;
 
-public class CatalogItem{
-    
-    private Set<Ingredient> ingredients;
-    private String name, image;
+    public CatalogItem(String name, MonetaryAmount price, Metric metric) {
+        super(name, price, metric);
+        this.metric = metric;
+    }
 
-    // TODO: derived attribute price
-
-    public CatalogItem(Set<Ingredient> ingredients, String name, String image) {
-        Assert.notNull(ingredients, "Ingredients must not be null");
-        Assert.notNull(image, "Image must not be null");
-        Assert.notNull(name, "Name must not be null");
-
-        this.ingredients = ingredients;
-        this.image = image;
-        this.name = name;
+    public Metric getMetric() {
+        return metric;
     }
 
 }
