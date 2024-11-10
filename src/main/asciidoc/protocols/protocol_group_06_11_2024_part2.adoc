@@ -2,14 +2,14 @@
 
 Treffen am 06.11.2024
 
-Ort:      SE2/102
-Beginn:   13:00
-Ende:     14:30
+Ort:      online
+Beginn:   20:00
+Ende:     21:10
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-06.11.2024, 20:00, online
+12.11.2024, 20:00, online
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
@@ -24,18 +24,10 @@ __Teilnehmer:__
 - Oliver Fritz
 
 == Bemerkungen
--	jeder hat seine Videoshop Aufgabe vorgestellt und Code und Funktionsweise gezeigt
--	das Pflichtenheft wurde vorgestellt und vom Tutor ausgewertet
--	die Zielsetzung soll klarer formuliert werden
--	Aufgabe 7.1 soll auf Datenebene geschrieben werden, generell Pflichtenheft nur auf Datenebene schreiben
--	GUI-Standort dauerhaft anzeigen/ändern möglich, bei Ofenübersicht Buttons wegnehmen und nur Status anzeigen
--	Nächster Meilenstein in 2 Wochen, Anwendungsprototype 
--	Vom Hauptbranch erst einen Prototypebranch erstellen, diesen dann in 4 einzelne Branches unterteilen
--	Login, Kontomanagement, Ofen, Basisfunktionalität Website mit UI, wir sollen selbst überlegen was noch sinnvoll ist umzusetzen, Developer Dokumentation machen
--	Präsentation mit den anderen beiden Gruppen, genaue Erklärung kommt nochmal, mit PowerPoint Vortrag
--	Abgabe Meilenstein bis 18.11.
--	Bis nächste Woche verteilen und planen welche Features des Prototyps gemacht werden und welche Pairs die Aufgaben machen
--	Jeder soll Fullstack arbeiten also z.B. nicht nur HTML
+-	Einteilung der Aufgaben in 4 Bereiche: Konto/Login, Bestellung/Öfen, Lager/Katalog, Management und allgemeine Maske (Banner, Navi-Bar)
+-	Verteilung von jeweils einem Aufgabenbereich an zwei Mitglieder (Pair-Programming):
+- Sergey und Marius machen Konto/Login, Max und Max machen Öfen/Bestellung, Clemens und Oliver machen Katalog/Lager, Nam und Louis machen Management
+-	Besprechung wie man alles koordiniert und einheitliche Komponenten verwendet
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -50,7 +42,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Videoshop ist komplett durch. Pflichtenheft ist grundsätzlich fertig, nur kleine Änderungen wurden empfohlen. Geplant ist eine neue Aufteilung fürs Pair Programming da Clemens als neues Mitglied dazugekommen ist. Zudem soll mit den ersten Aufgaben die oben beschrieben sind angefangen werden. Abends machen wir nochmal ein Treffen ohne Tutor um uns abzusprechen.
+Aufgabenbereiche wurden festgelegt und aufgeteilt. Bis Freitag soll jeder überlegen was gemacht werden muss bei den verschiedenen Aufgaben und idealerweise diese Woche wollen wir erste Ergebnisse haben.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
