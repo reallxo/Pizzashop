@@ -1,4 +1,4 @@
-package Customer;
+package kickstart.Customer;
 
 public class CustomerController {
 }

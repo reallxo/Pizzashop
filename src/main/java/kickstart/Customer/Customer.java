@@ -1,4 +1,4 @@
-package Customer;
+package kickstart.Customer;
 
 // Salespoint
 import org.salespointframework.core.AbstractAggregateRoot;
