@@ -1,0 +1,59 @@
+= Protokoll Gruppe 30
+
+Treffen am 30.10.2024
+
+Ort:      SE2/102
+Beginn:   13:00
+Ende:     13:30
+
+__Schriftführer:__ Marius Tranitz
+
+*Nächstes Treffen:* +
+05.11.2024, 19:00, online
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Sergey Kreis (Scrum Master)
+- Khanh Nam Ha
+- Louis Jörg Großholz
+- Marius Tranitz
+- Max Schlesinger
+- Maximilian Bär
+- Oliver Fritz
+
+== Bemerkungen
+- Besprechung zum Fortschritt der Videoshop-Aufgaben
+- Weitere Fragen an den Tutor gestellt:
+- Was ist eine Dialogmap? -> mehrere Bilder von GUI, Verknüpfung zwischen diesen, wie UML praktisch, mit Pfeilen oder ähnlichem, Navigation
+- Ist Inhaltsverzeichnis einfach Table of Contents was schon vorhanden ist? -> ist das gleiche, einfach kopieren
+- Was wird bei Stakeholder erwartet, Tabelle oder Diagramm? -> kleine Tabelle, von Videoshop übernehmen
+- GUI-Prototype nur 1-2 Hauptseiten oder alle möglichen Menüs vorbereiten? -> soll schon eigentlich alles sein
+- Soll man von den Fertigpizzen noch einzelne Sachen runternehmen oder hinzufügen können? -> eher Bonus, sollten eigentlich nicht änderbar sein
+- Was zählt alles zur Meeting Zeit? -> alle Meetings, auch mit Tutor zählen rein
+
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|-     |-       |-      |-
+|===
+
+
+== Aktueller Stand
+Die meisten Videoshop-Aufgaben sind abgeschlossen. Aufgaben für das Pflichtenheft wurden angefangen. 
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|-     |-     |-            |-                |-
+|===
