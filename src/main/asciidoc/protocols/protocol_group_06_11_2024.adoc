@@ -9,7 +9,7 @@ Ende:     14:30
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-05.11.2024, 19:00, online
+06.11.2024, 20:00, online
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
@@ -50,7 +50,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Videoshop ist komplett durch. Pflichtenheft ist grundsätzlich fertig, nur kleine Änderungen wurden empfohlen. Geplant ist eine neue Aufteilung fürs Pair Programming da Clemens als neues Mitglied dazugekommen ist. Zudem soll mit den ersten Aufgaben die oben beschrieben sind angefangen werden.
+Videoshop ist komplett durch. Pflichtenheft ist grundsätzlich fertig, nur kleine Änderungen wurden empfohlen. Geplant ist eine neue Aufteilung fürs Pair Programming da Clemens als neues Mitglied dazugekommen ist. Zudem soll mit den ersten Aufgaben die oben beschrieben sind angefangen werden. Abends machen wir nochmal ein Treffen ohne Tutor um uns abzusprechen.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
