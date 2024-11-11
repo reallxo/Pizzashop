@@ -12,6 +12,11 @@ body {
 	background: #f0f0f0;
 }
 
+input.fieldError {
+    border-color:red !important;
+    box-shadow:0 0 10px red !important;
+}
+
 h1 {
 	font-size: 3em;
 	line-height: 3.2em;
