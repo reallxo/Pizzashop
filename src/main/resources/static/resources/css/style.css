@@ -11,9 +11,32 @@ body {
 	font: 13px/22px Helvetica, Arial, sans-serif;
 	background: #f0f0f0;
 }
+header {
+    width:100%;
+    height: 200px;
+    font-size: 20px;
+    margin-top: 1em;
+}
+
+input.fieldError {
+    border-color:red !important;
+    box-shadow:0 0 10px red !important;
+}
 
 h1 {
 	font-size: 3em;
 	line-height: 3.2em;
 	text-align:center;
+}
+
+.cart-table {
+    padding: 10px;
+    background: lightgray;
+    border: solid;
+    font-size: 15px;
+    width: 50%;
+}
+
+.cart-table-cell {
+
 }

@@ -19,17 +19,24 @@
                 <td class="cart-table-cell">
                     <p th:text="#{cart.table.price}"></p>
                 </td>
+                <td></td>
             </tr>
             <tr th:each="item : ${cart}">
                 <td>
                     <p th:text="${item.productName}"></p>
-
                 </td>
                 <td>
                     <p th:text="${item.quantity}"></p>
                 </td>
                 <td>
                     <p th:text="${item.price}"></p>
+                </td>
+                <td>
+                    <form method="post" th:action="@{/cart}">
+                        <input type="hidden" name="item" th:value="${item.id}">
+                        <input type="hidden" name="product" th:value="${item.product.id}">
+                        <button type="submit" th:text="Entfernen">Entfernen</button>
+                    </form>
                 </td>
             </tr>
         </table>

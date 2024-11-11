@@ -12,18 +12,14 @@
 <section layout:fragment="content">
 
     <div class="description">
-        <p>Vorrat:</p>
-        <p th:text="${testItem1.getId()}"></p>
-        <p th:text="${testItem1.name}"></p>
-        <form method="post" th:action="@{/cart}" >
-            <input type="hidden" name="item" th:value="${testItem1.id}"/>
-            <!--<div class="field">
-                <label for="number">Anzahl</label>
-                <input id="number" type="number" name="number" min="1" max="5" step="1" value="1"/><br/>
-            </div>-->
-            <button type="submit" th:text="Hinzufügen">
-            </button>
-        </form>
+        <div th:each="product: ${products}">
+            <p th:text="${product.name}"></p>
+            <form method="post" th:action="@{/add}" >
+                <input type="hidden" name="item" th:value="${product.id}"/>
+                <button type="submit" th:text="Hinzufügen">
+                </button>
+            </form>
+        </div>
     </div>
 
 </section>

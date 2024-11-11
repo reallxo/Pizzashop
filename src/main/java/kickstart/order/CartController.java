@@ -4,6 +4,7 @@ import kickstart.catalog.CatalogItem;
 import kickstart.catalog.DisplayItem;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Catalog;
+import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.order.Cart;
@@ -51,6 +52,16 @@ public class CartController {
 			cart.addOrUpdateItem(item, Quantity.of(1));
 		}
 		return "redirect:/test";
+	}
+
+	@PostMapping("/cart")
+	public String removeFromCart(@RequestParam("item")String cartItemId, @RequestParam Product product, @ModelAttribute Cart cart) {
+		Quantity updatedQuantity = cart.getQuantity(product).subtract(Quantity.of(1));
+		cart.removeItem(cartItemId);
+		if(!updatedQuantity.equals(Quantity.of(0))) {
+			cart.addOrUpdateItem(product, updatedQuantity);
+		}
+		return("redirect:/cart");
 	}
 
 	@GetMapping("/cart")
