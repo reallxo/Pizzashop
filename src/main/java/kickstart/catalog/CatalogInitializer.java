@@ -36,7 +36,12 @@ class CatalogInitializer implements DataInitializer {
 		catalog.save(new Ingredient("Wasser", Money.of(1, EURO), Metric.LITER));
 		catalog.save(new Ingredient("Cola", Money.of(2, EURO), Metric.LITER));
 
-
+		catalog.save(new DisplayItem("Test Pizza 1", Money.of(20, EURO), Metric.UNIT));
+		catalog.save(new DisplayItem("Test Pizza2", Money.of(10, EURO), Metric.UNIT));
+		catalog.save(new DisplayItem("Test Pizza3", Money.of(14.5, EURO), Metric.UNIT));
+		catalog.save(new DisplayItem("Test Drink 1", Money.of(3, EURO), Metric.UNIT));
+		catalog.save(new DisplayItem("Test Drink 2", Money.of(2, EURO), Metric.UNIT));
+		catalog.save(new DisplayItem("Test Salad 1", Money.of(5, EURO), Metric.UNIT));
         System.out.println("Catalog initialized!");
     }
 

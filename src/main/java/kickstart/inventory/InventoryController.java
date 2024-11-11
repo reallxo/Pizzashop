@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 class InventoryController {
 	private final UniqueInventory<UniqueInventoryItem> inventory;
 
-	@Autowired
 	InventoryController(UniqueInventory<UniqueInventoryItem> inventory) {this.inventory = inventory;}
 
 	@GetMapping("/inventory")

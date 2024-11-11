@@ -33,7 +33,6 @@ class InventoryInitializer implements DataInitializer{
 				inventory.save(new UniqueInventoryItem(ingredient, Quantity.of(10/*, ingredient.getMetric()*/)));
 			}
 		});
-
 		System.out.println("Inventory initialized");
 	}
 }

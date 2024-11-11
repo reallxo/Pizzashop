@@ -7,8 +7,33 @@
 </head>
 <body>
     <section layout:fragment="content">
-        <p></p>
+        <table class="cart-table">
+            <tr>
+                <td class="cart-table-cell">
+                    <p th:text="#{cart.table.name}"></p>
 
+                </td>
+                <td class="cart-table-cell">
+                    <p th:text="#{cart.table.quantity}"></p>
+                </td>
+                <td class="cart-table-cell">
+                    <p th:text="#{cart.table.price}"></p>
+                </td>
+            </tr>
+            <tr th:each="item : ${cart}">
+                <td>
+                    <p th:text="${item.productName}"></p>
+
+                </td>
+                <td>
+                    <p th:text="${item.quantity}"></p>
+                </td>
+                <td>
+                    <p th:text="${item.price}"></p>
+                </td>
+            </tr>
+        </table>
+        <h2 th:text="${cart.price}"></h2>
     </section>
 </body>
 </html>
