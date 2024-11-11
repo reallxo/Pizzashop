@@ -9,11 +9,13 @@
         <section layout:fragment="content">
             <form class="ui form" role="form" th:action="@{/login}" method="post">
 
+                <!-- Name -->
                 <div class="field">
                     <label th:text="#{login.username}" for="username">Username</label>
                     <input type="text" id="username" name="username" autofocus="autofocus"/> <br/>
                 </div>
 
+                <!-- Password Field -->
                 <div class="field">
                     <label th:text="#{login.password}" for="password">Password</label>
                     <input type="password" id="password" name="password"/> <br/>
