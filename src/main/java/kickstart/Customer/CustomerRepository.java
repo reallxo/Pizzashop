@@ -1,4 +1,12 @@
 package kickstart.Customer;
 
-public class CustomerRepository {
+import kickstart.Customer.Customer.CustomerIdentifier;
+
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.util.Streamable;
+
+interface CustomerRepository extends CrudRepository<Customer, CustomerIdentifier>{
+
+    @Override
+    Streamable<Customer> findAll();
 }

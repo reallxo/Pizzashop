@@ -64,7 +64,6 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	@Embeddable
 	public static final class CustomerIdentifier implements Identifier, Serializable {
 
-		private static final long serialVersionUID = 7740660930809051850L;
 		private final UUID id;
 
 		// To-Do: Fix Constructor

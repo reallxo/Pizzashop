@@ -29,6 +29,8 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableSalespoint
 public class Application {
 
+	private static final String LOGIN_ROUTE = "/login";
+
 	/**
 	 * The main application method
 	 * 
@@ -47,7 +49,7 @@ public class Application {
 			return http
 					.headers(headers -> headers.frameOptions(FrameOptionsConfig::sameOrigin))
 					.csrf(csrf -> csrf.disable())
-					.formLogin(login -> login.loginProcessingUrl("/login"))
+					.formLogin(login -> login.loginPage(LOGIN_ROUTE).loginProcessingUrl(LOGIN_ROUTE))
 					.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
 					.build();
 		}

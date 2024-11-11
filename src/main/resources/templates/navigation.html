@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+</head>
+<body>
+    <nav th:fragment="navigation">
+        <div class="ui menu">
+            <a class="item" href="welcome.html" th:href="@{/}"
+            th:text="#{nav.welcome}">Willkommen</a>
+            <a class="item" href="welcome.html" th:href="@{/}"
+            th:text="#{nav.inventory}">Inventar</a>
+            <a class="item" href="login.html" th:href="@{/login}"
+            th:text="#{nav.login}">Login</a>
+        <!--<a class="item" href="catalog.html" th:href="@{/catalog}" th:text="#{nav.Catalog}">Pizza Catalog</a>-->
+        </div>
+    <br/>
+    </nav>
+</body>
+</html>
