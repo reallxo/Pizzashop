@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
 </head>
 <body>
-<nav id="topbar">
+<nav id="topbar" th:fragment="navigation">
     <ul>
+        <a
+                class="item"
+                href="welcome.html"
+                th:href="@{/}"
+                sec:authorize="!hasAnyRole('BOSS','CUSTOMER')"
+                th:text="#{nav.welcome}"
+        >Startseite</a
+        >
         <a
                 class="item"
                 href="register.html"

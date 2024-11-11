@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="de"
-    layout:decorate="~{layout.html}">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html}">
   <head>
   </head>
   <body>
+    <section layout:fragment="content">
       <h2 id="Intro" th:text="#{welcome.text}">Welcome</h2>
       <span class="flex-container">
         <div class="flex-item">
@@ -31,5 +35,6 @@
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae tempore adipisci ea deserunt animi pariatur. Dolorum officia eligendi magni voluptatibus rem illo! Suscipit laudantium sequi tenetur neque. Eveniet, iste accusantium!</p>
       </div>
     </main>
+    </section>
   </body>
 </html>

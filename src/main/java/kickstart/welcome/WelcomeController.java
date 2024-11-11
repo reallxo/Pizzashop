@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class WelcomeController {
 
 	@GetMapping("/")
-	public String index() {
+	public String welcome() {
 		return "welcome";
 	}
 }
