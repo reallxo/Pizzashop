@@ -14,6 +14,7 @@
                     <th>Zutat</th>
                     <th>Preis</th>
                     <th>Menge</th>
+                    <th th:text="#{inventory.addOption}">Kaufoption</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -21,6 +22,13 @@
                     <td th:text="${item.product.name}">Salami</td>
                     <td th:text="${item.product.price}">1€</td>
                     <td th:text="${{item.quantity}}">10</td>
+                    <td>
+                        <form th:action="@{/inventory}" th:object="${item}" method="post">
+                            <input type="number" value = "0" th:name="addedQuantity">
+                            <input type="hidden" th:name="id" th:value="${item.id}">
+                            <button type="submit" class="ui button" th:text="#{inventory.add}">Add</button>
+                        </form>
+                    </td>
                 </tr>
                 </tbody>
             </table>

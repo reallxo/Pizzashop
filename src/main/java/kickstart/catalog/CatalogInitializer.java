@@ -1,4 +1,4 @@
-package kickstart.catalog;
+/*package kickstart.catalog;
 
 import static org.salespointframework.core.Currencies.EURO;
 
@@ -40,4 +40,4 @@ class CatalogInitializer implements DataInitializer {
         System.out.println("Catalog initialized!");
     }
 
-}
+}*/

@@ -17,7 +17,7 @@ public abstract class CatalogItem extends Product {
     public CatalogItem() {}
 
     public CatalogItem(String name, MonetaryAmount price, Metric metric) {
-        super(name, price/*, metric*/);
+        super(name, price, metric);
         this.metric = metric;
     }
 
