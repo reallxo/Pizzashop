@@ -9,6 +9,7 @@ import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+
 import kickstart.catalog.DisplayItem;
 import kickstart.catalog.ProductCatalog;
 

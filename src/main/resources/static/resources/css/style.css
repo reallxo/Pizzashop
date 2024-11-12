@@ -95,6 +95,13 @@ main p {
 .flex-item:hover{
     background-color: var(--hover-clr);
 }
+.cart-table {
+    padding: 10px;
+    background: lightgray;
+    border: solid;
+    font-size: 15px;
+    width: 50%;
+}
 .flex-item:hover h3 {
     color: var(--base-clr);
 }

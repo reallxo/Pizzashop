@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html(title=#{cart.title})}">
+<head>
+</head>
+<body>
+    <section layout:fragment="content">
+        <table class="cart-table">
+            <tr>
+                <td class="cart-table-cell">
+                    <p th:text="#{cart.table.name}"></p>
+
+                </td>
+                <td class="cart-table-cell">
+                    <p th:text="#{cart.table.quantity}"></p>
+                </td>
+                <td class="cart-table-cell">
+                    <p th:text="#{cart.table.price}"></p>
+                </td>
+                <td></td>
+            </tr>
+            <tr th:each="item : ${cart}">
+                <td>
+                    <p th:text="${item.productName}"></p>
+                </td>
+                <td>
+                    <p th:text="${item.quantity}"></p>
+                </td>
+                <td>
+                    <p th:text="${item.price}"></p>
+                </td>
+                <td>
+                    <form method="post" th:action="@{/cart}">
+                        <input type="hidden" name="item" th:value="${item.id}">
+                        <input type="hidden" name="product" th:value="${item.product.id}">
+                        <button type="submit" th:text="Entfernen">Entfernen</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+        <h2 th:text="${cart.price}"></h2>
+    </section>
+</body>
+</html>

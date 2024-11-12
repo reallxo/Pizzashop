@@ -14,8 +14,7 @@ import jakarta.persistence.ManyToMany;
 
 
 @Entity
-public class DisplayItem extends CatalogItem {
-    
+public class DisplayItem extends CatalogItem {  
     @ManyToMany(cascade = CascadeType.ALL)
     @JoinTable(
         name = "display_item_catalog_items",
