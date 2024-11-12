@@ -1,6 +1,6 @@
-package kickstart.Customer;
+package kickstart.customer;
 
-import kickstart.Customer.Customer.CustomerIdentifier;
+import kickstart.customer.Customer.CustomerIdentifier;
 
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;

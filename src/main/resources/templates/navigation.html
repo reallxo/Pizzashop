@@ -12,7 +12,6 @@
                 class="item"
                 href="welcome.html"
                 th:href="@{/}"
-                sec:authorize="!hasAnyRole('BOSS','CUSTOMER')"
                 th:text="#{nav.welcome}"
         >Startseite</a
         >
@@ -20,7 +19,7 @@
                 class="item"
                 href="register.html"
                 th:href="@{/register}"
-                sec:authorize="!hasAnyRole('BOSS','CUSTOMER')"
+                sec:authorize="!isAuthenticated()"
                 th:text="#{nav.register}"
         >Registrierung</a
         >
@@ -28,7 +27,7 @@
                 class="item"
                 href="login.html"
                 th:href="@{/login}"
-                sec:authorize="!hasAnyRole('BOSS','CUSTOMER')"
+                sec:authorize="!isAuthenticated()"
                 th:text="#{nav.login}"
         >Login</a
         >
@@ -36,6 +35,7 @@
                 class="item"
                 href="account.html"
                 th:href="@{/account}"
+                sec:authorize="hasAnyRole('BOSS','CUSTOMER')"
                 th:text="#{nav.account}"
         >Account</a
         >
@@ -50,9 +50,13 @@
                 class="item"
                 href="inventory.html"
                 th:href="@{/inventory}"
+                sec:authorize="hasAnyRole('BOSS')"
                 th:text="#{nav.inventory}"
         >Inventar</a
         >
+        <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+        <button type="submit" class="ui button" th:text="#{nav.logout}">Logout</button>
+        </form>
     </ul>
 </nav>
 </body>

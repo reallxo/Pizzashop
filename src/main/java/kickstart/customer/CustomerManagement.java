@@ -1,4 +1,4 @@
-package kickstart.Customer;
+package kickstart.customer;
 
 import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.salespointframework.useraccount.Role;

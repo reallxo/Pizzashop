@@ -1,4 +1,4 @@
-package kickstart.Customer;
+package kickstart.customer;
 
 import java.util.List;
 
