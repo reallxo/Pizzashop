@@ -4,10 +4,26 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout.html}">
 <head>
-    <title>Document</title>
 </head>
 <body>
     <section layout:fragment="content">
+        <p th:text="#{catalog.text}"></p>
+            <table class="ui celled table">
+                <thead>
+                <tr>
+                    <th>Meal</th>
+                    <th>Price</th>
+                    <th>Ingredients</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${catalog}">
+                    <td th:text="${item.name}">Salami Pizza</td>
+                    <td th:text="${item.price}">10€</td>
+                    <td th:text="${item.printIngredients()}">Salami, Käse, ...</td>
+                </tr>
+                </tbody>
+            </table>
     </section>
 </body>
 </html>
