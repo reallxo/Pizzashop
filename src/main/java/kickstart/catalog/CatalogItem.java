@@ -17,19 +17,19 @@ public abstract class CatalogItem extends Product {
 
     public CatalogItem(String name, MonetaryAmount price, Metric metric) {
         super(name, price, metric);
+
         this.metric = metric;
     }
 
     public Metric getMetric() {
         return metric;
     }
-
+  
     public void setMetric(Metric metric) {
         this.metric = metric;
     }
-
+  
     public String printIngredients() {
         return getName();
     }
-
 }

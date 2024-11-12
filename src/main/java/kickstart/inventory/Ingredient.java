@@ -15,5 +15,4 @@ public class Ingredient extends CatalogItem {
 		super(name, price, metric);
 		addCategory("ingredient");
 	}
-
 }

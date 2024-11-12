@@ -15,7 +15,6 @@ import jakarta.persistence.ManyToMany;
 
 @Entity
 public class DisplayItem extends CatalogItem {
-    
     @ManyToMany(cascade = CascadeType.ALL)
     @JoinTable(
         name = "display_item_catalog_items",
@@ -59,5 +58,4 @@ public class DisplayItem extends CatalogItem {
         s.replace(s.length() - 2, s.length(), "");
         return s.toString();
     }
-
 }
