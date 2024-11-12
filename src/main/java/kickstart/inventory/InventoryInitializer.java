@@ -1,7 +1,6 @@
 package kickstart.inventory;
 
 import static org.salespointframework.core.Currencies.*;
-
 import org.javamoney.moneta.Money;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Metric;
@@ -10,8 +9,7 @@ import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-
-
+import kickstart.catalog.DisplayItem;
 import kickstart.catalog.ProductCatalog;
 
 @Component
@@ -40,11 +38,19 @@ class InventoryInitializer implements DataInitializer{
 		catalog.save(new Ingredient("Salat", Money.of(2.5, EURO), Metric.UNIT));
 		catalog.save(new Ingredient("Wasser", Money.of(1, EURO), Metric.LITER));
 		catalog.save(new Ingredient("Cola", Money.of(2, EURO), Metric.LITER));
+
+		// Staging
+		DisplayItem testDisplayItem = new DisplayItem("testDisplayItem", ZERO_EURO, Metric.UNIT);
+		testDisplayItem.addIngredients(catalog.findByName("Käse").iterator().next(), 2);
+		testDisplayItem.addIngredients(catalog.findByName("Salami").iterator().next(), 2);
+		catalog.save(testDisplayItem);
+
 		// Iterate over ProductCatalog and save the items to the inventory
 		catalog.findAll().forEach(ingredient -> {
 			if(inventory.findByProduct(ingredient).isEmpty()) {
 				inventory.save(new UniqueInventoryItem(ingredient, Quantity.of(10, ingredient.getMetric())));
 			}
+			System.out.println(ingredient);
 		});
 		
 		System.out.println("Inventory initialized");

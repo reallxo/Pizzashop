@@ -38,6 +38,21 @@ class CatalogInitializer implements DataInitializer {
 
         
         System.out.println("Catalog initialized!");
+
+
+
+		
+		Ingredient salami = new Ingredient("Salami", Money.of(1, EURO), Metric.KILOGRAM);
+
+		catalog.save(salami);
+		
+		
+		// Initialize DisplayItems and save to catalog
+		LinkedList<Ingredient> testList = new LinkedList<>();
+		testList.add(salami);
+		DisplayItem testDisplayItem = new DisplayItem("DisplayItemTest", Money.zero(EURO), Metric.UNIT, testList);
+
+		catalog.save(testDisplayItem);
     }
 
 }*/
