@@ -26,6 +26,14 @@
         >
         <a
                 class="item"
+                href="login.html"
+                th:href="@{/login}"
+                sec:authorize="!hasAnyRole('BOSS','CUSTOMER')"
+                th:text="#{nav.login}"
+        >Login</a
+        >
+        <a
+                class="item"
                 href="account.html"
                 th:href="@{/account}"
                 th:text="#{nav.account}"
