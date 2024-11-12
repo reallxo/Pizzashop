@@ -43,7 +43,7 @@ class CustomerDataInitializer implements DataInitializer {
 
 		var password = "123";
 
-		List.of(//
+		List.of(
 			new RegistrationForm("max", "01729190123", "Max-Mustermann-Straße 84", password, password),
 			new RegistrationForm("tim", "01927452991", "Tim-Test-Straße 23", password, password)
 		).forEach(customerManagement::createCustomer);

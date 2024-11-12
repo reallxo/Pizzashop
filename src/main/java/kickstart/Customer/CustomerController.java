@@ -27,6 +27,11 @@ class CustomerController {
 			return "register";
 		}
 
+		if(customerManagement.usernameExists(form.getName())){
+			result.rejectValue("name", null, "Name not available");
+			return "register";
+		}
+
 		customerManagement.createCustomer(form);
 		return "redirect:/";
 	}
