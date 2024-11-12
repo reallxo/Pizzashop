@@ -2,21 +2,58 @@
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
+    <meta charset="UTF-8">
+    <title>Title</title>
 </head>
 <body>
-    <nav th:fragment="navigation">
-        <div class="ui menu">
-            <a class="item" href="welcome.html" th:href="@{/}"
-            th:text="#{nav.welcome}">Willkommen</a>
-            <a class="item" href="welcome.html" th:href="@{/}"
-            th:text="#{nav.inventory}">Inventar</a>
-            <a class="item" href="login.html" th:href="@{/login}"
-            th:text="#{nav.login}">Login</a>
-            <a class="item" href="register.html" th:href="@{/register}"
-            th:text="#{nav.register}">Register</a>
-        <!--<a class="item" href="catalog.html" th:href="@{/catalog}" th:text="#{nav.Catalog}">Pizza Catalog</a>-->
-        </div>
-    <br/>
-    </nav>
+<nav id="topbar" th:fragment="navigation">
+    <ul>
+        <a
+                class="item"
+                href="welcome.html"
+                th:href="@{/}"
+                sec:authorize="!hasAnyRole('BOSS','CUSTOMER')"
+                th:text="#{nav.welcome}"
+        >Startseite</a
+        >
+        <a
+                class="item"
+                href="register.html"
+                th:href="@{/register}"
+                sec:authorize="!hasAnyRole('BOSS','CUSTOMER')"
+                th:text="#{nav.register}"
+        >Registrierung</a
+        >
+        <a
+                class="item"
+                href="login.html"
+                th:href="@{/login}"
+                sec:authorize="!hasAnyRole('BOSS','CUSTOMER')"
+                th:text="#{nav.login}"
+        >Login</a
+        >
+        <a
+                class="item"
+                href="account.html"
+                th:href="@{/account}"
+                th:text="#{nav.account}"
+        >Account</a
+        >
+        <a
+                class="item"
+                href="catalog.html"
+                th:href="@{/catalog}"
+                th:text="#{nav.catalog}"
+        >Katalog</a
+        >
+        <a
+                class="item"
+                href="inventory.html"
+                th:href="@{/inventory}"
+                th:text="#{nav.inventory}"
+        >Inventar</a
+        >
+    </ul>
+</nav>
 </body>
 </html>
