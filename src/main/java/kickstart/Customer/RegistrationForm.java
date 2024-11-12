@@ -28,7 +28,7 @@ public class RegistrationForm {
     public String getPassword(){
         return password;
     }
-    public String getConfirm_Password(){
+    public String getConfirm_password(){
         return confirm_password;
     }
 
