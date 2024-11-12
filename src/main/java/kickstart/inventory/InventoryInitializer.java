@@ -45,11 +45,11 @@ class InventoryInitializer implements DataInitializer{
 		pizzaSalami.addIngredient(catalog.findItemByName("Käse"), 2);
 		pizzaSalami.addIngredient(catalog.findItemByName("Salami"), 2);
 
-		DisplayItem pizzaMargherita = new DisplayItem("Salami Margherita", Metric.UNIT);
+		DisplayItem pizzaMargherita = new DisplayItem("Pizza Margherita", Metric.UNIT);
 		pizzaMargherita.addIngredient(catalog.findItemByName("Teig"), 1);
 		pizzaMargherita.addIngredient(catalog.findItemByName("Käse"), 4);
 
-		DisplayItem pizzaSpeziale = new DisplayItem("Salami Speziale", Metric.UNIT);
+		DisplayItem pizzaSpeziale = new DisplayItem("Pizza Speziale", Metric.UNIT);
 		pizzaSpeziale.addIngredient(catalog.findItemByName("Teig"), 1);
 		pizzaSpeziale.addIngredient(catalog.findItemByName("Käse"), 2);
 		pizzaSpeziale.addIngredient(catalog.findItemByName("Salami"), 2);
