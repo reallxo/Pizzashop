@@ -13,6 +13,7 @@ public class Ingredient extends CatalogItem {
 
 	public Ingredient(String name, MonetaryAmount price, Metric metric) {
 		super(name, price, metric);
+		addCategory("ingredient");
 	}
 
 }

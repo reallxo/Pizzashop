@@ -39,18 +39,31 @@ class InventoryInitializer implements DataInitializer{
 		catalog.save(new Ingredient("Wasser", Money.of(1, EURO), Metric.LITER));
 		catalog.save(new Ingredient("Cola", Money.of(2, EURO), Metric.LITER));
 
-		// Staging
-		DisplayItem testDisplayItem = new DisplayItem("testDisplayItem", ZERO_EURO, Metric.UNIT);
-		testDisplayItem.addIngredients(catalog.findByName("Käse").iterator().next(), 2);
-		testDisplayItem.addIngredients(catalog.findByName("Salami").iterator().next(), 2);
-		catalog.save(testDisplayItem);
+		// Initialize DisplayItems and save to catalog
+		DisplayItem pizzaSalami = new DisplayItem("Pizza Salami", Metric.UNIT);
+		pizzaSalami.addIngredient(catalog.findItemByName("Teig"), 1);
+		pizzaSalami.addIngredient(catalog.findItemByName("Käse"), 2);
+		pizzaSalami.addIngredient(catalog.findItemByName("Salami"), 2);
+
+		DisplayItem pizzaMargherita = new DisplayItem("Salami Margherita", Metric.UNIT);
+		pizzaMargherita.addIngredient(catalog.findItemByName("Teig"), 1);
+		pizzaMargherita.addIngredient(catalog.findItemByName("Käse"), 4);
+
+		DisplayItem pizzaSpeziale = new DisplayItem("Salami Speziale", Metric.UNIT);
+		pizzaSpeziale.addIngredient(catalog.findItemByName("Teig"), 1);
+		pizzaSpeziale.addIngredient(catalog.findItemByName("Käse"), 2);
+		pizzaSpeziale.addIngredient(catalog.findItemByName("Salami"), 2);
+		pizzaSpeziale.addIngredient(catalog.findItemByName("Schinken"), 2);
+
+		catalog.save(pizzaSalami);
+		catalog.save(pizzaMargherita);
+		catalog.save(pizzaSpeziale);
 
 		// Iterate over ProductCatalog and save the items to the inventory
-		catalog.findAll().forEach(ingredient -> {
+		catalog.findByCategory("ingredient").forEach(ingredient -> {
 			if(inventory.findByProduct(ingredient).isEmpty()) {
 				inventory.save(new UniqueInventoryItem(ingredient, Quantity.of(10, ingredient.getMetric())));
 			}
-			System.out.println(ingredient);
 		});
 		
 		System.out.println("Inventory initialized");

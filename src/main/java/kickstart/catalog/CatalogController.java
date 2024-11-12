@@ -15,10 +15,7 @@ public class CatalogController {
 
     @GetMapping("/catalog")
 	String inventory(Model model) {
-		model.addAttribute("inventory", catalog.findAll());
-        
-        // Staging
-        
+		model.addAttribute("catalog", catalog.findByCategory("displayItem"));
 
 		return "catalog";
 	}

@@ -13,12 +13,14 @@
                 <tr>
                     <th>Meal</th>
                     <th>Price</th>
+                    <th>Ingredients</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="item : ${catalog}">
                     <td th:text="${item.name}">Salami Pizza</td>
                     <td th:text="${item.price}">10€</td>
+                    <td th:text="${item.printIngredients()}">Salami, Käse, ...</td>
                 </tr>
                 </tbody>
             </table>
