@@ -1,13 +1,40 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
+<html lang="de"
+      xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout.html(title=#{welcome.title})}">
-	<head>
-	</head>
-	<body>
-        <section layout:fragment="content">
-		    <p th:text="#{welcome.text}"></p>
-        </section>
-	</body>
+      layout:decorate="~{layout.html}">
+  <head>
+  </head>
+  <body>
+    <section layout:fragment="content">
+      <h2 id="Intro" th:text="#{welcome.text}">Welcome</h2>
+      <span class="flex-container">
+        <div class="flex-item">
+            <a href="http://www.google.com"><img src="../static/resources/assets/neustadt.png" th:src="@{/resources/assets/neustadt.png}" alt="Standort Neustadt">
+                        <h3>Neustadt</h3>
+            </a>
+        </div>
+        <div class="flex-item">
+          <a href="http://www.google.com">
+              <img src="../static/resources/assets/altstadt.png" th:src="@{/resources/assets/altstadt.png}" alt="Standort Altstadt">
+              <h3>Altstadt</h3>
+          </a>
+        </div>
+        <div class="flex-item">
+          <a href="http://www.google.com">
+              <img src="../static/resources/assets/suedvorstadt.png" th:src="@{/resources/assets/suedvorstadt.png}" alt="Standort Südvorstadt">
+              <h3>Südvorstadt</h3>
+          </a>
+        </div>
+      </span>
+    <main>
+      <div class="container">
+        <br>
+        <h3 th:text="#{welcome.intro}">History</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae tempore adipisci ea deserunt animi pariatur. Dolorum officia eligendi magni voluptatibus rem illo! Suscipit laudantium sequi tenetur neque. Eveniet, iste accusantium!</p>
+      </div>
+    </main>
+    </section>
+  </body>
 </html>
