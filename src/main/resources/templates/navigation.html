@@ -47,11 +47,12 @@
         >Katalog</a
         >
         <a
-                class="item" 
-                href="cart.html" 
+                class="item"
+                href="cart.html"
                 th:href="@{/cart}"
+                sec:authorize="hasAnyRole('BOSS','CUSTOMER')"
                 th:text="#{nav.cart}"
-        >Wagenkorb</a
+        >Warenkorb</a
         >
         <a
                 class="item"

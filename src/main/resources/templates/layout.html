@@ -1,9 +1,11 @@
-<!DOCTYPE html>
-<html lang="de"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-<head>
+<!doctype html>
+<html
+  lang="de"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+>
+  <head>
     <!-- <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
     <script th:src="@{/webjars/jquery/jquery.min.js}"
             src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
@@ -11,20 +13,33 @@
             src="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.js"></script>
     <link th:href="@{/webjars/Semantic-UI/semantic.min.css}" rel="stylesheet"
           href="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.css" type="text/css"/> -->
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link th:href="@{/resources/css/style.css}" rel="stylesheet"
-            href="../static/resources/css/style.css" type="text/css"/>
-    <link rel="icon" type="image/ico" th:href="@{/resources/assets/faviconFACE.ico}">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      th:href="@{/resources/css/style.css}"
+      rel="stylesheet"
+      href="../static/resources/css/style.css"
+      type="text/css"
+    />
+    <link
+      rel="icon"
+      type="image/ico"
+      th:href="@{/resources/assets/faviconFACE.ico}"
+    />
     <title th:text="#{welcome.title}">Welcome!</title>
-</head>
-    <body>
-        <div class="ui container">
-            <header>
-                <img src="../static/resources/assets/image.png" th:src="@{/resources/assets/image.png}">
-            </header>
-            <nav th:insert="~{navigation :: navigation}"></nav>
-            <section layout:fragment="content"></section>
-        </div>
-    </body>
+  </head>
+  <body>
+    <div class="ui container">
+      <header>
+        <a th:href="@{/}" href="welcome.html">
+          <img
+            src="../static/resources/assets/image.png"
+            th:src="@{/resources/assets/image.png}"
+          />
+        </a>
+      </header>
+      <nav th:insert="~{navigation :: navigation}"></nav>
+      <section layout:fragment="content"></section>
+    </div>
+  </body>
 </html>

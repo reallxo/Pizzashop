@@ -63,7 +63,7 @@ main p {
 }
 #Intro {
     text-align: center;
-    margin: 1em auto;
+    margin: 1em 2em;
 }
 .flex-container {
   display: flex;

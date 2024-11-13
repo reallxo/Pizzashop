@@ -41,9 +41,6 @@ class CustomerDataInitializer implements DataInitializer {
 
 		userAccountManagement.create("boss", UnencryptedPassword.of("123"), Role.of("BOSS"));
 
-		// DEBUG
-		// LOG.info("User: " + userAccountManagement.findByUsername("boss").isPresent());
-
 		var password = "123";
 
 		List.of(

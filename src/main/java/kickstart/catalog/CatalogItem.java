@@ -28,6 +28,7 @@ public abstract class CatalogItem extends Product {
     public void setMetric(Metric metric) {
         this.metric = metric;
     }
+
     public String printIngredients() {
         return getName();
     }
