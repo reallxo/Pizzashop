@@ -33,7 +33,7 @@ class CustomerController {
 		}
 
 		customerManagement.createCustomer(form);
-		return "welcome";
+		return "redirect:/";
 	}
 
 	@GetMapping("/register")
