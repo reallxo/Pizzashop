@@ -79,6 +79,9 @@ image::./models/analysis/context-and-top-level/system_context.jpg[title="Kontext
 
 ==== Verwendete Muster
 
+* Spring MVC
+* Composite Muster (CatalogItem, DisplayItem, Ingredient)
+
 ==== Persistenz
 
 ==== Benutzeroberfläche
@@ -104,13 +107,25 @@ image::./models/analysis/context-and-top-level/top_level_arch.jpg[title="Top-Lev
 
 ==== Account
 
+Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Account Packages:
+
 ==== Inventory
+
+Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Inventory Packages:
+
+image::./models/design/Entwurfsklasse_Inventory.jpg[title="Entwurfsklassendiagramm für Package Inventory"]
 
 ==== Catalog
 
+Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Catalog Packages:
+
 ==== Order
 
+Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Order Packages:
+
 ==== Management
+
+Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Management Packages:
 
 [options="header"]
 |=== 
