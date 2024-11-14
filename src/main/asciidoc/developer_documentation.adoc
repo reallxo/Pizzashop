@@ -1,6 +1,7 @@
 :project_name: Papa Pizza
 :toc: macro
-:toc-title: 
+:toc-title:
+:toclevels: 4
 :numbered:
 = Entwickler Dokumentation __{project_name}__
 
@@ -83,7 +84,9 @@ image::./models/analysis/context-and-top-level/system_context.jpg[title="Kontext
 [options="header", cols="1,2,3"]
 |===
 |Externes Package |Verwendet von |Warum
-|... |... |...
+|Spring Boot | | Generelle Funktion Webanwendung
+|Spring Data JPA | | Datenbank Persistenz
+|Spring Security | | Sicherheit
 |===
 
 == Bausteinsicht
@@ -93,7 +96,17 @@ Im folgenden Package-Diagramm wird gezeigt, welche Verbindungen die Packages zue
 
 image::./models/analysis/context-and-top-level/top_level_arch.jpg[title="Top-Level-Architektur des {project_name} Projekts"]
 
-* Entwurfsklassendiagramme der einzelnen Packages
+=== Entwurfsklassendiagramme der einzelnen Packages
+
+==== Account
+
+==== Inventory
+
+==== Catalog
+
+==== Order
+
+==== Management
 
 [options="header"]
 |=== 
