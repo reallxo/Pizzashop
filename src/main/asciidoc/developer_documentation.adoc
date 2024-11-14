@@ -1,26 +1,67 @@
-= Entwicklerdokumentation
-:project_name: name-des-projekts
-:toc: left
+:project_name: Papa Pizza
+:toc: macro
+:toc-title: 
 :numbered:
+= Entwickler Dokumentation __{project_name}__
 
 [options="header"]
-[cols="1, 3, 3"]
+[cols="1, 1, 1, 1, 4"]
 |===
-|Version | Bearbeitungsdatum   | Autor 
-|...	| ... | ...
+|Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
+|0.1     | In Arbeit   | 14.11.2024          | Sergey Kreis, Oliver Fritz...      | Erste Schritte
 |===
-
+== Inhaltsverzeichnis
+toc::[]
 
 == Einführung
-* Aufgabenstellung
+Der Pizzaservice “Papa Pizza” möchte mit der Neueröffnung in 4 Monaten auch eine neue Software zur Verwaltung von Bestellungen und Lieferungen einsetzen. Die Software soll in allen drei Filialen benutzt werden und folgende Funktionen erfassen:
+
+*Bestellungen:*
+
+* Kunden können Pizzen selber zusammenstellen oder fertig zusammengestellte Pizzen aussuchen
+* Gratisgetränk ab Bestellwert über 30€ , 10% Abholerrabatt
+
+*Back- und Lieferprozess:*
+
+* Pizzen werden im 5-Minuten-Takt in Öfen gebacken → Anpassung der Anzahl von Öfen und Mitarbeiter quartalsweise an Kundenandrang
+* Kunde erhält voraussichtlichen Lieferzeitraum bei Bestellannahme viertelstündliche Lieferungen
+* Kunde kann bei Lieferung “Papa-Pizza-Essgarnitur” ausleihen (gegen Kaution)
+
+*Angebot:*
+
+* Salate, Getränke, Pizzen
+
+*Abrechnungen und Verwaltung:*
+
+* Pflege des Kunden- und Personalstamms sowie Sortiment
+* wöchentliche Abrechnungen
 
 == Randbedingungen
-* Hardware-Vorgaben
-* Software-Vorgaben
-* Vorgaben zum Betrieb der Software
+=== Hardware-Vorgaben
+* Linux Server zum Betreiben der Web-Applikation (Unternehmen)
+* Computer mit Internetverbindung (Endnutzer)
+* Tastatur (Endnutzer)
+* Maus (Endnutzer)
+
+=== Software-Vorgaben
+
+Auf dem Server muss mindestens folgende Java Version installiert sein:
+
+* Java 21
+
+Folgende Browser Version sind benötigt um die Anwendung vollständig benutzen zu können:
+
+* Firefox 130.0.0
+* Google Chrome 131.0.0
+* Chromium based browsers 130.0.0
+* Opera 114.0.0
+* Safari 18.0
 
 == Kontextabgrenzung
-* Kontextdiagramm
+
+Folgendes Diagramm zeigt die verschiedenen Akteure im Kontext mit dem System von Papa Pizza:
+
+image::./models/analysis/context-and-top-level/system_context.jpg[title="Kontextdiagramm des {project_name} Projekts"]
 
 == Lösungsstrategie
 === Erfüllung der Qualitätsziele
@@ -46,7 +87,12 @@
 |===
 
 == Bausteinsicht
-* Package-Diagramm
+=== Package-Diagramm
+
+Im folgenden Package-Diagramm wird gezeigt, welche Verbindungen die Packages zueinander haben und welche Akteure auf diese jeweils zugreifen:
+
+image::./models/analysis/context-and-top-level/top_level_arch.jpg[title="Top-Level-Architektur des {project_name} Projekts"]
+
 * Entwurfsklassendiagramme der einzelnen Packages
 
 [options="header"]
