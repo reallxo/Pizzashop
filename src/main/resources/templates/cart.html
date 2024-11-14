@@ -7,29 +7,33 @@
 </head>
 <body>
     <section layout:fragment="content">
-        <table class="cart-table">
+        <h1 th:text="#{cart.title}"></h1>
+        <table class="ui celled table">
+            <thead>
             <tr>
-                <td class="cart-table-cell">
+                <th>
                     <p th:text="#{cart.table.name}"></p>
 
-                </td>
-                <td class="cart-table-cell">
-                    <p th:text="#{cart.table.quantity}"></p>
-                </td>
-                <td class="cart-table-cell">
+                </th>
+                <th>
                     <p th:text="#{cart.table.price}"></p>
-                </td>
-                <td></td>
+                </th>
+                <th>
+                    <p th:text="#{cart.table.quantity}"></p>
+                </th>
+                <th></th>
             </tr>
+            </thead>
+            <tbody>
             <tr th:each="item : ${cart}">
                 <td>
                     <p th:text="${item.productName}"></p>
                 </td>
                 <td>
-                    <p th:text="${item.quantity}"></p>
+                    <p th:text="${item.price}"></p>
                 </td>
                 <td>
-                    <p th:text="${item.price}"></p>
+                    <p th:text="${item.quantity}"></p>
                 </td>
                 <td>
                     <form method="post" th:action="@{/cart}">
@@ -39,8 +43,11 @@
                     </form>
                 </td>
             </tr>
+            </tbody>
         </table>
+        <br>
         <h2 th:text="${cart.price}"></h2>
+        <br>
     </section>
 </body>
 </html>

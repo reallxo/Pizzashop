@@ -1,7 +1,6 @@
 package kickstart.order;
 
 import kickstart.catalog.CatalogItem;
-import kickstart.catalog.DisplayItem;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
@@ -9,17 +8,13 @@ import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.CartItem;
-import org.salespointframework.quantity.Metric;
-import org.salespointframework.quantity.QQuantity;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import javax.money.MonetaryAmount;
-import java.net.DatagramSocket;
 
 import static org.salespointframework.core.Currencies.EURO;
 
@@ -46,12 +41,12 @@ public class CartController {
 			.filter(p -> p.getProduct().equals(item))
 			.findFirst();
 		if(product.isPresent()) {
-			Quantity newQuantity = cart.getQuantity(item).add(Quantity.of(1));
-			cart.addOrUpdateItem(item, newQuantity);
+			//Quantity newQuantity = cart.getQuantity(item).add(Quantity.of(1));
+			cart.addOrUpdateItem(item, 1);
 		}else {
 			cart.addOrUpdateItem(item, Quantity.of(1));
 		}
-		return "redirect:/test";
+		return "redirect:/catalog";
 	}
 
 	@PostMapping("/cart")
@@ -73,13 +68,6 @@ public class CartController {
 		}
 		model.addAttribute("sum", totalPrice);
 		return "cart";
-	}
-
-	@GetMapping("/test")
-	public String test(Model model) {
-		Streamable<DisplayItem> products = catalog.findAll().filter(p -> p instanceof DisplayItem);
-		model.addAttribute("products", products);
-		return "test";
 	}
 }
 

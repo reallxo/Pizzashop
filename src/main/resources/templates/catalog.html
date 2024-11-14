@@ -7,23 +7,43 @@
 </head>
 <body>
     <section layout:fragment="content">
-        <p th:text="#{catalog.text}"></p>
+        <h1 th:text="#{catalog.text}"></h1>
+            <br>
             <table class="ui celled table">
                 <thead>
                 <tr>
-                    <th>Meal</th>
-                    <th>Price</th>
-                    <th>Ingredients</th>
+                    <th th:text="#{catalog.meal}">Meal</th>
+                    <th th:text="#{catalog.price}">Price</th>
+                    <th th:text="#{catalog.ingredients}">Ingredients</th>
+                    <th></th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="item : ${catalog}">
-                    <td th:text="${item.name}">Salami Pizza</td>
-                    <td th:text="${item.price}">10€</td>
-                    <td th:text="${item.printIngredients()}">Salami, Käse, ...</td>
+                <tr th:each="pizza : ${pizza}">
+                    <td th:text="${pizza.name}">Salami Pizza</td>
+                    <td th:text="${pizza.price}">10€</td>
+                    <td th:text="${pizza.printIngredients()}">Salami, Käse, ...</td>
+                    <td>
+                        <form method="post" th:action="@{/add}" >
+                        <input type="hidden" name="item" th:value="${pizza.id}"/>
+                        <button type="submit" th:text="Hinzufügen"></button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:each="drink : ${drinks}">
+                    <td th:text="${drink.name}">Cola</td>
+                    <td th:text="${drink.price}">10€</td>
+                    <td th:text="${drink.printIngredients()}">Cola</td>
+                    <td>
+                        <form method="post" th:action="@{/add}" >
+                            <input type="hidden" name="item" th:value="${drink.id}"/>
+                            <button type="submit" th:text="Hinzufügen"></button>
+                        </form>
+                    </td>
                 </tr>
                 </tbody>
             </table>
+        <br>
     </section>
 </body>
 </html>
