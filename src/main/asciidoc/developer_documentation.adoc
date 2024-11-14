@@ -76,10 +76,14 @@ image::./models/analysis/context-and-top-level/system_context.jpg[title="Kontext
 * Beschreibung der Architektur anhand der Top-Level-Architektur oder eines Client-Server-Diagramms
 
 === Entwurfsentscheidungen
-* Verwendete Muster
-* Persistenz
-* Benutzeroberfläche
-* Verwendung externer Frameworks
+
+==== Verwendete Muster
+
+==== Persistenz
+
+==== Benutzeroberfläche
+
+==== Verwendung externer Frameworks
 
 [options="header", cols="1,2,3"]
 |===
