@@ -41,6 +41,11 @@
             </tr>
         </table>
         <h2 th:text="${cart.price}"></h2>
+        <form action="/stepbeforecheckout" method="post">
+            <button type="submit" class="ui button" th:text="'Kaufen'">Kaufen</button>
+        </form>
     </section>
+
+
 </body>
 </html>

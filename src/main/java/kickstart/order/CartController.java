@@ -2,31 +2,41 @@ package kickstart.order;
 
 import kickstart.catalog.CatalogItem;
 import kickstart.catalog.DisplayItem;
+import kickstart.customer.Customer;
+import kickstart.customer.CustomerManagement;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
-import org.salespointframework.order.Cart;
-import org.salespointframework.order.CartItem;
+import org.salespointframework.order.*;
+import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Metric;
 import org.salespointframework.quantity.QQuantity;
 import org.salespointframework.quantity.Quantity;
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.data.util.Streamable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import javax.money.MonetaryAmount;
 import java.net.DatagramSocket;
+import java.sql.SQLOutput;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Optional;
 
 import static org.salespointframework.core.Currencies.EURO;
 
 @Controller
 @SessionAttributes("cart")
 public class CartController {
-
+	private final CustomerManagement customerManagement;
+	private final OrderManagement<Order> orderManagement;
 	private final Catalog catalog;
 	UniqueInventory<UniqueInventoryItem> inventory;
 
@@ -35,9 +45,11 @@ public class CartController {
 		return new Cart();
 	}
 
-	public CartController(UniqueInventory<UniqueInventoryItem> inventory, @Qualifier("catalog") Catalog catalog) {
+	public CartController(OrderManagement<Order> orderManagement, UniqueInventory<UniqueInventoryItem> inventory, @Qualifier("catalog") Catalog catalog, CustomerManagement customerManagement) {
+		this.orderManagement = orderManagement;
 		this.inventory = inventory;
 		this.catalog = catalog;
+		this.customerManagement = customerManagement;
 	}
 
 	@PostMapping("/add")
@@ -64,6 +76,24 @@ public class CartController {
 		return("redirect:/cart");
 	}
 
+	@GetMapping("/checkout")
+	public String buy(@ModelAttribute Cart cart, Model model) {
+
+
+		return "checkout";
+	}
+
+	@PostMapping("/stepbeforecheckout")
+	public String processCheckout(@ModelAttribute Cart cart, @LoggedIn UserAccount userAccount) {
+
+
+		var order = new Order(userAccount.getId(), Cash.CASH);
+
+		cart.addItemsTo(order);
+		orderManagement.payOrder(order);
+		cart.clear();
+		return "redirect:/checkout";
+	}
 	@GetMapping("/cart")
 	public String showCart(Model model, @ModelAttribute Cart cart) {
 		model.addAttribute("cart", cart);
@@ -81,6 +111,34 @@ public class CartController {
 		model.addAttribute("products", products);
 		return "test";
 	}
+
+	@GetMapping("/orderhistory")
+	@PreAuthorize("hasRole('BOSS')")
+	String orders(Model model) {
+		List <String> b = new LinkedList<>();
+		var  a = orderManagement.findBy(OrderStatus.PAID);
+		customerManagement.findAll().forEach(customer -> {
+			a.forEach(completedorder ->{
+				System.out.println(customer.getUserAccount().getUsername());
+				if (customer.getUserAccount().getId() == completedorder.getUserAccountIdentifier()){
+					b.add(customer.getUserAccount().getUsername());
+				}
+			});
+		});
+		model.addAttribute("ordersCompleted", orderManagement.findBy(OrderStatus.PAID));
+		model.addAttribute("test", b.iterator().next());
+
+		return "orderhistory";
+	}
+
+
+
+
+
+
+
+
+
 }
 
 

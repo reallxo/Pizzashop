@@ -64,6 +64,19 @@
         >
         <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
         <button type="submit" class="ui button" th:text="#{nav.logout}">Logout</button>
+
+            <a
+                    class="item"
+                    href="orderhistory.html"
+                    th:href="@{/orderhistory}"
+                    sec:authorize="hasAnyRole('BOSS')"
+                    th:text="#{nav.orderhistory}"
+            >BestellHistorie</a
+            >
+
+
+
+
         </form>
     </ul>
 </nav>

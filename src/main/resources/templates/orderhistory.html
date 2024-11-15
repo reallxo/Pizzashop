@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html(title=#{orders.title})}">
+<head>
+</head>
+<body>
+<section layout:fragment="content">
+    <h2 th:text="#{orders.completed}"></h2>
+    <table class="ui celled table">
+        <thead>
+        <tr>
+            <th th:text="#{orders.date}">Datum</th>
+            <th th:text="#{orders.name}">Name</th>
+            <th th:text="#{orders.address}">Adresse</th>
+            <th th:text="#{orders.telephonenumber}">Telefonnummer</th>
+            <th th:text="#{orders.order}">Bestellung</th>
+            <th th:text="#{orders.payed}">Bestellpreis</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${ordersCompleted} ">
+            <td th:text="${#temporals.format(order.dateCreated, 'dd.MM.yyyy HH:mm')}"></td>
+            <td th:text="${order.}"></td>
+            <!--<td th:text="${order.customer.getAddress()}"></td>
+            <td th:text="${order.customer.getPhone()}"></td>
+            <td th:text="${order.userAccountIdentifier}"></td>
+            <td th:text="${order.total}"></td> --->
+
+
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>
