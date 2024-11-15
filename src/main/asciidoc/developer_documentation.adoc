@@ -119,6 +119,8 @@ image::./models/analysis/context-and-top-level/top_level_arch.jpg[title="Top-Lev
 
 Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Account Packages:
 
+image::./models/design/Entwurfsklasse_Account.jpg[title="Entwurfsklassendiagramm für Package Account"]
+
 ==== Inventory
 
 Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Inventory Packages:
@@ -129,7 +131,7 @@ image::./models/design/Entwurfsklasse_Inventory.jpg[title="Entwurfsklassendiagra
 
 Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Catalog Packages:
 
-image::./models/design/Entwurfklasse_Catalog.jpg[title="Entwurfsklassendiagramm für Package Inventory"]
+image::./models/design/Entwurfklasse_Catalog.jpg[title="Entwurfsklassendiagramm für Package Catalog"]
 
 ==== Order
 
