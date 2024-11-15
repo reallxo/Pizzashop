@@ -73,7 +73,11 @@ image::./models/analysis/context-and-top-level/system_context.jpg[title="Kontext
 |===
 
 === Softwarearchitektur
-* Beschreibung der Architektur anhand der Top-Level-Architektur oder eines Client-Server-Diagramms
+Folgend wird die Architektur der Anwendung durch zwei Diagramme gezeigt:
+
+image::./models/design/Container Diagramm.png[title="Container Diagramm des Pizza Shops"]
+
+image::./models/design/Client-Server Modell.png[title="Client-Server Modell des Pizza Shops"]
 
 === Entwurfsentscheidungen
 
