@@ -88,6 +88,12 @@ image::./models/design/Client-Server Modell.png[title="Client-Server Modell des 
 
 ==== Persistenz
 
+Dieses Programm nutzt *Hibernate Annotationen* um Java Klassen auf Datenbanktabellen abzubilden. Als Datenbank wird *H2* verwendet. Die Persistenz ist *standardmäßig deaktiviert*. Um den persistenten Speicher zu aktivieren, müssen die folgenden zwei Codezeilen in der Datei _application.properties_ unkommentiert werden:
+....
+# spring.datasource.url=jdbc:h2:./db/kickstart
+# spring.jpa.hibernate.ddl-auto=update
+....
+
 ==== Benutzeroberfläche
 
 ==== Verwendung externer Frameworks
@@ -122,6 +128,8 @@ image::./models/design/Entwurfsklasse_Inventory.jpg[title="Entwurfsklassendiagra
 ==== Catalog
 
 Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Catalog Packages:
+
+image::./models/design/Entwurfklasse_Catalog.jpg[title="Entwurfsklassendiagramm für Package Inventory"]
 
 ==== Order
 
