@@ -26,9 +26,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.money.MonetaryAmount;
 import java.net.DatagramSocket;
 import java.sql.SQLOutput;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 import static org.salespointframework.core.Currencies.EURO;
 
@@ -115,19 +113,24 @@ public class CartController {
 	@GetMapping("/orderhistory")
 	@PreAuthorize("hasRole('BOSS')")
 	String orders(Model model) {
-		List <String> b = new LinkedList<>();
-		var  a = orderManagement.findBy(OrderStatus.PAID);
-		customerManagement.findAll().forEach(customer -> {
-			a.forEach(completedorder ->{
-				System.out.println(customer.getUserAccount().getUsername());
-				if (customer.getUserAccount().getId() == completedorder.getUserAccountIdentifier()){
-					b.add(customer.getUserAccount().getUsername());
+
+		Map<Customer, Order> Customers = new HashMap<>();
+		var paidOrders = orderManagement.findBy(OrderStatus.PAID);
+		paidOrders.forEach(order -> {
+			var x = order.getUserAccountIdentifier();
+			customerManagement.findAll().forEach(customer -> {
+				var y = customer.getUserAccount().getId();
+				if (x.equals(y)) {
+					System.out.println(customer.getUserAccount().getUsername());
+					Customers.put(customer, order);
 				}
+
 			});
 		});
-		model.addAttribute("ordersCompleted", orderManagement.findBy(OrderStatus.PAID));
-		model.addAttribute("test", b.iterator().next());
 
+
+		//model.addAttribute("ordersCompleted", orderManagement.findBy(OrderStatus.PAID));
+		model.addAttribute("test", Customers);
 		return "orderhistory";
 	}
 
@@ -142,3 +145,13 @@ public class CartController {
 }
 
 
+/*List <String> b = new LinkedList<>();
+var  a = orderManagement.findBy(OrderStatus.PAID);
+		customerManagement.findAll().forEach(customer -> {
+	a.forEach(completedorder ->{
+	System.out.println(customer.getUserAccount().getUsername());
+	if (customer.getUserAccount().getId() == completedorder.getUserAccountIdentifier()){
+	b.add(customer.getUserAccount().getUsername());
+	}
+	});
+	});*/
