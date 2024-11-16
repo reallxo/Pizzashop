@@ -33,7 +33,7 @@ import static org.salespointframework.core.Currencies.EURO;
 @Controller
 @SessionAttributes("cart")
 public class CartController {
-	private final CustomerManagement customerManagement;
+
 	private final OrderManagement<Order> orderManagement;
 	private final Catalog catalog;
 	UniqueInventory<UniqueInventoryItem> inventory;
@@ -43,11 +43,10 @@ public class CartController {
 		return new Cart();
 	}
 
-	public CartController(OrderManagement<Order> orderManagement, UniqueInventory<UniqueInventoryItem> inventory, @Qualifier("catalog") Catalog catalog, CustomerManagement customerManagement) {
+	public CartController(OrderManagement<Order> orderManagement, UniqueInventory<UniqueInventoryItem> inventory, @Qualifier("catalog") Catalog catalog) {
 		this.orderManagement = orderManagement;
 		this.inventory = inventory;
 		this.catalog = catalog;
-		this.customerManagement = customerManagement;
 	}
 
 	@PostMapping("/add")
@@ -67,9 +66,7 @@ public class CartController {
 	}
 
 	@GetMapping("/checkout")
-	public String buy(@ModelAttribute Cart cart, Model model) {
-
-
+	public String buy(@ModelAttribute Cart cart) {
 		return "checkout";
 	}
 
@@ -100,45 +97,6 @@ public class CartController {
 		return "test";
 	}
 
-	@GetMapping("/incoming_orders")
-	@PreAuthorize("hasRole('BOSS')")
-	public String showIncomingOrders(Model model) {
-		Queue<List<OrderLine>> orders = new ArrayDeque<>();
-		var paidOrders = orderManagement.findBy(OrderStatus.PAID);
-		paidOrders.forEach(order -> {
-			ArrayList<OrderLine> productList = new ArrayList<>();
-			order.getOrderLines().forEach(orderLine -> {
-				productList.add(orderLine);
-			});
-			orders.add(productList);
-			model.addAttribute("orders", orders);
-		});
-		return "incomingorders";
-	}
-
-	@GetMapping("/orderhistory")
-	@PreAuthorize("hasRole('BOSS')")
-	String orders(Model model) {
-		Map<Customer, Order> customers = new HashMap<>();
-		var paidOrders = orderManagement.findBy(OrderStatus.PAID);
-		paidOrders.forEach(order -> {
-			var x = order.getUserAccountIdentifier();
-			customerManagement.findAll().forEach(customer -> {
-				var y = customer.getUserAccount().getId();
-				if (x.equals(y)) {
-					System.out.println(customer.getUserAccount().getUsername());
-					customers.put(customer, order);
-				}
-				var iD = order.getOrderLines().stream().findFirst().get().getProductIdentifier();
-				Product product = (Product) catalog.findById(iD).get();
-				System.out.println(product);
-			});
-		});
-
-		//model.addAttribute("ordersCompleted", orderManagement.findBy(OrderStatus.PAID));
-		model.addAttribute("test", customers);
-		return "orderhistory";
-	}
 
 
 
