@@ -73,6 +73,14 @@
                     th:text="#{nav.orderhistory}"
             >BestellHistorie</a
             >
+            <a
+                    class="item"
+                    href="incomingorders.html"
+                    th:href="@{/incoming_orders}"
+                    sec:authorize="hasAnyRole('BOSS')"
+                    th:text="#{nav.incoming.orders}"
+            >Incoming Orders</a
+            >
 
 
 

@@ -52,15 +52,7 @@ public class CartController {
 
 	@PostMapping("/add")
 	public String addToCart(@RequestParam("item")CatalogItem item, @ModelAttribute Cart cart) {
-		var product = cart.stream()
-			.filter(p -> p.getProduct().equals(item))
-			.findFirst();
-		if(product.isPresent()) {
-			Quantity newQuantity = cart.getQuantity(item).add(Quantity.of(1));
-			cart.addOrUpdateItem(item, newQuantity);
-		}else {
-			cart.addOrUpdateItem(item, Quantity.of(1));
-		}
+		cart.addOrUpdateItem(item, Quantity.of(1));
 		return "redirect:/test";
 	}
 
@@ -83,8 +75,6 @@ public class CartController {
 
 	@PostMapping("/stepbeforecheckout")
 	public String processCheckout(@ModelAttribute Cart cart, @LoggedIn UserAccount userAccount) {
-
-
 		var order = new Order(userAccount.getId(), Cash.CASH);
 
 		cart.addItemsTo(order);
@@ -110,11 +100,26 @@ public class CartController {
 		return "test";
 	}
 
+	@GetMapping("/incoming_orders")
+	@PreAuthorize("hasRole('BOSS')")
+	public String showIncomingOrders(Model model) {
+		Queue<List<OrderLine>> orders = new ArrayDeque<>();
+		var paidOrders = orderManagement.findBy(OrderStatus.PAID);
+		paidOrders.forEach(order -> {
+			ArrayList<OrderLine> productList = new ArrayList<>();
+			order.getOrderLines().forEach(orderLine -> {
+				productList.add(orderLine);
+			});
+			orders.add(productList);
+			model.addAttribute("orders", orders);
+		});
+		return "incomingorders";
+	}
+
 	@GetMapping("/orderhistory")
 	@PreAuthorize("hasRole('BOSS')")
 	String orders(Model model) {
-
-		Map<Customer, Order> Customers = new HashMap<>();
+		Map<Customer, Order> customers = new HashMap<>();
 		var paidOrders = orderManagement.findBy(OrderStatus.PAID);
 		paidOrders.forEach(order -> {
 			var x = order.getUserAccountIdentifier();
@@ -122,15 +127,16 @@ public class CartController {
 				var y = customer.getUserAccount().getId();
 				if (x.equals(y)) {
 					System.out.println(customer.getUserAccount().getUsername());
-					Customers.put(customer, order);
+					customers.put(customer, order);
 				}
-
+				var iD = order.getOrderLines().stream().findFirst().get().getProductIdentifier();
+				Product product = (Product) catalog.findById(iD).get();
+				System.out.println(product);
 			});
 		});
 
-
 		//model.addAttribute("ordersCompleted", orderManagement.findBy(OrderStatus.PAID));
-		model.addAttribute("test", Customers);
+		model.addAttribute("test", customers);
 		return "orderhistory";
 	}
 

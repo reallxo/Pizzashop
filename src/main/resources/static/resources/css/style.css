@@ -100,9 +100,21 @@ main p {
     background: lightgray;
     border: solid;
     font-size: 15px;
-    width: 50%;
+    width: 30%;
 }
 .flex-item:hover h3 {
     color: var(--base-clr);
 }
 
+.incoming-order-table {
+    padding: 10px;
+    background: lightblue;
+    border: solid;
+    font-size: 15px;
+    align-items: center;
+    width: 50%;
+}
+
+.incoming-order-cell {
+    border-top: black;
+}
