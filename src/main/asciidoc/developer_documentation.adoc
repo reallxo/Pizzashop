@@ -99,12 +99,6 @@ image::./models/analysis/context-and-top-level/system_context.jpg[title="Kontext
     • Konfigurierbare Einstellungen: Konfigurationsdateien für Änderungen wie Speisekartenanpassungen.
     • Unabhängige Komponenten: Modularisierung, um Änderungen an einzelnen Teilen ohne Auswirkungen auf andere Bereiche vorzunehmen.
 
-[options="header"]
-|=== 
-|Qualitätsziel |Lösungsansatz
-|... |...
-|===
-
 === Softwarearchitektur
 Folgend wird die Architektur der Anwendung durch zwei Diagramme gezeigt:
 
