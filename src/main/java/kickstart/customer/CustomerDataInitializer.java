@@ -3,7 +3,6 @@ package kickstart.customer;
 import java.util.List;
 
 import org.salespointframework.core.DataInitializer;
-import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.slf4j.Logger;
@@ -33,19 +32,25 @@ class CustomerDataInitializer implements DataInitializer {
 	@Override
 	public void initialize() {
 
-		if (userAccountManagement.findByUsername("boss").isPresent()) {
-			return;
-		}
+		// if (userAccountManagement.findByUsername("boss").isPresent()) {
+		// return;
+		// }
 
 		LOG.info("Creating default users and customers.");
 
-		userAccountManagement.create("boss", UnencryptedPassword.of("123"), Role.of("BOSS"));
+		// userAccountManagement.create("boss", UnencryptedPassword.of("123"),
+		// Role.of("BOSS"));
 
 		var password = "123";
 
 		List.of(
-			new RegistrationForm("max", "01729190123", "Max-Mustermann-Straße 84", password, password),
-			new RegistrationForm("tim", "01927452991", "Tim-Test-Straße 23", password, password)
-		).forEach(customerManagement::createCustomer);
+				new RegistrationForm("max", "01729190123", "Max-Mustermann-Straße 84", password, password),
+				new RegistrationForm("tim", "01927452991", "Tim-Test-Straße 23", password, password),
+				new RegistrationForm("boss", "0172-BOSS", "Bossmann-Straße 69", password, password))
+				.forEach(customerManagement::createCustomer);
+
+		userAccountManagement.findByUsername("boss").ifPresent(customer -> {
+			customer.add(Role.of("BOSS"));
+		});
 	}
 }
