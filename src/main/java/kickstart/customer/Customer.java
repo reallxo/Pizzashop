@@ -16,9 +16,9 @@ import java.util.UUID;
 
 @Entity
 public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier> {
-	
+
 	@EmbeddedId
-	private  CustomerIdentifier id = new CustomerIdentifier();
+	private CustomerIdentifier id = new CustomerIdentifier();
 
 	@OneToOne
 	private UserAccount userAccount;
@@ -26,9 +26,9 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	// Customer Attributes to register
 	private String address, phone;
 
-	// To-Do: Fix Constructor
-	// REVISIT -> @SuppressWarnings("unused")
-	protected Customer() {}
+	@SuppressWarnings("unused")
+	Customer() {
+	}
 
 	public Customer(UserAccount userAccount, String address, String phone) {
 		this.userAccount = userAccount;
@@ -37,7 +37,7 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	}
 
 	@Override
-	public CustomerIdentifier getId(){
+	public CustomerIdentifier getId() {
 		return id;
 	}
 
@@ -64,11 +64,10 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	@Embeddable
 	public static final class CustomerIdentifier implements Identifier, Serializable {
 
+		private static final long serialVersionUID = 1000L;
 		private final UUID id;
 
-		// To-Do: Fix Constructor
-		// REVISIT -> WAS PRIVATE BEFORE
-		protected CustomerIdentifier() {
+		CustomerIdentifier() {
 			this(UUID.randomUUID());
 		}
 
@@ -78,24 +77,21 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 
 		@Override
 		public int hashCode() {
-
 			final int prime = 37;
 			int result = 1;
-
 			result = prime * result + (id == null ? 0 : id.hashCode());
-
 			return result;
 		}
 
 		@Override
 		public boolean equals(Object obj) {
 
-			if (obj == this)  
-				return true; 
+			if (obj == this)
+				return true;
 
-			if (!(obj instanceof CustomerIdentifier that)) 
+			if (!(obj instanceof CustomerIdentifier that))
 				return false;
-			
+
 			return this.id.equals(that.id);
 		}
 	}

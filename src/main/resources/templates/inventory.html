@@ -7,14 +7,15 @@
 </head>
 <body>
     <section layout:fragment="content">
-        <p th:text="#{inventory.text}"></p>
+        <h1 th:text="#{inventory.text}"></h1>
+        <br>
             <table class="ui celled table">
                 <thead>
                 <tr>
-                    <th>Zutat</th>
-                    <th>Preis</th>
-                    <th>Menge</th>
-                    <th th:text="#{inventory.addOption}">Kaufoption</th>
+                    <th th:text="#{inventory.ingredient}">Zutat</th>
+                    <th th:text="#{inventory.price}">Preis</th>
+                    <th th:text="#{inventory.quantity}">Menge</th>
+                    <th></th>
                 </tr>
                 </thead>
                 <tbody>
@@ -26,12 +27,13 @@
                         <form th:action="@{/inventory}" th:object="${item}" method="post">
                             <input type="number" value = "0" th:name="addedQuantity">
                             <input type="hidden" th:name="id" th:value="${item.id}">
-                            <button type="submit" class="ui button" th:text="#{inventory.add}">Add</button>
+                            <button type="submit" class="ui button" th:text="#{inventory.add}"></button>
                         </form>
                     </td>
                 </tr>
                 </tbody>
             </table>
+        <br>
     </section>
 </body>
 </html>

@@ -11,21 +11,28 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import kickstart.inventory.Ingredient;;
 
-
+/**
+ * This class describes a meal. It is the composite node in the
+ * composite structure. Items of this class are stored in the Catalog
+ * and tagged with the catagory "displayItem".
+ */
 @Entity
 public class DisplayItem extends CatalogItem {
+    /**
+     * This saves 0 to n references to Objects of type {@link Ingredient}.
+     * In order to let multiple meals reference the same {@link Ingredient},
+     * a {@link ManyToMany} annotation is used.
+     */
     @ManyToMany(cascade = CascadeType.ALL)
-    @JoinTable(
-        name = "display_item_catalog_items",
-        joinColumns = @JoinColumn(name = "display_item_id"),
-        inverseJoinColumns = @JoinColumn(name = "catalog_item_id")
-    )
+    @JoinTable(name = "display_item_catalog_items", joinColumns = @JoinColumn(name = "display_item_id"), inverseJoinColumns = @JoinColumn(name = "catalog_item_id"))
     private List<CatalogItem> ingredients = new LinkedList<>();
 
     private List<Integer> ingredientAmounts = new LinkedList<>();
 
-    public DisplayItem() {}
+    public DisplayItem() {
+    }
 
     public DisplayItem(String name, Metric metric) {
         super(name, ZERO_EURO, metric);
@@ -40,7 +47,7 @@ public class DisplayItem extends CatalogItem {
 
     private MonetaryAmount calculatePrice() {
         List<MonetaryAmount> ingredientPrices = new LinkedList<>();
-        for(int i = 0; i < ingredients.size(); i++) {
+        for (int i = 0; i < ingredients.size(); i++) {
             ingredientPrices.add(ingredients.get(i).getPrice().multiply(ingredientAmounts.get(i)));
         }
 
@@ -50,13 +57,13 @@ public class DisplayItem extends CatalogItem {
 
     @Override
     public String printIngredients() {
-        StringBuilder s = new StringBuilder();
+        StringBuilder strBuilder = new StringBuilder();
         ingredients.forEach(ingredient -> {
-            s.append(ingredient.getName() + ", ");
+            strBuilder.append(ingredient.getName() + ", ");
         });
 
-        s.replace(s.length() - 2, s.length(), "");
-        return s.toString();
+        strBuilder.replace(strBuilder.length() - 2, strBuilder.length(), "");
+        return strBuilder.toString();
     }
 
 }

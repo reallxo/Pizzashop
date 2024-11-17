@@ -13,16 +13,18 @@ import org.salespointframework.order.*;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Metric;
 import org.salespointframework.quantity.QQuantity;
+import org.salespointframework.order.Cart;
+import org.salespointframework.order.CartItem;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.beans.factory.annotation.Qualifier;
+
 import org.springframework.data.util.Streamable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
 import javax.money.MonetaryAmount;
 import java.net.DatagramSocket;
 import java.sql.SQLOutput;
@@ -51,8 +53,10 @@ public class CartController {
 
 	@PostMapping("/add")
 	public String addToCart(@RequestParam("item")CatalogItem item, @ModelAttribute Cart cart) {
+    
 		cart.addOrUpdateItem(item, Quantity.of(1));
 		return "redirect:/test";
+
 	}
 
 	@PostMapping("/cart")
@@ -89,33 +93,4 @@ public class CartController {
 		model.addAttribute("sum", totalPrice);
 		return "cart";
 	}
-
-	@GetMapping("/test")
-	public String test(Model model) {
-		Streamable<DisplayItem> products = catalog.findAll().filter(p -> p instanceof DisplayItem);
-		model.addAttribute("products", products);
-		return "test";
-	}
-
-
-
-
-
-
-
-
-
-
 }
-
-
-/*List <String> b = new LinkedList<>();
-var  a = orderManagement.findBy(OrderStatus.PAID);
-		customerManagement.findAll().forEach(customer -> {
-	a.forEach(completedorder ->{
-	System.out.println(customer.getUserAccount().getUsername());
-	if (customer.getUserAccount().getId() == completedorder.getUserAccountIdentifier()){
-	b.add(customer.getUserAccount().getUsername());
-	}
-	});
-	});*/
