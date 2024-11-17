@@ -131,21 +131,17 @@ image::./models/design/Entwurfsklasse_Inventory.jpg[title="Entwurfsklassendiagra
 
 Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Catalog Packages:
 
-image::./models/design/Entwurfklasse_Catalog.jpg[title="Entwurfsklassendiagramm für Package Catalog"]
+image::./models/design/Entwurfsklasse_Catalog.jpg[title="Entwurfsklassendiagramm für Package Catalog"]
 
 ==== Order
 
 Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Order Packages:
 
+image::./models/design/Entwurfsklasse_Order.jpg[title="Entwurfsklassendiagramm für Package Order"]
+
 ==== Management
 
 Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Management Packages:
-
-[options="header"]
-|=== 
-|Klasse/Enumeration |Description
-|... |...
-|===
 
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
 _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analysemodell._
