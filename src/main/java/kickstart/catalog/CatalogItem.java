@@ -48,6 +48,7 @@ public abstract class CatalogItem extends Product {
         return metric;
     }
 
+
     /**
      * Sets the metric of this {@link CatalogItem}.
      * 
@@ -64,4 +65,5 @@ public abstract class CatalogItem extends Product {
      */
     // maybe better to override toString()
     abstract public String printIngredients();
+
 }

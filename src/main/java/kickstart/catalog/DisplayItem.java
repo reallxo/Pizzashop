@@ -65,4 +65,5 @@ public class DisplayItem extends CatalogItem {
         strBuilder.replace(strBuilder.length() - 2, strBuilder.length(), "");
         return strBuilder.toString();
     }
+
 }
