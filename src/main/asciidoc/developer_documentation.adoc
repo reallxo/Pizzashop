@@ -147,6 +147,11 @@ image::./models/design/Entwurf_Order.png[title="Entwurfsklassendiagramm für Pac
 
 Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Management Packages:
 
+image::./models/design/Entwurfsklasse_Management.jpg[title="Entwurfsklassendiagramm für Package Management"]
+
+
+Hierbei ist anzumerken, dass ein Großteil der Funktionalität der Management Optionen in den Controllern der einzelnen Packages implementiert ist. Dadurch kommt auch nur die Abhängigkeit zu kickstart.customer in dieses Diagramm.
+
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
 _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analysemodell._
 
