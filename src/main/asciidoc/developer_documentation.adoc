@@ -225,7 +225,7 @@ image::./models/design/Sequence DiagramInventory.png[title="Sequenzdiagramm Inve
 
 Folgendes Diagramm zeigt die Akteure und deren Interaktionen vom Katalog in Form eines Sequenzdiagrams:
 
-image::./models/design/Sequence CatalogInventory.png[title="Sequenzdiagramm von Catalog"]
+image::./models/design/Sequence DiagramCatalog.png[title="Sequenzdiagramm von Catalog"]
 
 Folgendes Diagramm zeigt die Akteure und deren Interaktionen vom order-package in Form eines Sequenzdiagrams:
 
