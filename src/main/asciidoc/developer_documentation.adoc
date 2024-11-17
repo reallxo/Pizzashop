@@ -66,6 +66,39 @@ image::./models/analysis/context-and-top-level/system_context.jpg[title="Kontext
 
 == Lösungsstrategie
 === Erfüllung der Qualitätsziele
+1. Gebrauchstauglichkeit
+    • Einfache Navigation: Eine klare und übersichtliche Menüstruktur verwenden.
+    • Klare Inhalte: Wichtige Informationen wie Standort und Bestellmöglichkeiten gut sichtbar platzieren.
+    • Responsives Layout: Optimierung für Mobilgeräte und Desktop.
+2. Leistungseffizienz
+    • Minimale Ladezeiten: Reduktion der Bildgrößen und optimierter Code.
+    • Datenbankabfragen optimieren: Nur notwendige Daten abrufen, um die Serverlast zu verringern.
+    • Zwischenspeichern: Temporäre Speicherung von Daten, wie z. B. der Speisekarte.
+3. Kompatibilität
+    • Browser-Unterstützung: Sicherstellen, dass die Seite in gängigen Browsern wie Chrome, Firefox und Edge funktioniert.
+    • Responsives Design: Verwendung von Standardtechnologien (HTML5, CSS3) für Geräteunabhängigkeit.
+    • Template-Engine Thymeleaf: Konsistente Darstellung der Inhalte durch serverseitige Verarbeitung.
+4. Interaktionsfähigkeit
+    • Einfache Formulare: Nutzerfreundliche Formulare für Bestellungen und ähnliches bereitstellen.
+    • Direktes Feedback: Meldungen wie "Bestellung erfolgreich aufgegeben" anzeigen.
+    • Fehlermeldungen: Klare und hilfreiche Rückmeldungen bei fehlerhaften Eingaben.
+5. Zuverlässigkeit
+    • Fehlerfreie Funktion: Regelmäßige Tests, um sicherzustellen, dass die Seite zuverlässig läuft.
+    • Sicherheitskopien: Automatisierte Backups der Datenbank (z. B. der Bestellungen).
+    • Stabiles Backend: Nutzung bewährter Java-Frameworks wie Spring Boot.
+6. Sicherheit
+    • HTTPS-Verschlüsselung: Schutz der Nutzerdaten durch SSL.
+    • Eingabevalidierung: Validieren aller Benutzereingaben, um Sicherheitsrisiken zu vermeiden.
+    • Passwortschutz: Authentifizierte Zugriffe für interne Verwaltungsbereiche.
+7. Wartbarkeit
+    • Klare Code-Struktur: Saubere Trennung von Frontend und Backend.
+    • Kommentierter Code: Wichtige Abschnitte im Code dokumentieren.
+    • Versionierung: Verwendung von Versionskontrolle wie Git für den Entwicklungsprozess.
+8. Flexibilität
+    • Einfache Erweiterbarkeit: Funktionen wie neue Menüpunkte oder Bestelloptionen leicht hinzufügen.
+    • Konfigurierbare Einstellungen: Konfigurationsdateien für Änderungen wie Speisekartenanpassungen.
+    • Unabhängige Komponenten: Modularisierung, um Änderungen an einzelnen Teilen ohne Auswirkungen auf andere Bereiche vorzunehmen.
+
 [options="header"]
 |=== 
 |Qualitätsziel |Lösungsansatz
@@ -189,6 +222,10 @@ image::./models/design/SequenceDiagramAccount.png[title="Sequenzdiagramm Account
 Folgendes Diagramm zeigt die Akteure und deren Interaktionen vom inventory-package in Form eines Sequenzdiagrams:
 
 image::./models/design/Sequence DiagramInventory.png[title="Sequenzdiagramm Inventory"]
+
+Folgendes Diagramm zeigt die Akteure und deren Interaktionen vom Katalog in Form eines Sequenzdiagrams:
+
+image::./models/design/Sequence CatalogInventory.png[title="Sequenzdiagramm von Catalog"]
 
 Folgendes Diagramm zeigt die Akteure und deren Interaktionen vom order-package in Form eines Sequenzdiagrams:
 
