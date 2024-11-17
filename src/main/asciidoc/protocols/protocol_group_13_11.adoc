@@ -1,33 +1,32 @@
 = Protokoll Gruppe 30
 
-Treffen am 06.11.2024
+Treffen am 13.11.2024
 
-Ort:      online
-Beginn:   20:00
-Ende:     21:10
+Ort:      SE2/102
+Beginn:   13:00
+Ende:     14:30
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-12.11.2024, 20:00, online
+14.11.2024, 20:00, online
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
-- Sergey Kreis (Scrum Master)
 - Clemens Böse
 - Khanh Nam Ha
 - Louis Jörg Großholz
 - Marius Tranitz
-- Max Schlesinger
 - Maximilian Bär
 - Oliver Fritz
 
 == Bemerkungen
--	Einteilung der Aufgaben in 4 Bereiche: Konto/Login, Bestellung/Öfen, Lager/Katalog, Management und allgemeine Maske (Banner, Navi-Bar)
--	Verteilung von jeweils einem Aufgabenbereich an zwei Mitglieder (Pair-Programming):
-- Sergey und Marius machen Konto/Login, Max und Max machen Öfen/Bestellung, Clemens und Oliver machen Katalog/Lager, Nam und Louis machen Management
--	Besprechung wie man alles koordiniert und einheitliche Komponenten verwendet
+-	Clemens und Louis haben ihre Videoshop-Aufgaben vorgestellt
+-	Gruppenaufteilung wurde Simon mitgeteilt
+-	bisheriger Stand des Prototyps wurde vorgestellt, Feedback eingeholt und Probleme besprochen
+- was mitgegeben wurde: Klasse für Queue etc. erstellen, mit inkrementieren/dekrementieren usw. (Management)
+-	Funktionalitäten müssen stehen, Website muss nicht anschaulich sein, GUI kann später gemacht werden
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -42,7 +41,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Aufgabenbereiche wurden festgelegt und aufgeteilt. Bis Freitag soll jeder überlegen was gemacht werden muss bei den verschiedenen Aufgaben und idealerweise diese Woche wollen wir erste Ergebnisse haben.
+Diese Woche sollen alle angefangenen Programmieraufgaben abgeschlossen werden und die Developer Documentation gemacht werden.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
