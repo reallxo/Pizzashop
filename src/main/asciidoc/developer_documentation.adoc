@@ -96,6 +96,10 @@ Dieses Programm nutzt *Hibernate Annotationen* um Java Klassen auf Datenbanktabe
 
 ==== Benutzeroberfläche
 
+In folgendem Überlick werden die verschiedenen Oberflächen gezeigt, auf welche zugegriffen werden kann.
+
+image::./models/design/User Interface.jpg[title="Benutzeroberfläche des {project_name} Projekts"]
+
 ==== Verwendung externer Frameworks
 
 [options="header", cols="1,2,3"]
