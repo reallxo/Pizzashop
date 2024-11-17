@@ -153,7 +153,25 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 [options="header"]
 |===
 |Klasse/Enumeration (Analysemodell) |Klasse/Enumeration (Entwurfsmodell)
-|... |...
+
+|Boss a|
+* salespointframework.Role 
+* salespointframework.UserAccount
+|CatalogItem |kickstart.catalog.CatalogItem
+|DisplayItem |kickstart.catalog.DisplayItem
+|Customer a|
+* salespointframework.Role 
+* kickstart.customer.Customer
+|Ingredient |kickstart.inventory.ingredient
+|Inventory |salespointframework.UniqueInventory
+|Mitarbeiter a|
+* salespointframework.Role 
+* salespointframework.UserAccount
+|Order |salespointframework.Order
+|ProductCatalog |kickstart.catalog.ProductCatalog
+|User/Registered User |salespointframekwork.UserAccount
+|Warenkorb |salespointframework.Cart
+
 |===
 
 == Laufzeitsicht
