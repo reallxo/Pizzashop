@@ -9,14 +9,22 @@
     <h1>Kundenübersicht</h1>
     <table>
         <tr>
+
             <th>Name</th>
             <th>Adresse</th>
             <th>Telefon</th>
+            <th>Beförder Account zu Mitarbeiter</th>
         </tr>
         <tr th:each="customer : ${customers}">
             <td th:text="${customer.userAccount.username}"></td>
             <td th:text="${customer.address}"></td>
             <td th:text="${customer.phone}"></td>
+            <td>
+                <form th:action="@{/management/promote}" method="post">
+                    <input type="hidden" name="id" th:value="${customer.id}" />
+                    <button type="submit">Promote</button>
+                </form>
+            </td>
         </tr>
     </table>
 </section>
