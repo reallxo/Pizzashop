@@ -29,6 +29,7 @@ public class ManagementController {
 		model.addAttribute("ovens", ovenManager.getOvens().values());
 		return "management";
 	}
+
 	@PostMapping("/management/promote")
 	String promote(@ModelAttribute Customer customer, Model model) {
 		customerManagement.promoteToStaff(customer.getId());
