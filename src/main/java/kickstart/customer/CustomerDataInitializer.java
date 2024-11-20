@@ -3,7 +3,6 @@ package kickstart.customer;
 import java.util.List;
 
 import org.salespointframework.core.DataInitializer;
-import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,12 +44,33 @@ class CustomerDataInitializer implements DataInitializer {
 
 		List.of(
 				new RegistrationForm("max", "01729190123", "Max-Mustermann-Straße 84", password, password),
-				new RegistrationForm("tim", "01927452991", "Tim-Test-Straße 23", password, password),
-				new RegistrationForm("boss", "0172-BOSS", "Bossmann-Straße 69", password, password))
+				new RegistrationForm("tim", "01927452991", "Tim-Test-Straße 23", password, password))
+				// new RegistrationForm("boss", "0172-BOSS", "Bossmann-Straße 69", password,
+				// password))
 				.forEach(customerManagement::createCustomer);
 
-		userAccountManagement.findByUsername("boss").ifPresent(customer -> {
-			customer.add(Role.of("BOSS"));
-		});
+		// userAccountManagement.findByUsername("boss").ifPresent(customer -> {
+		// customer.add(customerManagement.BOSS_ROLE);
+		// });
+
+		// Boss erstellen
+		customerManagement
+				.createBoss(new RegistrationForm("boss", "0172-BOSS", "Bossmann-Straße 69", password, password));
+
+		customerManagement
+				.createStaff(new RegistrationForm("staff", "0172-STAFF", "Staff-Straße 69", password, password));
+
+		// promote test
+		// CustomerIdentifier id;
+		// id = customerManagement.findAll().filter(customer ->
+		// customer.getUserAccount().getUsername().equals("boss"))
+		// .iterator().next().getId();
+
+		// customerManagement.promoteToStaff(id);
+
+		// System.out.println(
+		// customerManagement.findAll().filter(customer ->
+		// customer.getUserAccount().getUsername().equals("boss"))
+		// .iterator().next().getUserAccount().getRoles());
 	}
 }

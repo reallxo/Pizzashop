@@ -16,6 +16,7 @@ public class CustomerManagement {
 
     public static final Role CUSTOMER_ROLE = Role.of("CUSTOMER");
     public static final Role STAFF_ROLE = Role.of("STAFF");
+    public static final Role BOSS_ROLE = Role.of("BOSS");
 
     private final CustomerRepository customers;
     private final UserAccountManagement userAccounts;
@@ -35,6 +36,20 @@ public class CustomerManagement {
         var userAccount = userAccounts.create(form.getName(), password, CUSTOMER_ROLE);
 
         return customers.save(new Customer(userAccount, form.getAddress(), form.getPhone()));
+    }
+
+    public void createBoss(RegistrationForm form) {
+        var password = UnencryptedPassword.of(form.getPassword());
+        var userAccount = userAccounts.create(form.getName(), password, CUSTOMER_ROLE, BOSS_ROLE);
+
+        customers.save(new Customer(userAccount, form.getAddress(), form.getPhone()));
+    }
+
+    public void createStaff(RegistrationForm form) {
+        var password = UnencryptedPassword.of(form.getPassword());
+        var userAccount = userAccounts.create(form.getName(), password, CUSTOMER_ROLE, STAFF_ROLE);
+
+        customers.save(new Customer(userAccount, form.getAddress(), form.getPhone()));
     }
 
     // check if name alrdy exists

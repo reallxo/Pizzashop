@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 :root {
-  --text-clr: #090e02;
+  --text-clr: #2a2c28;
   --line-clr: #292a25;
   --hover-clr: #39358f;
   --base-clr: #ffffff;
@@ -19,11 +19,12 @@ html {
 }
 body {
   min-height: 50vh;
-  min-height: 50dvh;
+  min-width: 850px;
   background-color: var(--base-clr);
   color: var(--text-clr);
   grid-template-columns: auto 1fr;
 }
+
 header {
   width: 100%;
   height: auto;
@@ -33,7 +34,7 @@ header {
   font-size: 30px;
 }
 header img {
-    width: 100%;
+  width: 100%;
 }
 h1 {
   font-size: 3em;
@@ -41,6 +42,7 @@ h1 {
   text-align: center;
   color: black;
 }
+
 h2 {
     margin-left: 20px;
 }
@@ -59,7 +61,7 @@ main {
   list-style: none;
 }
 #topbar a {
-    margin: 1em;
+  margin: 1em;
 }
 main p {
   color: var(--secondary-text-clr);
@@ -67,39 +69,147 @@ main p {
   margin-bottom: 20px;
 }
 #Intro {
-    text-align: center;
-    margin: 1em 2em;
+  text-align: center;
+  margin: 1em 2em;
 }
 .flex-container {
   display: flex;
   gap: 50px; /* space between the images */
   max-width: 2400px;
-    margin: 2em;
+  margin: 2em;
   flex-wrap: wrap;
   justify-content: center;
-
 }
 .flex-item img {
   width: 340px; /* you can use % */
   height: auto;
-    border-radius: 15px;
-    border: 1px solid var(--base-clr);
+  border-radius: 15px;
+  border: 1px solid var(--base-clr);
 }
 .flex-item h3 {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 30px;
-    margin: 10px;
-    color: black;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 30px;
+  margin: 10px;
+  color: black;
 }
 .flex-item {
-    border: 5px solid black;
-    border-radius: 20px;
+  border: 5px solid black;
+  border-radius: 20px;
 }
 
-.flex-item:hover{
-    background-color: var(--hover-clr);
+.flex-item:hover {
+  background-color: var(--hover-clr);
 }
+.cart-table {
+  padding: 10px;
+  background: lightgray;
+  border: solid;
+  font-size: 15px;
+  width: 50%;
+}
+.flex-item:hover h3 {
+  color: var(--base-clr);
+}
+
+.container p h3 {
+  margin: 1.5em 1em;
+}
+
+.socials {
+  display: flex;
+  gap: 2vw;
+}
+.socials a {
+  background-color: white;
+  padding: 1em;
+  border-radius: 50%;
+  height: 100%;
+  width: auto;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+
+  position: relative;
+  top: -8vh;
+  left: 5vh;
+
+  box-shadow: 2px 2px 20px rgba(255, 255, 255, 0.5);
+  z-index: 100;
+}
+.socials a svg {
+  height: 2vw;
+  min-height: 16px;
+}
+
+.socials a:hover {
+  background-color: var(--accent);
+  fill: white;
+  transform: scale(120%);
+  transition: 0.2s;
+  border: white;
+}
+.socials a:hover svg {
+  transform: scale(140%);
+  transition: 0.2s;
+}
+#logout-button form {
+  background-color: #090e02;
+  padding: 1em 2em;
+  background-color: #090e02;
+  border: none;
+  color: var(--text-clr);
+  border-radius: 1000px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#logout-button button {
+  padding: 1em 2em;
+  background-color: var(--text-clr);
+  border: none;
+  color: white;
+  border-radius: 1000px;
+  position: relative;
+
+  translate: 80vw -20vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 12vw;
+  height: 6vh;
+  font-size: 25px;
+}
+
+#logout-button button:before {
+  content: "";
+  height: 114%;
+  width: 105%;
+  position: absolute;
+  border-radius: 1000px;
+  background-image: linear-gradient(to bottom right, #c30913, #f74d7c, #c30913);
+  z-index: -1;
+}
+#logout-button button:hover {
+  z-index: 0;
+  color: var(--text-clr);
+  box-shadow:
+    20px 0 30px rgba(243, 139, 168, 0.5),
+    0 0 30px #c30913,
+    -20px 0 30px rgba(243, 139, 168, 0.5);
+  font-weight: bold;
+  font-size: 27px;
+  transition: 0.2s;
+}
+#topbar ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2em;
+}  
 .flex-item:hover h3 {
     color: var(--base-clr);
 }

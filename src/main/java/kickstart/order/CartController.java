@@ -55,8 +55,7 @@ public class CartController {
 	public String addToCart(@RequestParam("item")CatalogItem item, @ModelAttribute Cart cart) {
     
 		cart.addOrUpdateItem(item, Quantity.of(1));
-		return "redirect:/test";
-
+		return "redirect:/catalog";
 	}
 
 	@PostMapping("/cart")
