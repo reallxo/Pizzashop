@@ -22,7 +22,7 @@
           <td th:text="${customer.phone}"></td>
           <td>
             <form th:action="@{/management/promote}" method="post">
-              <input name="id" th:value="${customer.id}" />
+              <input type="hidden" name="id" th:value="${customer.id}" />
               <button type="submit">Promote</button>
             </form>
           </td>

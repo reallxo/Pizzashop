@@ -38,10 +38,9 @@ public class ManagementController {
 	@PostMapping("/management/promote")
 	String promote(Model model, @RequestParam("id") String id) {
 
-		System.out.println(id);
-		// CONVERSION FROM STRING TO CUSTOMERIDENTIFIER NEEDED HERE
-		// TODO: NEED SOLUTION FOR "UUID STRING TO LARGE"
-		CustomerIdentifier _id = new CustomerIdentifier(UUID.fromString(id));
+		CustomerIdentifier _id = customerManagement.findAll().filter(customer -> customer.getId().toString().equals(id))
+				.iterator().next().getId();
+
 		customerManagement.promoteToStaff(_id);
 
 		return "redirect:/management";
@@ -50,9 +49,9 @@ public class ManagementController {
 	@PostMapping("/management/demote")
 	String demote(Model model, @RequestParam("id") String id) {
 
-		// CONVERSION FROM STRING TO CUSTOMERIDENTIFIER NEEDED HERE
-		// TODO: NEED SOLUTION FOR "UUID STRING TO LARGE"
-		CustomerIdentifier _id = new CustomerIdentifier(UUID.fromString(id));
+		CustomerIdentifier _id = customerManagement.findAll().filter(customer -> customer.getId().toString().equals(id))
+				.iterator().next().getId();
+
 		customerManagement.demoteToCustomer(_id);
 
 		return "redirect:/management";

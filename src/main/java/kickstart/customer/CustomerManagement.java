@@ -65,9 +65,10 @@ public class CustomerManagement {
             // check if user is alrdy STAFF or not
             if (!customer.getUserAccount().hasRole(STAFF_ROLE)) {
                 customer.getUserAccount().add(STAFF_ROLE);
+                System.out.println("JEMAND WURDE GERADE PROMOTET: " + customer.getUserAccount().getUsername());
                 userAccounts.save(customer.getUserAccount());
-                System.out.println("JEMAND WURDE GERADE PROMOTET");
-                System.out.println(customer.getUserAccount().getUsername());
+            } else {
+                System.out.println("IST BEREITS STAFF");
             }
         });
     }
@@ -79,7 +80,10 @@ public class CustomerManagement {
             // check if user is alrdy STAFF or not
             if (customer.getUserAccount().hasRole(STAFF_ROLE)) {
                 customer.getUserAccount().remove(STAFF_ROLE);
+                System.out.println("JEMAND WURDE DEMOTED: " + customer.getUserAccount().getUsername());
                 userAccounts.save(customer.getUserAccount());
+            } else {
+                System.out.println("HAT DIE ROLLE NICHT");
             }
         });
     }

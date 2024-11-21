@@ -80,14 +80,14 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	@Embeddable
 	public static final class CustomerIdentifier implements Identifier, Serializable {
 
-		private static final long serialVersionUID = 1000L;
+		private static final long serialVersionUID = 1L;
 		private final UUID id;
 
 		CustomerIdentifier() {
 			this(UUID.randomUUID());
 		}
 
-		public CustomerIdentifier(UUID id) {
+		CustomerIdentifier(UUID id) {
 			this.id = id;
 		}
 
