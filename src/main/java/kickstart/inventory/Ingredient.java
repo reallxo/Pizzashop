@@ -4,6 +4,10 @@ import jakarta.persistence.Entity;
 
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.quantity.Metric;
+import org.salespointframework.quantity.Quantity;
+
+import java.util.Map;
+
 import javax.money.MonetaryAmount;
 import kickstart.catalog.CatalogItem;
 import kickstart.catalog.ProductCatalog;;
@@ -39,5 +43,11 @@ public class Ingredient extends CatalogItem {
 	@Override
 	public String printIngredients() {
 		return getName();
+	}
+
+	// Staging
+	@Override
+	public Map<CatalogItem, Quantity> getIngredients() {
+		throw new NullPointerException("This should never be called.... for now.");
 	}
 }

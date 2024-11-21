@@ -1,6 +1,8 @@
 package kickstart.order;
 
 import kickstart.catalog.CatalogItem;
+import kickstart.catalog.DisplayItem;
+
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
@@ -8,8 +10,6 @@ import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.order.*;
 import org.salespointframework.payment.Cash;
-import org.salespointframework.order.Cart;
-import org.salespointframework.order.CartItem;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
@@ -34,28 +34,30 @@ public class CartController {
 		return new Cart();
 	}
 
-	public CartController(OrderManagement<Order> orderManagement, UniqueInventory<UniqueInventoryItem> inventory, @Qualifier("catalog") Catalog catalog) {
+	public CartController(OrderManagement<Order> orderManagement, UniqueInventory<UniqueInventoryItem> inventory,
+			@Qualifier("catalog") Catalog catalog) {
 		this.orderManagement = orderManagement;
 		this.inventory = inventory;
 		this.catalog = catalog;
 	}
 
 	@PostMapping("/add")
-	public String addToCart(@RequestParam("item")CatalogItem item, @ModelAttribute Cart cart) {
-    
+	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart) {
+
 		cart.addOrUpdateItem(item, Quantity.of(1));
 		return "redirect:/catalog";
 
 	}
 
 	@PostMapping("/cart")
-	public String removeFromCart(@RequestParam("item")String cartItemId, @RequestParam Product product, @ModelAttribute Cart cart) {
+	public String removeFromCart(@RequestParam("item") String cartItemId, @RequestParam Product product,
+			@ModelAttribute Cart cart) {
 		Quantity updatedQuantity = cart.getQuantity(product).subtract(Quantity.of(1));
 		cart.removeItem(cartItemId);
-		if(!updatedQuantity.equals(Quantity.of(0))) {
+		if (!updatedQuantity.equals(Quantity.of(0))) {
 			cart.addOrUpdateItem(product, updatedQuantity);
 		}
-		return("redirect:/cart");
+		return ("redirect:/cart");
 	}
 
 	@GetMapping("/checkout")
@@ -65,6 +67,15 @@ public class CartController {
 
 	@PostMapping("/stepbeforecheckout")
 	public String processCheckout(@ModelAttribute Cart cart, @LoggedIn UserAccount userAccount) {
+		// Reduce inventory quantity
+		cart.forEach(cartItem -> {
+			CatalogItem catalogItem = (CatalogItem) cartItem.getProduct();
+			catalogItem.getIngredients().keySet().forEach(ingredient -> {
+				inventory.findByProduct(ingredient).get()
+						.decreaseQuantity(catalogItem.getIngredients().get(ingredient));
+			});
+		});
+
 		var order = new Order(userAccount.getId(), Cash.CASH);
 
 		cart.addItemsTo(order);
@@ -72,6 +83,7 @@ public class CartController {
 		cart.clear();
 		return "redirect:/checkout";
 	}
+
 	@GetMapping("/cart")
 	public String showCart(Model model, @ModelAttribute Cart cart) {
 		model.addAttribute("cart", cart);

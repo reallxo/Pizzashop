@@ -1,13 +1,20 @@
 package kickstart.catalog;
 
 import static org.salespointframework.core.Currencies.ZERO_EURO;
+
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+
 import javax.money.MonetaryAmount;
 import org.javamoney.moneta.function.MonetaryFunctions;
 import org.salespointframework.quantity.Metric;
+import org.salespointframework.quantity.Quantity;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
@@ -25,7 +32,7 @@ public class DisplayItem extends CatalogItem {
      * In order to let multiple meals reference the same {@link Ingredient},
      * a {@link ManyToMany} annotation is used.
      */
-    @ManyToMany(cascade = CascadeType.ALL)
+    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinTable(name = "display_item_catalog_items", joinColumns = @JoinColumn(name = "display_item_id"), inverseJoinColumns = @JoinColumn(name = "catalog_item_id"))
     private List<CatalogItem> ingredients = new LinkedList<>();
 
@@ -66,4 +73,19 @@ public class DisplayItem extends CatalogItem {
         return strBuilder.toString();
     }
 
+    // Staging
+    @Override
+    public Map<CatalogItem, Quantity> getIngredients() {
+        Map<CatalogItem, Quantity> mergedIngredients = new HashMap<CatalogItem, Quantity>();
+
+        for (int i = 0; i < ingredients.size(); i++) {
+            CatalogItem item = ingredients.get(i);
+            Integer amount = ingredientAmounts.get(i);
+            // 🍌WARE !!!! - This only works if an DisplayItem solely consists of
+            // Ingredients
+            mergedIngredients.put(item, Quantity.of(amount, item.getMetric()));
+        }
+
+        return mergedIngredients;
+    }
 }
