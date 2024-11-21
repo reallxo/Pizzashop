@@ -35,4 +35,10 @@ public class ManagementController {
 		customerManagement.promoteToStaff(customer.getId());
 		return "redirect:/management";
 	}
+
+	@PostMapping("/management/demote")
+	String demote(@ModelAttribute Customer customer, Model model) {
+		customerManagement.demoteToCustomer(customer.getId());
+		return "redirect:/management";
+	}
 }
