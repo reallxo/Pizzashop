@@ -10,8 +10,6 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
-import kickstart.customer.Customer.CustomerIdentifier;
-
 @Component
 @Order(10)
 class CustomerDataInitializer implements DataInitializer {
@@ -55,18 +53,24 @@ class CustomerDataInitializer implements DataInitializer {
 		// customer.add(customerManagement.BOSS_ROLE);
 		// });
 
+		// Boss erstellen
 		customerManagement
 				.createBoss(new RegistrationForm("boss", "0172-BOSS", "Bossmann-Straße 69", password, password));
 
+		customerManagement
+				.createStaff(new RegistrationForm("staff", "0172-STAFF", "Staff-Straße 69", password, password));
+
 		// promote test
-		CustomerIdentifier id;
-		id = customerManagement.findAll().filter(customer -> customer.getUserAccount().getUsername().equals("boss"))
-				.iterator().next().getId();
+		// CustomerIdentifier id;
+		// id = customerManagement.findAll().filter(customer ->
+		// customer.getUserAccount().getUsername().equals("boss"))
+		// .iterator().next().getId();
 
-		customerManagement.promoteToStaff(id);
+		// customerManagement.promoteToStaff(id);
 
-		System.out.println(
-				customerManagement.findAll().filter(customer -> customer.getUserAccount().getUsername().equals("boss"))
-						.iterator().next().getUserAccount().getRoles());
+		// System.out.println(
+		// customerManagement.findAll().filter(customer ->
+		// customer.getUserAccount().getUsername().equals("boss"))
+		// .iterator().next().getUserAccount().getRoles());
 	}
 }

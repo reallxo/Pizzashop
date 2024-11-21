@@ -71,10 +71,13 @@ class CustomerController {
 		return "account";
 	}
 
-	@GetMapping("/customers")
-	@PreAuthorize("hasRole('BOSS')")
-	String customers(Model model) {
-		model.addAttribute("customerList", customerManagement.findAll());
-		return "customers";
-	}
+	/*
+	 * @GetMapping("/customers")
+	 * 
+	 * @PreAuthorize("hasRole('BOSS')")
+	 * String customers(Model model) {
+	 * model.addAttribute("customerList", customerManagement.findAll());
+	 * return "customers";
+	 * }
+	 */
 }

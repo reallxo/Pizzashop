@@ -14,6 +14,7 @@ import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -43,7 +44,6 @@ public class CartController {
 
 	@PostMapping("/add")
 	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart) {
-
 		cart.addOrUpdateItem(item, Quantity.of(1));
 		return "redirect:/catalog";
 

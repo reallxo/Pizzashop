@@ -45,6 +45,13 @@ public class CustomerManagement {
         customers.save(new Customer(userAccount, form.getAddress(), form.getPhone()));
     }
 
+    public void createStaff(RegistrationForm form) {
+        var password = UnencryptedPassword.of(form.getPassword());
+        var userAccount = userAccounts.create(form.getName(), password, CUSTOMER_ROLE, STAFF_ROLE);
+
+        customers.save(new Customer(userAccount, form.getAddress(), form.getPhone()));
+    }
+
     // check if name alrdy exists
     public boolean usernameExists(String username) {
         return userAccounts.findByUsername(username).isPresent();
