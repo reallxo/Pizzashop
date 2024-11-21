@@ -1,15 +1,15 @@
 = Protokoll Gruppe 30
 
-Treffen am 19.11.2024
+Treffen am 21.11.2024
 
 Ort:      online
-Beginn:   18:00
-Ende:     19:00
+Beginn:   21:00
+Ende:     22:00
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-21.11.2024, 21 Uhr, online
+22.11.2024, 13 Uhr, SE2/102
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
@@ -24,9 +24,9 @@ __Teilnehmer:__
 - Oliver Fritz
 
 == Bemerkungen
--	Developer Documentation ist fertig
--	es wurde besprochen was alles in die Power Point Präsentation muss und aufgeteilt wer welchen Part übernimmt
--	kleinere Absprachen
+-	Besprechungen zum Vorstellen der Power Point Präsentation (Reihenfolge usw.)
+- kleinere Besprechungen zu geplanten Änderungen am Code
+- sonstige weitere Absprachen
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -41,7 +41,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Die Developer Documentation ist fertig zusammengestellt. Jetzt fangen wir mit der Power Point Präsentation an und nehmen kleine Codeanpassungen vor.
+Kleinere Codeanpassungen. Plan für die Präsentation steht, jetzt geht es an die Umsetzung.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
