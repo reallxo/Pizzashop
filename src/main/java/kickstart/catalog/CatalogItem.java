@@ -1,9 +1,12 @@
 package kickstart.catalog;
 
+import java.util.Map;
+
 import javax.money.MonetaryAmount;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.quantity.Metric;
+import org.salespointframework.quantity.Quantity;
 import org.springframework.lang.NonNull;
 import com.mysema.commons.lang.Assert;
 import jakarta.persistence.Entity;
@@ -21,7 +24,7 @@ public abstract class CatalogItem extends Product {
      * The field "metric" of the superclass Product is private
      * with no setter or getter, so we save our own metric.
      */
-    protected @NonNull Metric metric;
+    protected @NonNull Metric _metric;
 
     @SuppressWarnings({ "deprecation" })
     public CatalogItem() {
@@ -38,16 +41,15 @@ public abstract class CatalogItem extends Product {
     public CatalogItem(String name, MonetaryAmount price, Metric metric) {
         super(name, price, metric);
 
-        this.metric = metric;
+        this._metric = metric;
     }
 
     /**
      * Returns the metric of this {@link CatalogItem}.
      */
     public Metric getMetric() {
-        return metric;
+        return _metric;
     }
-
 
     /**
      * Sets the metric of this {@link CatalogItem}.
@@ -57,7 +59,7 @@ public abstract class CatalogItem extends Product {
     public void setMetric(Metric metric) {
         Assert.notNull(metric, "Metric must not be null!");
 
-        this.metric = metric;
+        this._metric = metric;
     }
 
     /**
@@ -66,4 +68,6 @@ public abstract class CatalogItem extends Product {
     // maybe better to override toString()
     abstract public String printIngredients();
 
+    // Staging
+    abstract public Map<CatalogItem, Quantity> getIngredients();
 }
