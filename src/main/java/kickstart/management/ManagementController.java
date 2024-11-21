@@ -13,7 +13,6 @@ import kickstart.customer.Customer.CustomerIdentifier;
 
 import org.springframework.ui.Model;
 import kickstart.ovens.OvenManager;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -41,12 +40,9 @@ public class ManagementController {
 
 		System.out.println(id);
 		// CONVERSION FROM STRING TO CUSTOMERIDENTIFIER NEEDED HERE
-
-		// customerManagement.promoteToStaff(id)
-
-		// System.out.println(customerManagement.findAll()
-		// .filter(_customer -> _customer.getId().equals(customer.getId()))
-		// .iterator().next().getPhone());
+		// TODO: NEED SOLUTION FOR "UUID STRING TO LARGE"
+		CustomerIdentifier _id = new CustomerIdentifier(UUID.fromString(id));
+		customerManagement.promoteToStaff(_id);
 
 		return "redirect:/management";
 	}
@@ -55,8 +51,10 @@ public class ManagementController {
 	String demote(Model model, @RequestParam("id") String id) {
 
 		// CONVERSION FROM STRING TO CUSTOMERIDENTIFIER NEEDED HERE
+		// TODO: NEED SOLUTION FOR "UUID STRING TO LARGE"
+		CustomerIdentifier _id = new CustomerIdentifier(UUID.fromString(id));
+		customerManagement.demoteToCustomer(_id);
 
-		// customerManagement.demoteToCustomer(id);
 		return "redirect:/management";
 	}
 }

@@ -87,7 +87,7 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 			this(UUID.randomUUID());
 		}
 
-		CustomerIdentifier(UUID id) {
+		public CustomerIdentifier(UUID id) {
 			this.id = id;
 		}
 
@@ -110,5 +110,6 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 
 			return this.id.equals(that.id);
 		}
+
 	}
 }
