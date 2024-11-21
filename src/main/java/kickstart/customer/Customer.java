@@ -2,6 +2,7 @@ package kickstart.customer;
 
 // Salespoint
 import org.salespointframework.core.AbstractAggregateRoot;
+import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.jmolecules.ddd.types.Identifier;
 
@@ -23,6 +24,9 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	@OneToOne
 	private UserAccount userAccount;
 
+	// @ManyToMany
+	// private Role role;
+
 	// Customer Attributes to register
 	private String address, phone;
 
@@ -39,6 +43,10 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	@Override
 	public CustomerIdentifier getId() {
 		return id;
+	}
+
+	public void setId(CustomerIdentifier id) {
+		this.id = id;
 	}
 
 	public String getAddress() {
@@ -60,6 +68,14 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	public UserAccount getUserAccount() {
 		return userAccount;
 	}
+
+	/*
+	 * public void giveRole(Role role) {
+	 * if (!this.userAccount.hasRole(role)) {
+	 * this.userAccount.add(role);
+	 * }
+	 * }
+	 */
 
 	@Embeddable
 	public static final class CustomerIdentifier implements Identifier, Serializable {

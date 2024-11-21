@@ -14,7 +14,7 @@
           <th>Adresse</th>
           <th>Telefon</th>
           <th>Promote</th>
-            <th>Demote</th>
+          <th>Demote</th>
         </tr>
         <tr th:each="customer : ${customers}">
           <td th:text="${customer.userAccount.username}"></td>
@@ -22,16 +22,16 @@
           <td th:text="${customer.phone}"></td>
           <td>
             <form th:action="@{/management/promote}" method="post">
-              <input type="hidden" name="id" th:value="${customer.id}" />
+              <input name="id" th:value="${customer.id}" />
               <button type="submit">Promote</button>
             </form>
           </td>
-            <td>
-                <form th:action="@{/management/demote}" method="post">
-                    <input type="hidden" name="id" th:value="${customer.id}" />
-                    <button type="submit">Demote</button>
-                </form>
-            </td>
+          <td>
+            <form th:action="@{/management/demote}" method="post">
+              <input type="hidden" name="id" th:value="${customer.id}" />
+              <button type="submit">Demote</button>
+            </form>
+          </td>
         </tr>
       </table>
     </section>

@@ -10,6 +10,8 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
+import kickstart.customer.Customer.CustomerIdentifier;
+
 @Component
 @Order(10)
 class CustomerDataInitializer implements DataInitializer {
@@ -61,10 +63,16 @@ class CustomerDataInitializer implements DataInitializer {
 				.createStaff(new RegistrationForm("staff", "0172-STAFF", "Staff-Straße 69", password, password));
 
 		// promote test
-		// CustomerIdentifier id;
-		// id = customerManagement.findAll().filter(customer ->
-		// customer.getUserAccount().getUsername().equals("boss"))
-		// .iterator().next().getId();
+		CustomerIdentifier id;
+		id = customerManagement.findAll()
+				.filter(customer -> customer.getUserAccount().getUsername().equals("max"))
+				.iterator().next().getId();
+		customerManagement.promoteToStaff(id);
+
+		if (customerManagement.findAll()
+				.filter(customer -> customer.getUserAccount().getUsername().equals("max"))
+				.iterator().next().getUserAccount().hasRole(customerManagement.STAFF_ROLE)) {
+		}
 
 		// customerManagement.promoteToStaff(id);
 

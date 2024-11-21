@@ -58,13 +58,17 @@ public class CustomerManagement {
     }
 
     // promote Customer to Staff
+    @Transactional
     public void promoteToStaff(CustomerIdentifier id) {
         // check if user exists with id
         customers.findById(id).ifPresent(customer -> {
-            var userAcc = customer.getUserAccount();
             // check if user is alrdy STAFF or not
-            if (!userAcc.hasRole(STAFF_ROLE))
-                userAcc.add(STAFF_ROLE);
+            if (!customer.getUserAccount().hasRole(STAFF_ROLE)) {
+                customer.getUserAccount().add(STAFF_ROLE);
+                userAccounts.save(customer.getUserAccount());
+                System.out.println("JEMAND WURDE GERADE PROMOTET");
+                System.out.println(customer.getUserAccount().getUsername());
+            }
         });
     }
 
@@ -72,10 +76,10 @@ public class CustomerManagement {
     public void demoteToCustomer(CustomerIdentifier id) {
         // check if user exists with id
         customers.findById(id).ifPresent(customer -> {
-            var userAcc = customer.getUserAccount();
             // check if user is alrdy STAFF or not
-            if (userAcc.hasRole(STAFF_ROLE)) {
-                userAcc.remove(STAFF_ROLE);
+            if (customer.getUserAccount().hasRole(STAFF_ROLE)) {
+                customer.getUserAccount().remove(STAFF_ROLE);
+                userAccounts.save(customer.getUserAccount());
             }
         });
     }
