@@ -71,8 +71,13 @@ public class CartController {
 		cart.forEach(cartItem -> {
 			CatalogItem catalogItem = (CatalogItem) cartItem.getProduct();
 			catalogItem.getIngredients().keySet().forEach(ingredient -> {
-				inventory.findByProduct(ingredient).get()
-						.decreaseQuantity(catalogItem.getIngredients().get(ingredient));
+				Quantity ingredientAmount = catalogItem.getIngredients().get(ingredient)
+						.times(cartItem.getQuantity().getAmount().intValue());
+				// Catch inventory insufficient quantity
+				if (!inventory.findByProduct(ingredient).get().getQuantity().isGreaterThanOrEqualTo(ingredientAmount)) {
+					return;
+				}
+				inventory.findByProduct(ingredient).get().decreaseQuantity(ingredientAmount);
 			});
 		});
 
