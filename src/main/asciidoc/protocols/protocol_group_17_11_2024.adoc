@@ -1,15 +1,15 @@
 = Protokoll Gruppe 30
 
-Treffen am 14.11.2024
+Treffen am 17.11.2024
 
 Ort:      online
-Beginn:   20:00
-Ende:     21:40
+Beginn:   18:00
+Ende:     19:30
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-17.11.2024, 18:00, online
+19.11.2024, 18:00, online
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
@@ -25,8 +25,8 @@ __Teilnehmer:__
 
 == Bemerkungen
 -	abgesprochen wie der aktuelle Stand ist und mögliche Diskussionsthemen besprochen
-- die Developer Documentation weiter bearbeitet
-- Aufgabenverteilung überarbeitet
+-	jeder hat seine Aufgaben für die Developer Documentation eingereicht, diese werden nun nach und nach in das zentrale Dokument übernommen
+-	kleinere Absprachen was noch geändert werden muss etc.
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -41,7 +41,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Diese Woche sollen weiterhin alle angefangenen Programmieraufgaben abgeschlossen werden und die Developer Documentation gemacht werden. Hierbei haben wir erneut Fortschritt gemacht und weiteres Vorgehen abgeklärt.
+Die Aufgaben der Developer Documentation sind fertig und müssen nur noch zu Ende in die zentrale Datei gemergt werden.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
