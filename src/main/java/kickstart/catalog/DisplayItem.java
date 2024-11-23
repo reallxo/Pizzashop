@@ -47,8 +47,23 @@ public class DisplayItem extends CatalogItem {
     }
 
     public void addIngredient(CatalogItem ingredient, Integer amount) {
-        ingredients.add(ingredient);
-        ingredientAmounts.add(amount);
+        if(ingredients.contains(ingredient)) {
+            Integer itemIndex = ingredients.indexOf(ingredient);
+            Integer itemQuantity = ingredientAmounts.get(itemIndex);
+
+            if(itemQuantity + amount > 0) {
+                ingredientAmounts.set(itemIndex, itemQuantity + amount);
+            } else {
+                ingredients.remove(ingredient);
+                ingredientAmounts.remove(itemIndex.intValue());
+            }
+        } else {
+            if(amount > 0) {
+                ingredients.add(ingredient);
+                ingredientAmounts.add(amount);
+            }
+        }
+
         setPrice(calculatePrice());
     }
 
@@ -64,6 +79,10 @@ public class DisplayItem extends CatalogItem {
 
     @Override
     public String printIngredients() {
+        if(ingredients.size() < 1) {
+            return "";
+        }
+
         StringBuilder strBuilder = new StringBuilder();
         ingredients.forEach(ingredient -> {
             strBuilder.append(ingredient.getName() + ", ");
@@ -88,4 +107,13 @@ public class DisplayItem extends CatalogItem {
 
         return mergedIngredients;
     }
+
+    public Integer x(CatalogItem ingredient) {
+        if(ingredients.contains(ingredient)) {
+            Integer itemIndex = ingredients.indexOf(ingredient);
+            return ingredientAmounts.get(itemIndex);
+        }
+        return 0;
+    }
+    
 }

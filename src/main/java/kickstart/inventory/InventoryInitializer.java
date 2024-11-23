@@ -33,14 +33,33 @@ class InventoryInitializer implements DataInitializer {
 		}
 
 		// Initialize Ingredients and save to catalog
-		catalog.save(new Ingredient("Salami", Money.of(4, EURO), Metric.KILOGRAM));
-		catalog.save(new Ingredient("Schinken", Money.of(3.5, EURO), Metric.KILOGRAM));
-		catalog.save(new Ingredient("Käse", Money.of(2, EURO), Metric.KILOGRAM));
-		catalog.save(new Ingredient("Teig", Money.of(3, EURO), Metric.KILOGRAM));
-		catalog.save(new Ingredient("Salat", Money.of(2.5, EURO), Metric.KILOGRAM));
-		catalog.save(new Ingredient("Wasser", Money.of(2, EURO), Metric.LITER));
-		catalog.save(new Ingredient("Cola", Money.of(3.5, EURO), Metric.LITER));
-		catalog.save(new Ingredient("Fanta", Money.of(3, EURO), Metric.LITER));
+		Ingredient salami = new Ingredient("Salami", Money.of(4, EURO), Metric.KILOGRAM);
+		salami.addCategory("pizzaIngredient");
+
+		Ingredient schinken = new Ingredient("Schinken", Money.of(3.5, EURO), Metric.KILOGRAM);
+		schinken.addCategory("pizzaIngredient");
+
+		Ingredient käse = new Ingredient("Käse", Money.of(2, EURO), Metric.KILOGRAM);
+		käse.addCategory("pizzaIngredient");
+
+		Ingredient teig = new Ingredient("Teig", Money.of(3, EURO), Metric.KILOGRAM);
+
+		Ingredient salat = new Ingredient("Salat", Money.of(2.5, EURO), Metric.KILOGRAM);
+
+		Ingredient wasser = new Ingredient("Wasser", Money.of(2, EURO), Metric.LITER);
+
+		Ingredient cola = new Ingredient("Cola", Money.of(3.5, EURO), Metric.LITER);
+		
+		Ingredient fanta = new Ingredient("Fanta", Money.of(3, EURO), Metric.LITER);
+
+		catalog.save(salami);
+		catalog.save(schinken);
+		catalog.save(käse);
+		catalog.save(teig);
+		catalog.save(salat);
+		catalog.save(wasser);
+		catalog.save(cola);
+		catalog.save(fanta);
 
 		// Initialize DisplayItems and save to catalog
 		DisplayItem pizzaSalami = new DisplayItem("Pizza Salami", Metric.UNIT);
