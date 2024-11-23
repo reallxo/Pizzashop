@@ -17,8 +17,8 @@ public class OvenManager {
 		}
 	}
 
-	public void occupyOven(int id) {
-		ovens.get(id).occupy();
+	public boolean occupyOven(int id) {
+		return ovens.get(id).occupy();
 	}
 
 	public void freeOven(int id) {
@@ -31,7 +31,7 @@ public class OvenManager {
 
 	public void updateOvenTimers() {
 		for (Oven oven: ovens.values()) {
-			if (oven.getStatus() == Oven.Status.BELEGT) {
+			if (oven.getStatus() == Oven.Status.OCCUPIED) {
 				oven.decreaseRemainingTime();
 			}
 		}

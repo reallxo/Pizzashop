@@ -83,47 +83,8 @@
         >
         <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
         <button type="submit" class="ui button" th:text="#{nav.logout}">Logout</button>
-
-            <a
-                    class="item"
-                    href="orderhistory.html"
-                    th:href="@{/orderhistory}"
-                    sec:authorize="hasAnyRole('BOSS')"
-                    th:text="#{nav.orderhistory}"
-            >BestellHistorie</a
-            >
-            <a
-                    class="item"
-                    href="incomingorders.html"
-                    th:href="@{/incoming_orders}"
-                    sec:authorize="hasAnyRole('BOSS')"
-                    th:text="#{nav.incoming.orders}"
-            >Incoming Orders</a
-            >
         </form>
     </ul>
 </nav>
 </body>
-          <a
-             class="management"
-             href="management.html"
-             th:href="@{/management}"
-             sec:authorize="hasAnyRole('BOSS')"
-             th:text="#{nav.management}"
-          >Management</a
-          >
-      </ul>
-      <form
-        id="logout-button"
-        class="item"
-        sec:authorize="isAuthenticated()"
-        th:action="@{/logout}"
-        method="post"
-      >
-        <button type="submit" class="ui button" th:text="#{nav.logout}">
-          Logout
-        </button>
-      </form>
-    </nav>
-  </body>
 </html>

@@ -39,16 +39,18 @@ public class CartController {
 	private final OrderManagement<Order> orderManagement;
 	private final Catalog catalog;
 	UniqueInventory<UniqueInventoryItem> inventory;
+	private final OrderService orderService;
 
 	@ModelAttribute("cart")
 	public Cart initializeCart() {
 		return new Cart();
 	}
 
-	public CartController(OrderManagement<Order> orderManagement, UniqueInventory<UniqueInventoryItem> inventory, @Qualifier("catalog") Catalog catalog) {
+	public CartController(OrderManagement<Order> orderManagement, UniqueInventory<UniqueInventoryItem> inventory, @Qualifier("catalog") Catalog catalog, OrderService orderService) {
 		this.orderManagement = orderManagement;
 		this.inventory = inventory;
 		this.catalog = catalog;
+		this.orderService = orderService;
 	}
 
 	@PostMapping("/add")
@@ -80,6 +82,7 @@ public class CartController {
 		cart.addItemsTo(order);
 		orderManagement.payOrder(order);
 		cart.clear();
+		orderService.addOrder(order);
 		return "redirect:/checkout";
 	}
 	@GetMapping("/cart")

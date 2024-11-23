@@ -15,20 +15,26 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="order, orderstat : ${orders} ">
-            <td class="incoming-order-cell" th:text="${orderstat.index + 1}">
+        <tr th:each="orderMap, order : ${orderLines} ">
+            <td class="incoming-order-cell" th:text="${order.index + 1}">
             </td>
             <td class="incoming-order-cell">
                 <ul>
-                    <li th:each="product : ${order}">
-                        <p th:text="${product.quantity}"></p>
-                        <p th:text="${product.productName}"></p>
+                    <li th:each="product : ${orderMap}">
+                        <p th:text="${product.key.productName}"></p>
+                        <p th:text="${product.value}"></p>
                     </li>
                 </ul>
             </td>
         </tr>
         </tbody>
     </table>
+    <a
+                class="item"
+                href="ovens.html"
+                th:href="@{/ovens}"
+                th:text="#{orders.ovens}"
+        >Öfen</a>
 </section>
 </body>
 </html>
