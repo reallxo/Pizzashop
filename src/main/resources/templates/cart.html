@@ -38,7 +38,7 @@
                 <td>
                     <form method="post" th:action="@{/cart}">
                         <input type="hidden" name="item" th:value="${item.id}">
-                        <input type="hidden" name="product" th:value="${item.product.id}">
+                        <!--<input type="hidden" name="product" th:value="${item.product.id}">-->
                         <button type="submit" th:text="Entfernen">Entfernen</button>
                     </form>
                 </td>

@@ -3,6 +3,7 @@ package kickstart.catalog;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.order.Cart;
 import org.salespointframework.quantity.Metric;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +18,9 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 public class CatalogController {
 
     private final ProductCatalog catalog;
+
     private DisplayItem customPizza;
+    private String pizzaOwner;
 
     @ModelAttribute("cart")
 	public Cart initializeCart() {
@@ -26,14 +29,14 @@ public class CatalogController {
 
     private void resetCustomPizza() {
         customPizza = new DisplayItem("tba", Metric.UNIT);
+        customPizza.addOrUpdateIngredient(catalog.findItemByName("Teig"), 1);
+
         customPizza.addCategory("customPizza");
         customPizza.setName("Pizza " + customPizza.getId().toString().substring(0, 5));
     }
 
     public CatalogController(ProductCatalog catalog) {
         this.catalog = catalog;
-
-        resetCustomPizza();
     }
 
     @GetMapping("/catalog")
@@ -46,8 +49,10 @@ public class CatalogController {
 
     @GetMapping("/custompizza")
     String customPizzaInit(Model model) {
-        if(customPizza.x(catalog.findItemByName("Teig")) == 0) {
-            customPizza.addIngredient(catalog.findItemByName("Teig"), 1);
+        String currUser = SecurityContextHolder.getContext().getAuthentication().getName();
+        if(!currUser.equals(pizzaOwner)) {
+            resetCustomPizza();
+            pizzaOwner = currUser;
         }
 
         model.addAttribute("ingredients", catalog.findByCategory("pizzaIngredient"));
@@ -59,16 +64,14 @@ public class CatalogController {
     @PostMapping("/custompizza_changequantity")
     String changeQuantity(@RequestParam Integer mode, @RequestParam Product.ProductIdentifier id) {
         CatalogItem item = catalog.findById(id).get();
-        customPizza.addIngredient(item, mode);
+        customPizza.addOrUpdateIngredient(item, mode);
         
         return "redirect:custompizza";
     }
 
     @PostMapping("/custompizza_addtocart")
     String addToCart(@ModelAttribute Cart cart) {
-        catalog.save(customPizza);
-        cart.addOrUpdateItem(catalog.findItemByName(customPizza.getName()), 1);
-
+        cart.addOrUpdateItem(customPizza, 1);
         resetCustomPizza();
 
         return "redirect:catalog";

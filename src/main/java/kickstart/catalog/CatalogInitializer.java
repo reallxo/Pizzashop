@@ -59,33 +59,33 @@ public class CatalogInitializer implements DataInitializer {
 
 		// Initialize DisplayItems and save to catalog
 		DisplayItem pizzaSalami = new DisplayItem("Pizza Salami", Metric.UNIT);
-		pizzaSalami.addIngredient(catalog.findItemByName("Teig"), 1);
-		pizzaSalami.addIngredient(catalog.findItemByName("Käse"), 2);
-		pizzaSalami.addIngredient(catalog.findItemByName("Salami"), 2);
+		pizzaSalami.addOrUpdateIngredient(catalog.findItemByName("Teig"), 1);
+		pizzaSalami.addOrUpdateIngredient(catalog.findItemByName("Käse"), 2);
+		pizzaSalami.addOrUpdateIngredient(catalog.findItemByName("Salami"), 2);
 		pizzaSalami.addCategory("Pizza");
 
 		DisplayItem pizzaMargherita = new DisplayItem("Pizza Margherita", Metric.UNIT);
-		pizzaMargherita.addIngredient(catalog.findItemByName("Teig"), 1);
-		pizzaMargherita.addIngredient(catalog.findItemByName("Käse"), 4);
+		pizzaMargherita.addOrUpdateIngredient(catalog.findItemByName("Teig"), 1);
+		pizzaMargherita.addOrUpdateIngredient(catalog.findItemByName("Käse"), 4);
 		pizzaMargherita.addCategory("Pizza");
 
 		DisplayItem pizzaSpeziale = new DisplayItem("Pizza Speziale", Metric.UNIT);
-		pizzaSpeziale.addIngredient(catalog.findItemByName("Teig"), 1);
-		pizzaSpeziale.addIngredient(catalog.findItemByName("Käse"), 2);
-		pizzaSpeziale.addIngredient(catalog.findItemByName("Salami"), 2);
-		pizzaSpeziale.addIngredient(catalog.findItemByName("Schinken"), 2);
+		pizzaSpeziale.addOrUpdateIngredient(catalog.findItemByName("Teig"), 1);
+		pizzaSpeziale.addOrUpdateIngredient(catalog.findItemByName("Käse"), 2);
+		pizzaSpeziale.addOrUpdateIngredient(catalog.findItemByName("Salami"), 2);
+		pizzaSpeziale.addOrUpdateIngredient(catalog.findItemByName("Schinken"), 2);
 		pizzaSpeziale.addCategory("Pizza");
 
 		DisplayItem Cola = new DisplayItem("Cola", Metric.UNIT);
-		Cola.addIngredient(catalog.findItemByName("Cola"), 1);
+		Cola.addOrUpdateIngredient(catalog.findItemByName("Cola"), 1);
 		Cola.addCategory("Drinks");
 
 		DisplayItem Wasser = new DisplayItem("Wasser", Metric.UNIT);
-		Wasser.addIngredient(catalog.findItemByName("Wasser"), 1);
+		Wasser.addOrUpdateIngredient(catalog.findItemByName("Wasser"), 1);
 		Wasser.addCategory("Drinks");
 
 		DisplayItem Fanta = new DisplayItem("Fanta", Metric.UNIT);
-		Fanta.addIngredient(catalog.findItemByName("Fanta"), 1);
+		Fanta.addOrUpdateIngredient(catalog.findItemByName("Fanta"), 1);
 		Fanta.addCategory("Drinks");
 
 		catalog.save(pizzaSalami);

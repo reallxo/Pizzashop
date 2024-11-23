@@ -7,14 +7,14 @@
 </head>
 <body>
     <section layout:fragment="content">
-        <h1 th:text="custompizza"></h1>
+        <h1 th:text="#{custompizza.title}"></h1>
         <br>
         <table class="ui celled table">
             <thead>
             <tr>
-                <th th:text="#{inventory.ingredient}">Zutat</th>
-                <th th:text="#{inventory.price}">Preis</th>
-                <th th:text="#{inventory.quantity}">Menge</th>
+                <th th:text="#{custompizza.ingredient}">Zutat</th>
+                <th th:text="#{custompizza.price}">Preis</th>
+                <th th:text="#{custompizza.amount}">Menge</th>
                 <th></th>
                 <th></th>
             </tr>
@@ -23,17 +23,17 @@
             <tr th:each="item : ${ingredients}">
                 <td th:text="${item.name}">Salami</td>
                 <td th:text="${item.price}">1€</td>
-                <td th:text="${customPizza.x(item)}">10</td>
+                <td th:text="${customPizza.getIngredientQuantity(item)}">10</td>
                 <td>
                     <form th:action="@{/custompizza_changequantity}" method="post">
-                        <button type="submit" class="ui button" th:text="Add"></button>
+                        <button type="submit" class="ui button" th:text="#{custompizza.incrementquantity}"></button>
                         <input type="hidden" th:name="mode" th:value="1">
                         <input type="hidden" th:name="id" th:value="${item.id}">
                     </form>
                 </td>
                 <td>
                     <form th:action="@{/custompizza_changequantity}" method="post">
-                        <button type="submit" class="ui button" th:text="Remove"></button>
+                        <button type="submit" class="ui button" th:text="#{custompizza.decrementquantity}"></button>
                         <input type="hidden" th:name="mode" th:value="-1">
                         <input type="hidden" th:name="id" th:value="${item.id}">
                     </form>
@@ -46,10 +46,10 @@
         <h2 th:text="${customPizza.getPrice()}"></h2>
     <br>
     <form method="post" th:action="@{/custompizza_addtocart}">
-        <button type="submit" th:text="Hinzufügen"></button>
+        <button type="submit" th:text="#{custompizza.addtocart}"></button>
     </form>
     <form method="post" th:action="@{/custompizza_cancel}">
-        <button type="submit" th:text="Abbrechen"></button>
+        <button type="submit" th:text="#{custompizza.discard}"></button>
     </form>
 </body>
 </html>

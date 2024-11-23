@@ -46,7 +46,7 @@ public class DisplayItem extends CatalogItem {
         addCategory("displayItem");
     }
 
-    public void addIngredient(CatalogItem ingredient, Integer amount) {
+    public void addOrUpdateIngredient(CatalogItem ingredient, Integer amount) {
         if(ingredients.contains(ingredient)) {
             Integer itemIndex = ingredients.indexOf(ingredient);
             Integer itemQuantity = ingredientAmounts.get(itemIndex);
@@ -108,7 +108,7 @@ public class DisplayItem extends CatalogItem {
         return mergedIngredients;
     }
 
-    public Integer x(CatalogItem ingredient) {
+    public Integer getIngredientQuantity(CatalogItem ingredient) {
         if(ingredients.contains(ingredient)) {
             Integer itemIndex = ingredients.indexOf(ingredient);
             return ingredientAmounts.get(itemIndex);

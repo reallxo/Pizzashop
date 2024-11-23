@@ -11,6 +11,7 @@ import jakarta.persistence.Embeddable;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
+import kickstart.catalog.DisplayItem;
 
 import java.io.Serializable;
 import java.util.UUID;
@@ -23,6 +24,9 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 
 	@OneToOne
 	private UserAccount userAccount;
+
+	@OneToOne
+	private DisplayItem customPizzaTemplate;
 
 	// @ManyToMany
 	// private Role role;
