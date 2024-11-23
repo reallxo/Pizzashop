@@ -51,7 +51,7 @@ class CustomerController {
 	}
 
 	@GetMapping("/account")
-	@PreAuthorize("hasRole('BOSS') || hasRole('STAFF')")
+	@PreAuthorize("hasRole('BOSS') || hasRole('CUSTOMER')")
 	String toAccount(Model model) {
 
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();

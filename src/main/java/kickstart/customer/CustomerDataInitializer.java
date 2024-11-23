@@ -20,12 +20,10 @@ class CustomerDataInitializer implements DataInitializer {
 
 	private final CustomerManagement customerManagement;
 
-	CustomerDataInitializer(UserAccountManagement userAccountManagement, CustomerManagement customerManagement) {
+	CustomerDataInitializer(CustomerManagement customerManagement) {
 
-		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
 		Assert.notNull(customerManagement, "CustomerRepository must not be null!");
 
-		this.userAccountManagement = userAccountManagement;
 		this.customerManagement = customerManagement;
 	}
 
