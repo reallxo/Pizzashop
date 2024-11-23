@@ -58,7 +58,7 @@ public class CustomerManagement {
     }
 
     // promote Customer to Staff
-    @Transactional
+    // @Transactional
     public void promoteToStaff(CustomerIdentifier id) {
         // check if user exists with id
         customers.findById(id).ifPresent(customer -> {
@@ -85,6 +85,15 @@ public class CustomerManagement {
             } else {
                 System.out.println("HAT DIE ROLLE NICHT");
             }
+        });
+    }
+
+    // delete a user via CustomerID
+    public void deleteUser(CustomerIdentifier id){
+        customers.findById(id).ifPresent(customer -> {
+            customers.deleteById(id);
+            System.out.println("USER WURDE GELÖSCHT: " + customer.getUserAccount().getUsername());
+            userAccounts.delete(customer.getUserAccount());
         });
     }
 
