@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout.html}"
+>
+  <head>
+    <title>Account Details</title>
+  </head>
+  <body>
+    <section layout:fragment="content">
+      <h2 th:text="#{myaccount.title}">Account Details</h2>
+      <h4 th:text="#{myaccount.name}">Benutzername</h4>
+      <span th:text="${customer_name}"></span>
+      <h4 th:text="#{myaccount.address}">Adresse</h4>
+      <span th:text="${customer_address}"></span>
+      <h4 th:text="#{myaccount.phone}">Telefon</h4>
+      <span th:text="${customer_phone}"></span>
+    </section>
+  </body>
+</html>

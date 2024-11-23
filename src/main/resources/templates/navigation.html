@@ -1,0 +1,90 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Title</title>
+  </head>
+  <body>
+    <nav id="topbar" th:fragment="navigation">
+      <ul>
+        <a
+          class="item"
+          href="welcome.html"
+          th:href="@{/}"
+          th:text="#{nav.welcome}"
+          >Startseite</a
+        >
+        <a
+          class="item"
+          href="register.html"
+          th:href="@{/register}"
+          sec:authorize="!isAuthenticated()"
+          th:text="#{nav.register}"
+          >Registrierung</a
+        >
+        <a
+          class="item"
+          href="login.html"
+          th:href="@{/login}"
+          sec:authorize="!isAuthenticated()"
+          th:text="#{nav.login}"
+          >Login</a
+        >
+        <a
+          class="item"
+          href="account.html"
+          th:href="@{/account}"
+          sec:authorize="hasAnyRole('BOSS','CUSTOMER')"
+          th:text="#{nav.account}"
+          >Account</a
+        >
+        <a
+          class="item"
+          href="catalog.html"
+          th:href="@{/catalog}"
+          th:text="#{nav.catalog}"
+          >Katalog</a
+        >
+         <a
+                    class="item"
+                    href="orderhistory.html"
+                    th:href="@{/orderhistory}"
+                    sec:authorize="hasAnyRole('BOSS')"
+                    th:text="#{nav.orderhistory}"
+           >BestellHistorie</a
+           >
+           <a
+                    class="item"
+                    href="incomingorders.html"
+                    th:href="@{/incoming_orders}"
+                    sec:authorize="hasAnyRole('BOSS')"
+                    th:text="#{nav.incoming.orders}"
+           >Incoming Orders</a
+           >
+        <a
+                class="item"
+                href="cart.html"
+                th:href="@{/cart}"
+                sec:authorize="hasAnyRole('BOSS','CUSTOMER')"
+                th:text="#{nav.cart}"
+        >Warenkorb</a
+        >
+
+        <a
+          class="item"
+          href="inventory.html"
+          th:href="@{/inventory}"
+          sec:authorize="hasAnyRole('BOSS')"
+          th:text="#{nav.inventory}"
+          >Inventar</a
+        >
+        <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+        <button type="submit" class="ui button" th:text="#{nav.logout}">Logout</button>
+        </form>
+    </ul>
+</nav>
+</body>
+</html>
