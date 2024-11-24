@@ -87,10 +87,7 @@
              sec:authorize="hasAnyRole('BOSS')"
              th:text="#{nav.management}"
           >Management</a
-          >       
-        <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
-        <button type="submit" class="ui button" th:text="#{nav.logout}">Logout</button>
-        </form>
+          >
     </ul>
 </nav>
 </body>
