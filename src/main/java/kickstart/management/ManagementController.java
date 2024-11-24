@@ -27,7 +27,7 @@ public class ManagementController {
 		this.ovenManager = ovenManager;
 	}
 
-	@PreAuthorize("hasRole('BOSS')")
+	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	@GetMapping("/management")
 	public String management(Model model) {
 		model.addAttribute("customers", customerManagement.findAll());
