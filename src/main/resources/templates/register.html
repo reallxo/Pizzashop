@@ -1,13 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html
   xmlns:th="http://www.thymeleaf.org"
   xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
   layout:decorate="~{layout.html}"
 >
-  <head> </head>
+  <head>
+    <title>Register</title>
+    <link
+      th:href="@{/resources/css/login.css}"
+      rel="stylesheet"
+      href="../static/resources/css/login.css"
+      type="text/css"
+    />
+    <script
+      th:src="@{../resources/js/login.js}"
+    ></script>
+
+  </head>
   <body>
     <section layout:fragment="content">
+      <div class="login-wrapper">
+        <h1>Register</h1>
       <form
         class="ui form"
         role="form"
@@ -16,53 +30,57 @@
         th:object="${registrationForm}"
       >
         <!-- Name -->
-        <div class="field">
-          <label th:text="#{register.name}">Name</label>
+        <div class="login-group">
           <input
             type="text"
             required="required"
             id="name"
             name="name"
             th:field="*{name}"
+            placeholder="Name"
           />
+          <i class='bx bx-user'></i>
           <br />
           <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
         </div>
 
-        <div class="field">
-          <label th:text="#{register.phone}">Phone Number</label>
+        <div class="login-group">
           <input
-            type="text"
+            type="number"
             required="required"
             id="phone"
             name="phone"
             th:field="*{phone}"
+            placeholder="Phonenumber"
           />
+          <i class='bx bx-phone' ></i>
           <br />
           <div th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
         </div>
 
-        <div class="field">
-          <label th:text="#{register.address}">Address</label>
+        <div class="login-group">
           <input
             type="text"
             required="required"
             id="address"
             name="address"
             th:field="*{address}"
+            placeholder="Address"
           />
+          <i class='bx bx-location-plus' ></i>
           <br />
         </div>
         <!-- Password Field -->
-        <div class="field">
-          <label th:text="#{register.password}" for="password">Password</label>
+        <div class="login-group">
           <input
             type="password"
             required="required"
             id="password"
             name="password"
             th:field="*{password}"
+            placeholder="Password"
           />
+          <i class='bx bx-lock-alt' ></i>
           <br />
           <div
             th:if="${#fields.hasErrors('password')}"
@@ -70,17 +88,16 @@
           ></div>
         </div>
 
-        <div class="field">
-          <label th:text="#{register.confirm_password}" for="confirm_password"
-            >Confirm Password</label
-          >
+        <div class="login-group">
           <input
             type="password"
             required="required"
             id="confirm_password"
             name="confirm_password"
             th:field="*{confirm_password}"
+            placeholder="Confirm Password"
           />
+          <i class='bx bx-lock-alt' ></i>
           <br />
           <div
             th:if="${#fields.hasErrors('confirm_password')}"
@@ -88,10 +105,11 @@
           ></div>
         </div>
 
-        <button type="submit" th:text="#{register.register}" class="ui button">
+        <button type="submit" th:text="#{register.register}" class="ui-button">
           Register
         </button>
       </form>
+      </div>
     </section>
   </body>
 </html>

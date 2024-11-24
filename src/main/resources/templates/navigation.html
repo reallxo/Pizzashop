@@ -72,7 +72,6 @@
                 th:text="#{nav.cart}"
         >Warenkorb</a
         >
-
         <a
           class="item"
           href="inventory.html"
@@ -81,6 +80,14 @@
           th:text="#{nav.inventory}"
           >Inventar</a
         >
+          <a
+             class="management"
+             href="management.html"
+             th:href="@{/management}"
+             sec:authorize="hasAnyRole('BOSS')"
+             th:text="#{nav.management}"
+          >Management</a
+          >       
         <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
         <button type="submit" class="ui button" th:text="#{nav.logout}">Logout</button>
         </form>

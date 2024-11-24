@@ -1,5 +1,6 @@
 package kickstart.ovens;
 
+
 import kickstart.order.OrderService;
 import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
@@ -21,9 +22,7 @@ import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.Queue;
 
-
 //To-Do: nur Mitarbeiter / BOSS darf die seite sehen
-
 
 @Controller
 public class OvenController {
