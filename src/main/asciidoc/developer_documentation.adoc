@@ -227,5 +227,5 @@ image::./models/design/SequenceDiagramOrder.png[title="Sequenzdiagramm Order und
 
 Folgendes Diagramm zeigt die Akteure und deren Interaktionen vom ovens package in Form eines Sequenzdiagrams:
 
-image::./models/design/SequenceOvens.png[title="Sequenzdiagramm Oven"]
+image::./models/design/SequenceDiagramOven.png[title="Sequenzdiagramm Oven"]
 
