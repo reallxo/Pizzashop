@@ -22,14 +22,11 @@ input:invalid {
 input:valid {
   border: 5px solid green;
 }
-html{
-  scroll-behavior: smooth
-}
 * {
   margin: 0;
   padding: 0;
   cursor: url(https://cdn.custom-cursor.com/db/6826/32/material-pizza-cursor.png),
-    default !important;
+  default !important;
   box-sizing: border-box;
 }
 a,
@@ -41,7 +38,7 @@ img,
 input[type="button"],
 input[type="submit"] {
   cursor: url(https://cdn.custom-cursor.com/db/6825/32/material-pizza-pointer.png),
-    pointer !important;
+  pointer !important;
 }
 input{
   cursor:text!important;
@@ -83,7 +80,7 @@ h1 {
 }
 
 h2 {
-    margin-left: 20px;
+  margin-left: 20px;
 }
 #topbar {
   height: auto;
@@ -129,7 +126,6 @@ main p {
 }
 .flex-item h3 {
   text-align: center;
-  margin-top: 20px;
   font-size: 30px;
   margin: 10px;
   color: black;
@@ -242,117 +238,8 @@ main p {
   justify-content: center;
   gap: 2em;
 }
-.cart-table {
-  padding: 10px;
-  background: lightgray;
-  border: solid;
-  font-size: 15px;
-  width: 50%;
-}
 .flex-item:hover h3 {
   color: var(--base-clr);
-}
-
-.container p h3 {
-  margin: 1.5em 1em;
-}
-
-.socials {
-  display: flex;
-  gap: 2vw;
-}
-.socials a {
-  background-color: white;
-  padding: 1em;
-  border-radius: 50%;
-  height: 100%;
-  width: auto;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-
-  position: relative;
-  top: -8vh;
-  left: 5vh;
-
-  box-shadow: 2px 2px 20px rgba(255, 255, 255, 0.5);
-  z-index: 100;
-}
-.socials a svg {
-  height: 2vw;
-  min-height: 16px;
-}
-
-.socials a:hover {
-  background-color: var(--accent);
-  fill: white;
-  transform: scale(120%);
-  transition: 0.2s;
-  border: white;
-}
-.socials a:hover svg {
-  transform: scale(140%);
-  transition: 0.2s;
-}
-#logout-button form {
-  background-color: #090e02;
-  padding: 1em 2em;
-  background-color: #090e02;
-  border: none;
-  color: var(--text-clr);
-  border-radius: 1000px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-#logout-button button {
-  padding: 1em 2em;
-  background-color: var(--text-clr);
-  border: none;
-  color: white;
-  border-radius: 1000px;
-  position: relative;
-
-  translate: 80vw -20vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 12vw;
-  height: 6vh;
-  font-size: 25px;
-}
-
-#logout-button button:before {
-  content: "";
-  height: 114%;
-  width: 105%;
-  position: absolute;
-  border-radius: 1000px;
-  background-image: linear-gradient(to bottom right, #c30913, #f74d7c, #c30913);
-  z-index: -1;
-}
-#logout-button button:hover {
-  z-index: 0;
-  color: var(--text-clr);
-  box-shadow:
-    20px 0 30px rgba(243, 139, 168, 0.5),
-    0 0 30px #c30913,
-    -20px 0 30px rgba(243, 139, 168, 0.5);
-  font-weight: bold;
-  font-size: 27px;
-  transition: 0.2s;
-}
-#topbar ul {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2em;
-}  
-.flex-item:hover h3 {
-    color: var(--base-clr);
   gap: 2rem;
   font-size: 20px;
 }
@@ -365,46 +252,46 @@ main p {
   text-decoration: underline;
 }
 table, td, th {
-    border: 1px solid black;
-    padding: 10px;
+  border: 1px solid black;
+  padding: 10px;
 }
 table {
-    border: solid;
-    font-size: 15px;
-    width: 30%;
+  border: solid;
+  font-size: 15px;
+  width: 30%;
 }
 .flex-item:hover h3 {
-    color: var(--base-clr);
+  color: var(--base-clr);
 }
 
 .incoming-order-table {
-    padding: 10px;
-    background: lightblue;
-    border: solid;
-    font-size: 15px;
-    align-items: center;
-    width: 50%;
+  padding: 10px;
+  background: lightblue;
+  border: solid;
+  font-size: 15px;
+  align-items: center;
+  width: 50%;
 }
 
 .incoming-order-cell {
-    border-top: black;
+  border-top: black;
 }
 {
-    border-collapse: collapse;
-    width: 70%;
-    margin-left:160px;
+  border-collapse: collapse;
+  width: 70%;
+  margin-left:160px;
 }
 th {
-    height: 50px;
-    text-align: left;
-    background: lightgray;
+  height: 50px;
+  text-align: left;
+  background: lightgray;
 }
 tr:nth-child(even) {
-    background: lightgray;
+  background: lightgray;
 }
 
 .login-wrapper {
-    width:max(40vw, 400px);
+  width:max(40vw, 400px);
   background: transparent;
   color: var(--text-clr);
   translate: 50vw 30vh;
@@ -467,6 +354,7 @@ tr:nth-child(even) {
   border: none;
   font-weight: bold;
   box-shadow: 0 0 40px rgba(51, 211, 10, 0.2);
+
 
 }
 .login-wrapper .register{
