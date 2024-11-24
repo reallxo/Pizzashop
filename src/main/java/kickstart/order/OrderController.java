@@ -8,6 +8,7 @@ import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderLine;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.order.OrderStatus;
+import org.salespointframework.quantity.Quantity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,27 +22,20 @@ public class OrderController {
 	private final OrderManagement<Order> orderManagement;
 	private final Catalog catalog;
 	private final CustomerManagement customerManagement;
+	private final OrderService orderService;
 
-	public OrderController(OrderManagement<Order> orderManagement, Catalog catalog,
-			CustomerManagement customerManagement) {
+public OrderController(OrderManagement<Order> orderManagement, Catalog catalog, CustomerManagement customerManagement, OrderService orderService) {
 		this.orderManagement = orderManagement;
 		this.catalog = catalog;
 		this.customerManagement = customerManagement;
+		this.orderService = orderService;
 	}
 
 	@GetMapping("/incoming_orders")
 	@PreAuthorize("hasRole('BOSS')")
 	public String showIncomingOrders(Model model) {
-		Queue<List<OrderLine>> orders = new ArrayDeque<>();
-		var paidOrders = orderManagement.findBy(OrderStatus.PAID);
-		paidOrders.forEach(order -> {
-			ArrayList<OrderLine> productList = new ArrayList<>();
-			order.getOrderLines().forEach(orderLine -> {
-				productList.add(orderLine);
-			});
-			orders.add(productList);
-			model.addAttribute("orders", orders);
-		});
+		ArrayList<HashMap<OrderLine, Quantity>> orderLines = orderService.getOrderLines();
+		model.addAttribute("orderLines", orderLines);
 		return "incomingorders";
 	}
 
@@ -63,9 +57,6 @@ public class OrderController {
 				// System.out.println(product);
 			});
 		});
-
-		// model.addAttribute("ordersCompleted",
-		// orderManagement.findBy(OrderStatus.PAID));
 		model.addAttribute("test", customers);
 		return "orderhistory";
 	}

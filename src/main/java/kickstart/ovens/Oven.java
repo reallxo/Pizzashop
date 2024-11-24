@@ -7,12 +7,12 @@ public class Oven {
 
 	public Oven(int id) {
 		this.id = id;
-		this.status = Status.FREI;
+		this.status = Status.EMPTY;
 		this.remainingTime = 0;
 	}
 
 	public enum Status {
-		FREI, BELEGT, FERTIG
+		EMPTY, OCCUPIED, FINISHED
 	}
 
 	public int getId() {
@@ -27,25 +27,24 @@ public class Oven {
 		return status;
 	}
 
-	public void occupy() {
-		if (status == Status.FREI) {
-			remainingTime = 300;
-			status = Status.BELEGT;
+	public boolean occupy() {
+		if (status == Status.EMPTY) {
+			remainingTime = 10;
+			status = Status.OCCUPIED;
+			return true;
 		}
+		return false;
 	}
 
 	public void free() {
-		if (status == Status.FERTIG) {
-			status = Status.FREI;
-		}
+		status = Status.EMPTY;
 	}
 
 	public void decreaseRemainingTime() {
 		if (remainingTime > 0) {
 			remainingTime--;
-		}
-		if (remainingTime == 0) {
-			status = Status.FERTIG;
+		}else {
+			status = Status.FINISHED;
 		}
 	}
 }
