@@ -56,4 +56,12 @@ public class ManagementController {
 
 		return "redirect:/management";
 	}
+
+	@PostMapping("/management/deleteUser")
+	String deleteAccount(Model model, @RequestParam("id") String id) {
+		CustomerIdentifier _id = customerManagement.findAll().filter(customer -> customer.getId().toString().equals(id))
+			.iterator().next().getId();
+		customerManagement.deleteUser(_id);
+		return "redirect:/management";
+	}
 }

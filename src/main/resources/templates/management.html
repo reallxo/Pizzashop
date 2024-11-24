@@ -15,6 +15,7 @@
           <th>Telefon</th>
           <th>Promote</th>
           <th>Demote</th>
+          <th>Delete User</th>
         </tr>
         <tr th:each="customer : ${customers}">
           <td th:text="${customer.userAccount.username}"></td>
@@ -30,6 +31,12 @@
             <form th:action="@{/management/demote}" method="post">
               <input type="hidden" name="id" th:value="${customer.id}" />
               <button type="submit">Demote</button>
+            </form>
+          </td>
+          <td>
+            <form th:action="@{/management/deleteUser}" method="post">
+              <input type="hidden" name="id" th:value="${customer.id}" />
+              <button type="submit">Delete User</button>
             </form>
           </td>
         </tr>
