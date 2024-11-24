@@ -89,10 +89,11 @@ public class CustomerManagement {
     }
 
     // delete a user via CustomerID
-    public void deleteUser(CustomerIdentifier id){
+    public void deleteUser(CustomerIdentifier id) {
         customers.findById(id).ifPresent(customer -> {
             customers.deleteById(id);
             System.out.println("USER WURDE GELÖSCHT: " + customer.getUserAccount().getUsername());
+            userAccounts.disable(customer.getUserAccount().getId());
             userAccounts.delete(customer.getUserAccount());
         });
     }
