@@ -1,7 +1,5 @@
 body {
-  background-image: url("../assets/wp9389642_waifu2x_noise1_scale4x.png");
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position:  center;
+  background-color: #eaeaea;
+
   height: 130vh;
 }
