@@ -75,6 +75,7 @@ public class CartController {
 	}
 
 	@GetMapping("/checkout")
+	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String buy(@ModelAttribute Cart cart) {
 		return "checkout";
 	}
@@ -105,6 +106,7 @@ public class CartController {
 	}
 
 	@GetMapping("/cart")
+	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String showCart(Model model, @ModelAttribute Cart cart) {
 		model.addAttribute("cart", cart);
 		MonetaryAmount totalPrice = Money.of(0, EURO);
