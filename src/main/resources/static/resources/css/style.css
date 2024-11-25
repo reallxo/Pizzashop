@@ -46,11 +46,10 @@ input{
 html {
   font-family: Poppins, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.5rem;
-  scroll-behavior: smooth
+  scroll-behavior: smooth;
 }
 body {
   min-height: 50vh;
-  min-width: 850px;
   overflow-x: hidden;
   background-color: var(--base-clr);
   color: var(--text-clr);
