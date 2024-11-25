@@ -45,12 +45,5 @@ class CustomerDataInitializer implements DataInitializer {
 		// Staff erstellen
 		customerManagement
 				.createStaff(new RegistrationForm("staff", "0172-STAFF", "Staff-Straße 69", password, password));
-
-		// delete test
-		CustomerIdentifier id;
-		id = customerManagement.findAll()
-				.filter(customer -> customer.getUserAccount().getUsername().equals("tim"))
-				.iterator().next().getId();
-		customerManagement.deleteUser(id);
 	}
 }
