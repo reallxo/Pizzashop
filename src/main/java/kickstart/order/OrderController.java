@@ -24,7 +24,9 @@ public class OrderController {
 	private final CustomerManagement customerManagement;
 	private final OrderService orderService;
 
+
 public OrderController(OrderManagement<Order> orderManagement, Catalog catalog, CustomerManagement customerManagement, OrderService orderService) {
+
 		this.orderManagement = orderManagement;
 		this.catalog = catalog;
 		this.customerManagement = customerManagement;
@@ -57,7 +59,7 @@ public OrderController(OrderManagement<Order> orderManagement, Catalog catalog, 
 				// System.out.println(product);
 			});
 		});
-		model.addAttribute("test", customers);
-		return "orderhistory";
-	}
-}
+
+
+
+		//model.addAttribute("ordersCompleted", orderManagement.findBy(OrderStatus.PAID));

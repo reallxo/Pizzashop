@@ -1,0 +1,63 @@
+= Protokoll Gruppe 30
+
+Treffen am 06.11.2024
+
+Ort:      SE2/102
+Beginn:   13:00
+Ende:     14:30
+
+__Schriftführer:__ Marius Tranitz
+
+*Nächstes Treffen:* +
+06.11.2024, 20:00, online
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Sergey Kreis (Scrum Master)
+- Clemens Böse
+- Khanh Nam Ha
+- Louis Jörg Großholz
+- Marius Tranitz
+- Max Schlesinger
+- Maximilian Bär
+- Oliver Fritz
+
+== Bemerkungen
+-	jeder hat seine Videoshop Aufgabe vorgestellt und Code und Funktionsweise gezeigt
+-	das Pflichtenheft wurde vorgestellt und vom Tutor ausgewertet
+-	die Zielsetzung soll klarer formuliert werden
+-	Aufgabe 7.1 soll auf Datenebene geschrieben werden, generell Pflichtenheft nur auf Datenebene schreiben
+-	GUI-Standort dauerhaft anzeigen/ändern möglich, bei Ofenübersicht Buttons wegnehmen und nur Status anzeigen
+-	Nächster Meilenstein in 2 Wochen, Anwendungsprototype 
+-	Vom Hauptbranch erst einen Prototypebranch erstellen, diesen dann in 4 einzelne Branches unterteilen
+-	Login, Kontomanagement, Ofen, Basisfunktionalität Website mit UI, wir sollen selbst überlegen was noch sinnvoll ist umzusetzen, Developer Dokumentation machen
+-	Präsentation mit den anderen beiden Gruppen, genaue Erklärung kommt nochmal, mit PowerPoint Vortrag
+-	Abgabe Meilenstein bis 18.11.
+-	Bis nächste Woche verteilen und planen welche Features des Prototyps gemacht werden und welche Pairs die Aufgaben machen
+-	Jeder soll Fullstack arbeiten also z.B. nicht nur HTML
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|-     |-       |-      |-
+|===
+
+
+== Aktueller Stand
+Videoshop ist komplett durch. Pflichtenheft ist grundsätzlich fertig, nur kleine Änderungen wurden empfohlen. Geplant ist eine neue Aufteilung fürs Pair Programming da Clemens als neues Mitglied dazugekommen ist. Zudem soll mit den ersten Aufgaben die oben beschrieben sind angefangen werden. Abends machen wir nochmal ein Treffen ohne Tutor um uns abzusprechen.
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|-     |-     |-            |-                |-
+|===
