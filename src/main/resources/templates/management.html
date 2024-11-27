@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html
   xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
   layout:decorate="~{layout.html}"
 >
@@ -13,17 +14,37 @@
           <th>Name</th>
           <th>Adresse</th>
           <th>Telefon</th>
-          <th>Beförder Account zu Mitarbeiter</th>
+          <th sec:authorize="hasRole('BOSS')">Promote</th>
+          <th sec:authorize="hasRole('BOSS')">Demote</th>
+          <th sec:authorize="hasRole('BOSS')">Delete User</th>
+          <th sec:authorize="hasRole('BOSS')">Role</th>
         </tr>
         <tr th:each="customer : ${customers}">
           <td th:text="${customer.userAccount.username}"></td>
           <td th:text="${customer.address}"></td>
           <td th:text="${customer.phone}"></td>
-          <td>
+          <td sec:authorize="hasRole('BOSS')">
             <form th:action="@{/management/promote}" method="post">
               <input type="hidden" name="id" th:value="${customer.id}" />
               <button type="submit">Promote</button>
             </form>
+          </td>
+          <td sec:authorize="hasRole('BOSS')">
+            <form th:action="@{/management/demote}" method="post">
+              <input type="hidden" name="id" th:value="${customer.id}" />
+              <button type="submit">Demote</button>
+            </form>
+          </td>
+          <td sec:authorize="hasRole('BOSS')">
+            <form th:action="@{/management/deleteUser}" method="post">
+              <input type="hidden" name="id" th:value="${customer.id}" />
+              <button type="submit">Delete User</button>
+            </form>
+          </td>
+          <td sec:authorize="hasRole('BOSS')">
+            <li th:each=" role : ${customer.getUserAccount().getRoles()}" th:text="${role}">
+            </li>
+
           </td>
         </tr>
       </table>

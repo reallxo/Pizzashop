@@ -54,29 +54,49 @@ public class CartController {
 	}
 
 	@PostMapping("/add")
-	public String addToCart(@RequestParam("item")CatalogItem item, @ModelAttribute Cart cart) {
-    
+	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart) {
 		cart.addOrUpdateItem(item, Quantity.of(1));
 		return "redirect:/catalog";
 	}
 
 	@PostMapping("/cart")
-	public String removeFromCart(@RequestParam("item")String cartItemId, @RequestParam Product product, @ModelAttribute Cart cart) {
+	public String removeFromCart(@RequestParam("item") String cartItemId, /*@RequestParam Product product,*/
+			@ModelAttribute Cart cart) {
+		/*
 		Quantity updatedQuantity = cart.getQuantity(product).subtract(Quantity.of(1));
 		cart.removeItem(cartItemId);
-		if(!updatedQuantity.equals(Quantity.of(0))) {
+		if (!updatedQuantity.equals(Quantity.of(0))) {
 			cart.addOrUpdateItem(product, updatedQuantity);
 		}
-		return("redirect:/cart");
+		*/
+		Product product = cart.getItem(cartItemId).get().getProduct();
+		cart.addOrUpdateItem(product, -1);
+		
+		return ("redirect:/cart");
 	}
 
 	@GetMapping("/checkout")
+	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String buy(@ModelAttribute Cart cart) {
 		return "checkout";
 	}
 
 	@PostMapping("/stepbeforecheckout")
 	public String processCheckout(@ModelAttribute Cart cart, @LoggedIn UserAccount userAccount) {
+		// Reduce inventory quantity
+		cart.forEach(cartItem -> {
+			CatalogItem catalogItem = (CatalogItem) cartItem.getProduct();
+			catalogItem.getIngredients().keySet().forEach(ingredient -> {
+				Quantity ingredientAmount = catalogItem.getIngredients().get(ingredient)
+						.times(cartItem.getQuantity().getAmount().intValue());
+				// Catch inventory insufficient quantity
+				if (!inventory.findByProduct(ingredient).get().getQuantity().isGreaterThanOrEqualTo(ingredientAmount)) {
+					return;
+				}
+				inventory.findByProduct(ingredient).get().decreaseQuantity(ingredientAmount);
+			});
+		});
+
 		var order = new Order(userAccount.getId(), Cash.CASH);
 
 		cart.addItemsTo(order);
@@ -85,7 +105,9 @@ public class CartController {
 		orderService.addOrder(order);
 		return "redirect:/checkout";
 	}
+
 	@GetMapping("/cart")
+	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String showCart(Model model, @ModelAttribute Cart cart) {
 		model.addAttribute("cart", cart);
 		MonetaryAmount totalPrice = Money.of(0, EURO);

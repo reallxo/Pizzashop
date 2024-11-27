@@ -1,28 +1,64 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout.html}">
-	<head>
-	</head>
-	<body>
-        <section layout:fragment="content">
-            <form class="ui form" role="form" th:action="@{/login}" method="post">
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout.html}"
+>
+  <head>
+    <title>Login Page</title>
+    <script
+      th:src="@{../resources/js/login.js}"
+    ></script>
+    <link
+      th:href="@{/resources/css/login.css}"
+      rel="stylesheet"
+      href="../static/resources/css/login.css"
+      type="text/css"
+    />
+  </head>
+  <body>
+    <section layout:fragment="content">
+      <div class="login-wrapper">
+        <form class="ui form" role="form" th:action="@{/login}" method="post">
+          <h1>Login</h1>
+          <!-- Name -->
+          <div class="login-group">
+            <input
+              type="text"
+              placeholder="Username"
+              id="username"
+              name="username"
+              autofocus="autofocus"
+              required
+            />
+            <br />
+            <i class="bx bxs-user"></i>
+          </div>
 
-                <!-- Name -->
-                <div class="field">
-                    <label th:text="#{login.username}" for="username">Name</label>
-                    <input type="text" id="username" name="username" autofocus="autofocus"/> <br/>
-                </div>
+          <!-- Password Field -->
+          <div class="login-group">
+            <input
+              type="password"
+              placeholder="Password"
+              id="password"
+              name="password"
+              required
+            />
+            <br />
+            <i class="bx bxs-lock-alt"></i>
+          </div>
 
-                <!-- Password Field -->
-                <div class="field">
-                    <label th:text="#{login.password}" for="password">Password</label>
-                    <input type="password" id="password" name="password"/> <br/>
-                </div>
-
-                <button type="submit" th:text="#{login.login}" class="ui button">Log in</button>
-            </form>
-        </section>
-    </body>
+          <button type="submit" th:text="#{login.login}" class="ui-button">
+            Log in
+          </button>
+          <div class="register">
+            <p>
+              Don't have an account yet? <a th:href="@{/register}">Register</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </body>
 </html>

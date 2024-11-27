@@ -2,6 +2,7 @@ package kickstart.customer;
 
 // Salespoint
 import org.salespointframework.core.AbstractAggregateRoot;
+import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.jmolecules.ddd.types.Identifier;
 
@@ -10,6 +11,7 @@ import jakarta.persistence.Embeddable;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
+import kickstart.catalog.DisplayItem;
 
 import java.io.Serializable;
 import java.util.UUID;
@@ -22,6 +24,12 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 
 	@OneToOne
 	private UserAccount userAccount;
+
+	@OneToOne
+	private DisplayItem customPizzaTemplate;
+
+	// @ManyToMany
+	// private Role role;
 
 	// Customer Attributes to register
 	private String address, phone;
@@ -39,6 +47,10 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	@Override
 	public CustomerIdentifier getId() {
 		return id;
+	}
+
+	public void setId(CustomerIdentifier id) {
+		this.id = id;
 	}
 
 	public String getAddress() {
@@ -61,10 +73,18 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 		return userAccount;
 	}
 
+	/*
+	 * public void giveRole(Role role) {
+	 * if (!this.userAccount.hasRole(role)) {
+	 * this.userAccount.add(role);
+	 * }
+	 * }
+	 */
+
 	@Embeddable
 	public static final class CustomerIdentifier implements Identifier, Serializable {
 
-		private static final long serialVersionUID = 1000L;
+		private static final long serialVersionUID = 1L;
 		private final UUID id;
 
 		CustomerIdentifier() {
@@ -94,5 +114,6 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 
 			return this.id.equals(that.id);
 		}
+
 	}
 }

@@ -15,6 +15,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.*;
+
 @Controller
 public class OrderController {
 
@@ -24,9 +25,8 @@ public class OrderController {
 	private final OrderService orderService;
 
 
+public OrderController(OrderManagement<Order> orderManagement, Catalog catalog, CustomerManagement customerManagement, OrderService orderService) {
 
-
-	public OrderController(OrderManagement<Order> orderManagement, Catalog catalog, CustomerManagement customerManagement, OrderService orderService) {
 		this.orderManagement = orderManagement;
 		this.catalog = catalog;
 		this.customerManagement = customerManagement;
@@ -51,18 +51,15 @@ public class OrderController {
 			customerManagement.findAll().forEach(customer -> {
 				var y = customer.getUserAccount().getId();
 				if (x.equals(y)) {
-					System.out.println(customer.getUserAccount().getUsername());
+					// System.out.println(customer.getUserAccount().getUsername());
 					customers.put(customer, order);
 				}
 				var iD = order.getOrderLines().stream().findFirst().get().getProductIdentifier();
 				Product product = (Product) catalog.findById(iD).get();
-				System.out.println(product);
+				// System.out.println(product);
 			});
 		});
 
 
+
 		//model.addAttribute("ordersCompleted", orderManagement.findBy(OrderStatus.PAID));
-		model.addAttribute("test", customers);
-		return "orderhistory";
-	}
-}

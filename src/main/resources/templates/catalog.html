@@ -9,8 +9,14 @@
     <section layout:fragment="content">
         <h1 th:text="#{catalog.text}"></h1>
             <br>
+            <h3>
+                <a th:text="#{catalog.createcustompizza}" th:href=@{/custompizza}></a>
+            </h3>
             <table class="ui celled table">
                 <thead>
+                <tr>
+                    <td colspan="4" th:text="#{catalog.pizza}">Pizzen</td>
+                </tr>
                 <tr>
                     <th th:text="#{catalog.meal}">Meal</th>
                     <th th:text="#{catalog.price}">Price</th>
@@ -19,6 +25,7 @@
                 </tr>
                 </thead>
                 <tbody>
+
                 <tr th:each="pizza : ${pizza}">
                     <td th:text="${pizza.name}">Salami Pizza</td>
                     <td th:text="${pizza.price}">10€</td>
@@ -29,6 +36,15 @@
                         <button type="submit" th:text="Hinzufügen"></button>
                         </form>
                     </td>
+                </tr>
+                <tr>
+                    <td colspan="4" th:text="#{catalog.drinks}">Getränke</td>
+                </tr>
+                <tr>
+                    <th th:text="#{catalog.meal}">Meal</th>
+                    <th th:text="#{catalog.price}">Price</th>
+                    <th th:text="#{catalog.ingredients}">Ingredients</th>
+                    <th></th>
                 </tr>
                 <tr th:each="drink : ${drinks}">
                     <td th:text="${drink.name}">Cola</td>
@@ -44,6 +60,7 @@
                 </tbody>
             </table>
         <br>
+      </div>
     </section>
 </body>
 </html>

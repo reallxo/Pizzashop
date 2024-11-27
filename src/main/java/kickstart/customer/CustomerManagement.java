@@ -58,13 +58,18 @@ public class CustomerManagement {
     }
 
     // promote Customer to Staff
+    // @Transactional
     public void promoteToStaff(CustomerIdentifier id) {
         // check if user exists with id
         customers.findById(id).ifPresent(customer -> {
-            var userAcc = customer.getUserAccount();
             // check if user is alrdy STAFF or not
-            if (!userAcc.hasRole(STAFF_ROLE))
-                userAcc.add(STAFF_ROLE);
+            if (!customer.getUserAccount().hasRole(STAFF_ROLE)) {
+                customer.getUserAccount().add(STAFF_ROLE);
+                System.out.println("JEMAND WURDE GERADE PROMOTET: " + customer.getUserAccount().getUsername());
+                userAccounts.save(customer.getUserAccount());
+            } else {
+                System.out.println("IST BEREITS STAFF");
+            }
         });
     }
 
@@ -72,11 +77,24 @@ public class CustomerManagement {
     public void demoteToCustomer(CustomerIdentifier id) {
         // check if user exists with id
         customers.findById(id).ifPresent(customer -> {
-            var userAcc = customer.getUserAccount();
             // check if user is alrdy STAFF or not
-            if (userAcc.hasRole(STAFF_ROLE)) {
-                userAcc.remove(STAFF_ROLE);
+            if (customer.getUserAccount().hasRole(STAFF_ROLE)) {
+                customer.getUserAccount().remove(STAFF_ROLE);
+                System.out.println("JEMAND WURDE DEMOTED: " + customer.getUserAccount().getUsername());
+                userAccounts.save(customer.getUserAccount());
+            } else {
+                System.out.println("HAT DIE ROLLE NICHT");
             }
+        });
+    }
+
+    // delete a user via CustomerID
+    public void deleteUser(CustomerIdentifier id) {
+        customers.findById(id).ifPresent(customer -> {
+            customers.deleteById(id);
+            System.out.println("USER WURDE GELÖSCHT: " + customer.getUserAccount().getUsername());
+            userAccounts.disable(customer.getUserAccount().getId());
+            userAccounts.delete(customer.getUserAccount());
         });
     }
 
