@@ -1,15 +1,15 @@
 = Protokoll Gruppe 30
 
-Treffen am 22.11.2024
+Treffen am 24.11.2024
 
-Ort:      SE/102
-Beginn:   13:00
-Ende:     13:40
+Ort:      online
+Beginn:   21:00
+Ende:     22:10
 
-__Schriftführer:__ Maximilian Bär
+__Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-24.11.2024, 21 Uhr, online
+25.11.2024, 19 Uhr, online
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
@@ -18,14 +18,15 @@ __Teilnehmer:__
 - Clemens Böse
 - Khanh Nam Ha
 - Louis Jörg Großholz
+- Marius Tranitz
 - Max Schlesinger
 - Maximilian Bär
 - Oliver Fritz
 
 == Bemerkungen
 - Management und Catalog zu wenig Funktionalitäten
-- fertig Programmieren bis zur Präsentation am 25.11.
-- Diagramme updaten und Funktionalitäten hinzufügen bis 26. (Sequenzdiagramme)
+- fertig Programmieren bis zur Präsentation am 26.11.
+- Diagramme updaten und Funktionalitäten hinzufügen bis 26.11. (Sequenzdiagramme)
 - Management und Öfen "fusionieren"
 - Staff sieht nicht mehr als Kunde (ändern)
 - Boss könnte noch Rollen in Account-Ansicht sehen
