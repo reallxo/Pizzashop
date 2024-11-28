@@ -1,15 +1,15 @@
 = Protokoll Gruppe 30
 
-Treffen am 24.11.2024
+Treffen am 25.11.2024
 
 Ort:      online
-Beginn:   21:00
-Ende:     22:10
+Beginn:   19:00
+Ende:     21:30
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-25.11.2024, 19 Uhr, online
+27.11.2024, 13 Uhr, SE2/102
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
@@ -24,18 +24,10 @@ __Teilnehmer:__
 - Oliver Fritz
 
 == Bemerkungen
-- Management und Catalog zu wenig Funktionalitäten
-- fertig Programmieren bis zur Präsentation am 26.11.
-- Diagramme updaten und Funktionalitäten hinzufügen bis 26.11. (Sequenzdiagramme)
-- Management und Öfen "fusionieren"
-- Staff sieht nicht mehr als Kunde (ändern)
-- Boss könnte noch Rollen in Account-Ansicht sehen
-- Learning Arbeitsteilung wichtg
-- später SonarQube zum Abdecken der Testcases (funktioniert nur im Main-Branch)
-- ab jetzt mit Issues arbeiten auf GitHub
-- mehr als Pair arbeiten
-- geeignete Testabdeckung bis zum nächsten Milestone
-- bis Ende der Woche mergen in Main
+- alle Grafiken für die Präsentation wurden zusammengestellt
+- Präsentation wurde fertiggestellt
+- letzte Absprachen zur Präsentation und Koordinierung
+- weitere Codeanpassungen 
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -50,7 +42,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Kleinere Codeanpassungen. Plan für die Präsentation steht, jetzt geht es an die Umsetzung.
+Die Präsentation ist fertig und wird morgen vorgestellt, danach wieder voller Fokus aufs Programmieren.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
