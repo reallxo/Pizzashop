@@ -1,0 +1,18 @@
+Current ToDo's
+- [x] main branch auf Prototyp bringen
+- [ ] test coverage paar % schon mal (checkt Simon wöchentlich)
+- [ ] issues anschauen & angehen
+- [ ] java-docs (im Code die Tooltips)
+  - [ ] für alle Klassen & meisten Methoden (nicht getter/setter)
+- [ ] Funktionen, die wir auf jeden Fall die Woche angucken:
+  - [ ] Bestellungen abschließen (bisher nur „bezahlt“)
+  - [ ] promote User können nicht nochmal promotet werden
+  - [ ] Garnitur Funktion (dafür Issue aufstellen)
+  - [ ] UI upgrades (mit Bootstrap)
+- [ ] Dev-Doc hin & wieder updaten (aber nicht so streng bzw. wichtig)
+- [ ] Cross-Testing:
+  - [ ] Jar wird aus Projekt gemacht, die ausführbar ist & gemeinsam mit Pflichtenheft an andere Gruppe geschickt (Projekttausch)
+  - [ ] Report machen & schicken (Woche vor Weihnachten)
+  - [ ] bis 20.12 alles fertig haben (alle Musskriterien)
+- [ ] bis nächste Woche: Main Branch funktionsfähig & evtl. Tests einbauen, aber ist uns überlassen, welches Tempo wir einnehmen (nur Tests sind muss)
+- [ ] bis zum 16.12 alle Hauptfunktionalitäten fertig
