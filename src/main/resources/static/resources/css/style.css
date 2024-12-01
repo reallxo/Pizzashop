@@ -276,10 +276,7 @@ table {
 
 .incoming-order-cell {
   border-top: black;
-}
-{
   border-collapse: collapse;
-  width: 70%;
   margin-left:160px;
 }
 th {

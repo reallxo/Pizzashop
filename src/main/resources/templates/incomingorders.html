@@ -19,9 +19,17 @@
             <td class="incoming-order-cell" th:text="${order.index + 1}">
             </td>
             <td class="incoming-order-cell">
+                <form th:if="${orderMap.isEmpty()}">
+                    <input type="hidden" name="item" th:value="${order.index}"/>
+                    <button type="submit" th:text="#{orders.deliver}"></button>
+                </form>
                 <ul>
                     <li th:each="product : ${orderMap}">
-                        <p th:text="${product.key.productName}"></p>
+                      <p th:text="${product.key.productName}"></p>
+                            <form method="post" th:action="@{/process}">
+                                <input type="hidden" name="item" th:value="${product.key}"/>
+                                <button type="submit" th:text="#{orders.process}"></button>
+                            </form>
                         <p th:text="${product.value}"></p>
                     </li>
                 </ul>
