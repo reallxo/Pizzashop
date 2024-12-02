@@ -2,37 +2,32 @@
 
 Treffen am 27.11.2024
 
-Ort:      SE2/102
-Beginn:   13:00
-Ende:     13:20
+Ort:      online
+Beginn:   20:00
+Ende:     
 
-__Schriftführer:__ Sergey Kreis
+__Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-03.12.2024, 19 Uhr, online
+04.12.2024, 13 Uhr, SE2/102
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
-- Simon Minch (Kunde)
 - Sergey Kreis (Scrum Master)
 - Clemens Böse
 - Khanh Nam Ha
 - Louis Jörg Großholz
+- Marius Tranitz
 - Max Schlesinger
 - Maximilian Bär
 - Oliver Fritz
 
 == Bemerkungen
-- Main-Branch auf Prototyp bringen
-- Test Coverage soll angefangen werden
-- Issues anschauen und angehen
-- Java-Docs (Tooltips im Code) für alle Klassen und die meisten Methoden (nicht Getter/Setter)
-- Funktionen, welche diese Woche angeguckt werden sollen: Bestellungen abschließen statt nur bezahlen, promotete User sollen nicht nochmal promotet werden können, Garnitur-Funktion (dafür Issue aufstellen), UI-Upgrades (mit Bootstrap)
-- Developer Documentation soll hin und wieder geupdated werden
-- Cross-Testing: JAR aus dem Projekt erstellen und gemeinsam mit Pflichtenheft an andere Gruppe schicken (Projektaustausch), Report machen und schicken (vor Weihnachten), bis 20.12. alle Nusskriterien fertigstellen
-- bis nächste Woche Main Branch funktionsfähig und eventuell Tests einbauen
-- bis zum 16.12. alle Hauptfunktionalitäten fertigstellen
+- Absprache zum weiteren Vorgehen mit den Branches
+-	Erstellen von Issues und Absprache wie wir mit diesen zukünftig umgehen
+- Login-Name soll eventuell durch E-Mail-Adresse ersetzt werden
+- Unit-Tests sollen stattfinden
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -47,7 +42,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Präsentation wurde Dienstag vorgestellt, jetzt wollen wir uns um die oben gelisteten Probleme kümmern.
+Aufgaben für die nächsten Tage sind geplant.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -56,5 +51,11 @@ Präsentation wurde Dienstag vorgestellt, jetzt wollen wir uns um die oben gelis
 [option="headers"]
 |===
 |Issue |Titel |Beschreibung |Verantwortlicher |Status
-|-     |-     |-            |-                |-
+|#25     |Create coherent GUI      |GUI isn't coherent            |Louis                |Planned
+|#26     |Make it possible to complete orders     |Orders can't get finished right now, they are only 'paid' but not delivered etc.          |Maximilian und Max                |Planned
+|#27     |Borrow set and calculate caution      |Add possibility to rent 'Essgarnitur' for 15€           |Oliver, Clemens und Maximilian                |Planned
+|#29     |Useraccount Data Rework      |Multiple changes for the account settings, details on the issue page           |Sergey und Marius                |Planned
+|#30     |Improve user management     |Multiple changes for the user management settings, details on the issue page           |Oliver               |Planned
+|#31     |Improve oven functionality     |Multiple changes for the oven functionality, details on the issue page           |Oliver                |Planned
+|#32     |Attach Image to DisplayItem     |Add a link between DisplayItems and pictures and Change UI accordingly       |Oliver                |Planned
 |===
