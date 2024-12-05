@@ -1,9 +1,13 @@
 package kickstart.ovens;
 
+import org.salespointframework.catalog.Product;
+
 public class Oven {
 	private int id;
 	private int remainingTime;
 	private Status status;
+	private int numberOrder;
+
 
 	public Oven(int id) {
 		this.id = id;

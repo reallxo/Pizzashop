@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html(title=#{incomingorders.title})}">
+<head>
+</head>
+<body>
+<section layout:fragment="content">
+    <h1 th:text="#{incomingorders.title}"></h1>
+    <table class="incoming-order-table">
+        <thead>
+        <tr>
+            <th class="incoming-order-cell" th:text="#{orders.number}">Datum</th>
+            <th class="incoming-order-cell" th:text="#{orders.products}">Name</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order, orderNumber : ${processedOrders} ">
+            <td class="incoming-order-cell" th:text="${orderNumber.index + 1}">
+            </td>
+            <td class="incoming-order-cell">
+                <ul>
+                    <li th:each="product : ${order}">
+                      <p th:text="${product.key.productName}"></p>
+                      <p th:text="${product.value}"></p>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

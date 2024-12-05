@@ -22,7 +22,10 @@ public class OvenManager {
 	}
 
 	public void freeOven(int id) {
-		ovens.get(id).free();
+		Oven oven = ovens.get(id);
+		if (oven.getStatus() == Oven.Status.FINISHED) {
+			ovens.get(id).free();
+		}
 	}
 
 	public Map<Integer, Oven> getOvens() {
