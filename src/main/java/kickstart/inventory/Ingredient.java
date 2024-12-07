@@ -45,9 +45,11 @@ public class Ingredient extends CatalogItem {
 		return getName();
 	}
 
-	// Staging
+	/**
+	 * This should never be called... for now!
+	 */
 	@Override
 	public Map<CatalogItem, Quantity> getIngredients() {
-		throw new NullPointerException("This should never be called.... for now.");
+		throw new NullPointerException("This should never be called... for now.");
 	}
 }

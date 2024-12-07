@@ -8,6 +8,8 @@ import org.salespointframework.quantity.Metric;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import com.mysema.commons.lang.Assert;
+
 import kickstart.inventory.Ingredient;
 
 @Component
@@ -17,16 +19,18 @@ public class CatalogInitializer implements DataInitializer {
     private final ProductCatalog catalog;
 
     CatalogInitializer(ProductCatalog catalog) {
+		Assert.notNull(catalog, "Catalog must not be null!");
         this.catalog = catalog;
     }
 
     @Override
     public void initialize() {
+		// Check if the catalog is empty or not
         if (catalog.findAll().iterator().hasNext()) {
 			return;
 		}
 
-		// Initialize Ingredients and save to catalog
+		// Initialize ingredients and save to them to the catalog
 		Ingredient salami = new Ingredient("Salami", Money.of(4, EURO), Metric.KILOGRAM);
 		salami.addCategory("pizzaIngredient");
 
@@ -56,8 +60,7 @@ public class CatalogInitializer implements DataInitializer {
 		catalog.save(fanta);
 
 
-
-		// Initialize DisplayItems and save to catalog
+		// Initialize DisplayItems and save them to catalog
 		DisplayItem pizzaSalami = new DisplayItem("Pizza Salami", Metric.UNIT);
 		pizzaSalami.addOrUpdateIngredient(catalog.findItemByName("Teig"), 1);
 		pizzaSalami.addOrUpdateIngredient(catalog.findItemByName("Käse"), 2);

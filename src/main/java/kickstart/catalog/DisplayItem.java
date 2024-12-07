@@ -51,7 +51,7 @@ public class DisplayItem extends CatalogItem {
      * The price is calculated automatically through the saved Ingredients and
      * their amounts.
      * 
-     * @param name   must not be null or empty.
+     * @param name must not be null or empty.
      * @param metric must not be null.
      */
     public DisplayItem(String name, Metric metric) {
@@ -126,8 +126,8 @@ public class DisplayItem extends CatalogItem {
     /**
      * Returns the {@link Ingredient}s and their amounts saved in
      * this {@link DisplayItem} as an Hashmap. The amounts are returned
-     * as an {@link Metric} Object with the {@link Ingredient}s metric
-     * attatched.
+     * as an {@link Quantity} Object with the {@link Ingredient}s
+     * {@link Metric} attatched.
      */
     @Override
     public Map<CatalogItem, Quantity> getIngredients() {

@@ -65,9 +65,13 @@ public abstract class CatalogItem extends Product {
     /**
      * Prints the Ingredients of this {@link CatalogItem}.
      */
-    // maybe better to override toString()
     abstract public String printIngredients();
 
-    // Staging
+    /**
+     * Returns the {@link Ingredient}s and their amounts saved in
+     * this {@link CatalogItem} as an Hashmap. The amounts are returned
+     * as an {@link Quantity} Object with the {@link Ingredient}s
+     * {@link Metric} attatched.
+     */
     abstract public Map<CatalogItem, Quantity> getIngredients();
 }

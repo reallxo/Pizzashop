@@ -11,21 +11,21 @@ import org.junit.jupiter.api.Test;
 import org.salespointframework.quantity.Metric;
 import org.salespointframework.quantity.Quantity;
 
-import kickstart.catalog.CatalogItem;
 import kickstart.catalog.DisplayItem;
+import kickstart.inventory.Ingredient;
 
 public class CatalogUnitTests {
 
     private DisplayItem displayItem;
-    private CatalogItem ingredient1;
-    private CatalogItem ingredient2;
+    private Ingredient ingredient1;
+    private Ingredient ingredient2;
 
     @BeforeEach
     void setup() {
         displayItem = new DisplayItem("Test Meal", Metric.UNIT);
 
-        ingredient1 = mock(CatalogItem.class);
-        ingredient2 = mock(CatalogItem.class);
+        ingredient1 = mock(Ingredient.class);
+        ingredient2 = mock(Ingredient.class);
 
         when(ingredient1.getName()).thenReturn("Ingredient 1");
         when(ingredient2.getName()).thenReturn("Ingredient 2");
