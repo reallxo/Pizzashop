@@ -265,20 +265,36 @@ table {
   color: var(--base-clr);
 }
 
+/* Tabelle Styling */
 .incoming-order-table {
-  padding: 10px;
-  background: lightblue;
-  border: solid;
-  font-size: 15px;
-  align-items: center;
-  width: 50%;
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    text-align: left;
+    font-family: Arial, sans-serif;
 }
 
-.incoming-order-cell {
-  border-top: black;
-  border-collapse: collapse;
-  margin-left:160px;
+.incoming-order-table th, .incoming-order-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
 }
+
+.incoming-order-table th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
+
+.incoming-order-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.incoming-order-table tbody tr:hover {
+    background-color: #eef;
+}
+
+/* Styling für den Link "Öfen" */
+
+
 th {
   height: 50px;
   text-align: left;
@@ -369,5 +385,72 @@ tr:nth-child(even) {
   justify-content: center;
   align-items: center;
   translate: 35vw;
+}
+
+/* Vorübergehendes Ofen-Design*/
+#oven-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Styling für jeden einzelnen Ofen */
+.oven {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    width: 200px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+}
+
+/* Überschriften der Öfen */
+.oven h3 {
+    margin: 10px 0;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+/* Status Styling */
+.oven p {
+    margin: 5px 0;
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Besondere Statusfarben */
+.oven p.status-finished {
+    color: green;
+    font-weight: bold;
+}
+
+.oven p.status-occupied {
+    color: orange;
+    font-weight: bold;
+}
+
+.oven p.status-empty {
+    color: red;
+    font-weight: bold;
+}
+
+/* Button Styling */
+.oven form button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.oven form button:hover {
+    background-color: #0056b3;
 }
 

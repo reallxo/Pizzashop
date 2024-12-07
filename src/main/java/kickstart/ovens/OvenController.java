@@ -1,26 +1,18 @@
 package kickstart.ovens;
 
 
+import jakarta.servlet.http.HttpServletRequest;
 import kickstart.order.OrderService;
 import org.salespointframework.catalog.Catalog;
-import org.salespointframework.catalog.Product;
 import org.salespointframework.order.Order;
-import org.salespointframework.order.OrderLine;
 import org.salespointframework.order.OrderManagement;
-import org.salespointframework.order.OrderStatus;
-import org.salespointframework.quantity.Quantity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
-import java.util.ArrayDeque;
-import java.util.Iterator;
-import java.util.Queue;
 
 
 //To-Do: nur Mitarbeiter / BOSS darf die seite sehen
@@ -42,21 +34,35 @@ public class OvenController {
 
 	@GetMapping("/ovens")
 	public String ovens(Model model) {
-		model.addAttribute("ovens", ovenManager.getOvens().values());
+		model.addAttribute("ovens", ovenManager.getOvens());
 		return "ovens";
 	}
 
 	@PostMapping("/ovens/occupy")
 	public String occupyOven(@RequestParam("id") int id) {
-		if(ovenManager.occupyOven(id) && orderService.isNextPizza()){
-			orderService.bakeNextPizza();
+		OrderLineEntity orderLine = orderService.getNextPizza();
+		if(ovenManager.isOvenAvailable(id) && orderLine != null){
+			ovenManager.occupyOven(id, orderLine);
+			orderService.checkForEmptiness(orderLine);
 		}
 		return "redirect:/ovens";
 	}
 
+	@PostMapping("/ovens/process")
+	public String bakeNextPizza(HttpServletRequest request) {
+		String pizzaId = (String) request.getAttribute("pizzaId");
+		OrderLineEntity orderLine = orderService.findOrderLine(pizzaId);
+		if(ovenManager.isOvenAvailable() && orderLine != null){
+			ovenManager.occupyOven(orderLine);
+			orderService.checkForEmptiness(orderLine);
+		}
+		return "redirect:/incoming_orders";
+	}
+
 	@PostMapping("/ovens/free")
 	public String freeOven(@RequestParam("id") int id) {
-		ovenManager.freeOven(id);
+		OrderLineEntity orderLine = ovenManager.freeOven(id);
+		orderService.addToReadyOrderLines(orderLine);
 		return "redirect:/ovens";
 	}
 

@@ -30,7 +30,7 @@ public class ManagementController {
 	@GetMapping("/management")
 	public String management(Model model) {
 		model.addAttribute("customers", customerManagement.findAll());
-		model.addAttribute("ovens", ovenManager.getOvens().values());
+		model.addAttribute("ovens", ovenManager.getOvens());
 		return "management";
 	}
 

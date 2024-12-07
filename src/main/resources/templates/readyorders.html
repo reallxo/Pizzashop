@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout.html(title=#{incomingorders.title})}">
+      layout:decorate="~{layout.html(title=#{readyorders.title})}">
 <head>
 </head>
 <body>
 <section layout:fragment="content">
-    <h1 th:text="#{incomingorders.title}"></h1>
+    <h1 th:text="#{readyorders.title}"></h1>
     <table class="incoming-order-table">
         <thead>
         <tr>
@@ -15,7 +15,7 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="order, orderNumber : ${processedOrders} ">
+        <tr th:each="order, orderNumber : ${readyOrders} ">
             <td class="incoming-order-cell" th:text="${orderNumber.index + 1}">
             </td>
             <td class="incoming-order-cell">

@@ -1,10 +1,10 @@
 package kickstart.order;
 
+import jakarta.servlet.http.HttpServletRequest;
 import kickstart.customer.Customer;
 import kickstart.customer.CustomerManagement;
 import kickstart.ovens.OrderLineEntity;
 import org.salespointframework.catalog.Catalog;
-import org.salespointframework.catalog.Product;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.order.OrderStatus;
@@ -21,13 +21,11 @@ import java.util.*;
 public class OrderController {
 
 	private final OrderManagement<Order> orderManagement;
-	private final Catalog catalog;
 	private final CustomerManagement customerManagement;
 	private final OrderService orderService;
 
-	public OrderController(OrderManagement<Order> orderManagement, Catalog catalog, CustomerManagement customerManagement, OrderService orderService) {
+	public OrderController(OrderManagement<Order> orderManagement, CustomerManagement customerManagement, OrderService orderService) {
 		this.orderManagement = orderManagement;
-		this.catalog = catalog;
 		this.customerManagement = customerManagement;
 		this.orderService = orderService;
 	}
@@ -41,17 +39,21 @@ public class OrderController {
 	}
 
 	@PostMapping("/process")
-	public String processOrderLine(@RequestParam String item) {
-		orderService.processOrderLine(item);
+	public String processOrderLine(@RequestParam String item, HttpServletRequest request) {
+		if(orderService.processOrderLine(item)) {
+			request.setAttribute("pizzaId", item);
+			return "forward:/ovens/process";
+		}
 		System.out.println(item);
 		return "redirect:/incoming_orders";
 	}
 
 	@GetMapping("/ready_orders")
-	public String processedOrders(Model model) {
-		ArrayList<HashMap<OrderLineEntity, Integer>> processedOrders = orderService.getReadyOrderLines();
-		System.out.println(processedOrders);
-		model.addAttribute("processedOrders", processedOrders);
+	public String readyOrders(Model model) {
+		ArrayList<HashMap<OrderLineEntity, Integer>> readyOrders = orderService.getReadyOrderLines();
+		ArrayList<ArrayList<OrderLineEntity>> incomingOrders = orderService.getIncomingOrderLines();
+
+		model.addAttribute("readyOrders", readyOrders);
 		return "readyorders";
 	}
 
@@ -68,9 +70,6 @@ public class OrderController {
 					// System.out.println(customer.getUserAccount().getUsername());
 					customers.put(customer, order);
 				}
-				var iD = order.getOrderLines().stream().findFirst().get().getProductIdentifier();
-				Product product = (Product) catalog.findById(iD).get();
-				// System.out.println(product);
 			});
 		});
 		model.addAttribute("test", customers);

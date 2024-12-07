@@ -1,12 +1,13 @@
 package kickstart.ovens;
 
 import org.salespointframework.catalog.Product;
+import org.salespointframework.order.OrderLine;
 
 public class Oven {
 	private int id;
 	private int remainingTime;
 	private Status status;
-	private int numberOrder;
+	private OrderLineEntity orderLine;
 
 
 	public Oven(int id) {
@@ -15,8 +16,11 @@ public class Oven {
 		this.remainingTime = 0;
 	}
 
-	public enum Status {
-		EMPTY, OCCUPIED, FINISHED
+	public String getProductName() {
+		if(orderLine == null) {
+			return "";
+		}
+		return this.orderLine.getProductName();
 	}
 
 	public int getId() {
@@ -31,8 +35,13 @@ public class Oven {
 		return status;
 	}
 
-	public boolean occupy() {
+	public boolean isEmpty() {
+		return status == Status.EMPTY;
+	}
+
+	public boolean occupy(OrderLineEntity orderLine) {
 		if (status == Status.EMPTY) {
+			this.orderLine = orderLine;
 			remainingTime = 10;
 			status = Status.OCCUPIED;
 			return true;
@@ -40,8 +49,9 @@ public class Oven {
 		return false;
 	}
 
-	public void free() {
+	public OrderLineEntity free() {
 		status = Status.EMPTY;
+		return this.orderLine;
 	}
 
 	public void decreaseRemainingTime() {

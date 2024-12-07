@@ -31,6 +31,7 @@ public class OrderLineEntity {
 
 	public boolean decrementQuantity() {
 		quantity--;
+		System.out.println("Quantity is now: " + quantity);
 		return quantity == 0;
 	}
 

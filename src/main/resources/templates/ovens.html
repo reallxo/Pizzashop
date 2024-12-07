@@ -7,20 +7,31 @@
 <body>
     <section layout:fragment="content">
         <h1>Ofen Übersicht</h1>
-        <div th:each="oven : ${ovens}">
-            <h3>Ofen [[${oven.id}]]</h3>
-            <p>Status: [[${oven.status}]]</p>
-            <p th:if="${oven.remainingTime > 0}">Noch [[${oven.remainingTime}]] Sekunden</p>
-
-            <form th:action="@{/ovens/occupy}" method="post">
-                <input type="hidden" name="id" th:value="${oven.id}" />
-                <button type="submit">Belegen</button>
-            </form>
-
-            <form th:action="@{/ovens/free}" method="post">
-                <input type="hidden" name="id" th:value="${oven.id}" />
-                <button type="submit">Freigeben</button>
-            </form>
+        <div id="oven-container">
+          <div class="oven" th:each="oven : ${ovens}">
+            <h3 th:text="${oven.id}">Ofen </h3>
+            <p th:text="${oven.status}"
+            th:classappend="'status-' + ${oven.status.toString().toLowerCase()}">
+            </p>
+            <div th:switch="${oven.status}">
+              <div th:case="${T(kickstart.ovens.Status).OCCUPIED}">
+                <p th:if="${oven.remainingTime > 0}">Noch [[${oven.remainingTime}]] Sekunden</p>
+                <p th:text="${oven.productName}"></p>
+              </div>
+              <div th:case="${T(kickstart.ovens.Status).EMPTY}">
+                <form th:action="@{/ovens/occupy}" method="post">
+                  <input type="hidden" name="id" th:value="${oven.id}" />
+                  <button type="submit">Belegen</button>
+                </form>
+              </div>
+              <div th:case="${T(kickstart.ovens.Status).FINISHED}">
+                <form th:action="@{/ovens/free}" method="post">
+                  <input type="hidden" name="id" th:value="${oven.id}" />
+                  <button type="submit">Freigeben</button>
+                </form>
+              </div>
+            </div>
+          </div>
         </div>
     </section>
 </body>
