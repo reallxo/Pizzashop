@@ -14,7 +14,7 @@ import org.salespointframework.quantity.Quantity;
 import kickstart.catalog.CatalogItem;
 import kickstart.catalog.DisplayItem;
 
-class DisplayItemTest {
+public class CatalogUnitTests {
 
     private DisplayItem displayItem;
     private CatalogItem ingredient1;
