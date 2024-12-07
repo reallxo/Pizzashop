@@ -11,6 +11,7 @@ import javax.money.MonetaryAmount;
 import org.javamoney.moneta.function.MonetaryFunctions;
 import org.salespointframework.quantity.Metric;
 import org.salespointframework.quantity.Quantity;
+import org.springframework.util.Assert;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -36,29 +37,55 @@ public class DisplayItem extends CatalogItem {
     @JoinTable(name = "display_item_catalog_items", joinColumns = @JoinColumn(name = "display_item_id"), inverseJoinColumns = @JoinColumn(name = "catalog_item_id"))
     private List<CatalogItem> ingredients = new LinkedList<>();
 
+    /**
+     * This stores the amounts of the {@link Ingredient}s saved in this 
+     * {@link DisplayItem}.
+     */
     private List<Integer> ingredientAmounts = new LinkedList<>();
 
     public DisplayItem() {
     }
 
+    /**
+     * Creates a new {@link DisplayItem} with the given nameand {@link Metric}.
+     * The price is calculated automatically through the saved Ingredients and
+     * their amounts.
+     * 
+     * @param name   must not be null or empty.
+     * @param metric must not be null.
+     */
     public DisplayItem(String name, Metric metric) {
         super(name, ZERO_EURO, metric);
         addCategory("displayItem");
     }
 
+    /**
+     * Adds a new {@link Ingredient} with the given amount or updates an
+     * existing one. Negative amounts decrement an {@link DisplayItems}s
+     * amount.
+     * 
+     * @param ingredient must be an {@link Ingredient} and not be null!
+     * @param amount must not be null!
+     */
     public void addOrUpdateIngredient(CatalogItem ingredient, Integer amount) {
-        if(ingredients.contains(ingredient)) {
+        Assert.notNull(ingredient, "Ingredient must not be null!");
+        Assert.notNull(amount, "Amount must not be null!");
+        if (!(ingredient instanceof Ingredient)) {
+            throw new IllegalArgumentException("Only Ingredients can be added to DisplayItmes... for now!");
+        }
+
+        if (ingredients.contains(ingredient)) {
             Integer itemIndex = ingredients.indexOf(ingredient);
             Integer itemQuantity = ingredientAmounts.get(itemIndex);
 
-            if(itemQuantity + amount > 0) {
+            if (itemQuantity + amount > 0) {
                 ingredientAmounts.set(itemIndex, itemQuantity + amount);
             } else {
                 ingredients.remove(ingredient);
                 ingredientAmounts.remove(itemIndex.intValue());
             }
         } else {
-            if(amount > 0) {
+            if (amount > 0) {
                 ingredients.add(ingredient);
                 ingredientAmounts.add(amount);
             }
@@ -77,9 +104,13 @@ public class DisplayItem extends CatalogItem {
         return sum;
     }
 
+    /**
+     * Qualitatively prints the {@link Ingredient}s saved in this 
+     * {@link DisplayItem}.
+     */
     @Override
     public String printIngredients() {
-        if(ingredients.size() < 1) {
+        if (ingredients.size() < 1) {
             return "";
         }
 
@@ -92,7 +123,12 @@ public class DisplayItem extends CatalogItem {
         return strBuilder.toString();
     }
 
-    // Staging
+    /**
+     * Returns the {@link Ingredient}s and their amounts saved in
+     * this {@link DisplayItem} as an Hashmap. The amounts are returned
+     * as an {@link Metric} Object with the {@link Ingredient}s metric
+     * attatched.
+     */
     @Override
     public Map<CatalogItem, Quantity> getIngredients() {
         Map<CatalogItem, Quantity> mergedIngredients = new HashMap<CatalogItem, Quantity>();
@@ -100,20 +136,31 @@ public class DisplayItem extends CatalogItem {
         for (int i = 0; i < ingredients.size(); i++) {
             CatalogItem item = ingredients.get(i);
             Integer amount = ingredientAmounts.get(i);
-            // 🍌WARE !!!! - This only works if an DisplayItem solely consists of
-            // Ingredients
             mergedIngredients.put(item, Quantity.of(amount, item.getMetric()));
         }
 
         return mergedIngredients;
     }
 
+    /**
+     * Returnes the amount of a given {@link Ingredient} as an {@link Integer}.
+     * If the {@link Ingredient} is not saved in this {@link DisplayItem}, 0 is
+     * returned.
+     * 
+     * @param ingredient must be an {@link Ingredient} and not be null!
+     */
     public Integer getIngredientQuantity(CatalogItem ingredient) {
-        if(ingredients.contains(ingredient)) {
+        Assert.notNull(ingredient, "Ingredient must not be null!");
+        if (!(ingredient instanceof Ingredient)) {
+            throw new IllegalArgumentException("Only Ingredients are saved in DisplayItems... for now!");
+        }
+
+        if (ingredients.contains(ingredient)) {
             Integer itemIndex = ingredients.indexOf(ingredient);
             return ingredientAmounts.get(itemIndex);
         }
+
         return 0;
     }
-    
+
 }
