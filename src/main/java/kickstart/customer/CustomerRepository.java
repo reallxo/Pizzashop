@@ -7,13 +7,15 @@ import org.springframework.data.util.Streamable;
 
 /**
  * Repository interface for managing {@link Customer} entities.
- * The {@link CustomerRepository} provides CRUD operations and additional query methods for interacting with the {@link Customer} data in the database.
+ * The {@link CustomerRepository} provides CRUD operations and additional query
+ * methods for interacting with the {@link Customer} data in the database.
  */
 interface CustomerRepository extends CrudRepository<Customer, CustomerIdentifier> {
 
 	/**
-	 * Retrieves all {@link Customer} entities as a {@link org.springframework.data.util.Streamable}.
+	 * Retrieves all {@link Customer} entities as a
+	 * {@link org.springframework.data.util.Streamable}.
 	 */
-    @Override
-    Streamable<Customer> findAll();
+	@Override
+	Streamable<Customer> findAll();
 }

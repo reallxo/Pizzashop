@@ -3,15 +3,16 @@ package kickstart.customer;
 import java.util.List;
 
 import org.salespointframework.core.DataInitializer;
-import org.salespointframework.useraccount.UserAccountManagement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
-import kickstart.customer.Customer.CustomerIdentifier;
-
+/**
+ * Responsible for providing test data for the web application by initializing a
+ * few accounts.
+ */
 @Component
 @Order(10)
 class CustomerDataInitializer implements DataInitializer {
@@ -20,8 +21,12 @@ class CustomerDataInitializer implements DataInitializer {
 
 	private final CustomerManagement customerManagement;
 
+	/**
+	 * instantiates the {@link CustomerDataInitializer}
+	 * 
+	 * @param customerManagement must not be null.
+	 */
 	CustomerDataInitializer(CustomerManagement customerManagement) {
-
 		Assert.notNull(customerManagement, "CustomerRepository must not be null!");
 
 		this.customerManagement = customerManagement;
@@ -35,15 +40,22 @@ class CustomerDataInitializer implements DataInitializer {
 		var password = "123";
 
 		List.of(
-				new RegistrationForm("max", "01729190123", "Max-Mustermann-Straße 84", password, password),
-				new RegistrationForm("tim", "01927452991", "Tim-Test-Straße 23", password, password))
+				new RegistrationForm("max", "mustermann", "max@gmail.com", "01729190123", "Max-Mustermann-Straße 84",
+						password,
+						password),
+				new RegistrationForm("tim", "testo", "tim@gmail.com", "01927452991", "Tim-Test-Straße 23", password,
+						password))
 				.forEach(customerManagement::createCustomer);
 
 		// Boss erstellen
 		customerManagement
-				.createBoss(new RegistrationForm("boss", "0172-BOSS", "Bossmann-Straße 69", password, password));
+				.createBoss(
+						new RegistrationForm("boss", "bossi", "boss@gmail.com", "0172-BOSS", "Bossmann-Straße 69",
+								password, password));
 		// Staff erstellen
 		customerManagement
-				.createStaff(new RegistrationForm("staff", "0172-STAFF", "Staff-Straße 69", password, password));
+				.createStaff(
+						new RegistrationForm("staff", "staffman", "staff@gmail.com", "0172-STAFF", "Staff-Straße 69",
+								password, password));
 	}
 }

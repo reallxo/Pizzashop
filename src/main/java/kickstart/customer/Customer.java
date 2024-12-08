@@ -18,7 +18,8 @@ import java.util.UUID;
 
 /**
  * This class describes a customer within the web application.
- * This class encapsulates the essential information about a customer, including personal details such as first name, last name, email, address & phone.
+ * This class encapsulates the essential information about a customer, including
+ * personal details such as first name, last name, email, address & phone.
  */
 @Entity
 public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier> {
@@ -41,9 +42,10 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 
 	/**
 	 * Used to create an instance of {@link Customer}
+	 * 
 	 * @param userAccount must not be null.
-	 * @param address must not be null.
-	 * @param phone must not be null.
+	 * @param address     must not be null.
+	 * @param phone       must not be null.
 	 */
 	public Customer(UserAccount userAccount, String address, String phone) {
 		Assert.notNull(userAccount, "userAccount must not be null");
@@ -65,6 +67,7 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 
 	/**
 	 * Sets the ID of this {@link Customer}.
+	 * 
 	 * @param id must not be null.
 	 */
 	public void setId(CustomerIdentifier id) {
@@ -81,6 +84,7 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 
 	/**
 	 * Sets the address of this {@link Customer}.
+	 * 
 	 * @param address must not be null.
 	 */
 	public void setAddress(String address) {
@@ -97,6 +101,7 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 
 	/**
 	 * Sets the phone of this {@link Customer}.
+	 * 
 	 * @param phone must not be null.
 	 */
 	public void setPhone(String phone) {

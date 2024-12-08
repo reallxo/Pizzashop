@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html
   xmlns:th="http://www.thymeleaf.org"
   xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
@@ -13,102 +13,141 @@
       href="../static/resources/css/login.css"
       type="text/css"
     />
-    <script
-      th:src="@{../resources/js/login.js}"
-    ></script>
-
+    <script th:src="@{../resources/js/login.js}"></script>
   </head>
   <body>
     <section layout:fragment="content">
       <div class="login-wrapper">
         <h1>Register</h1>
-      <form
-        class="ui form"
-        role="form"
-        th:action="@{/register}"
-        method="post"
-        th:object="${registrationForm}"
-      >
-        <!-- Name -->
-        <div class="login-group">
-          <input
-            type="text"
-            required="required"
-            id="name"
-            name="name"
-            th:field="*{name}"
-            placeholder="Name"
-          />
-          <i class='bx bx-user'></i>
-          <br />
-          <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
-        </div>
+        <form
+          class="ui form"
+          role="form"
+          th:action="@{/register}"
+          method="post"
+          th:object="${registrationForm}"
+        >
+          <!-- First Name -->
+          <div class="login-group">
+            <input
+              type="text"
+              required="required"
+              id="name"
+              name="name"
+              th:field="*{name}"
+              placeholder="Name (NOT FROM MESSAGE.PROPERTIES)"
+            />
+            <i class="bx bx-user"></i>
+            <br />
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+          </div>
 
-        <div class="login-group">
-          <input
-            type="number"
-            required="required"
-            id="phone"
-            name="phone"
-            th:field="*{phone}"
-            placeholder="Phonenumber"
-          />
-          <i class='bx bx-phone' ></i>
-          <br />
-          <div th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
-        </div>
+          <!-- Last Name -->
+          <div class="login-group">
+            <input
+              type="text"
+              required="required"
+              id="lastName"
+              name="lastName"
+              th:field="*{lastName}"
+              placeholder="Last Name (NOT FROM MESSAGE.PROPERTIES)"
+            />
+            <i class="bx bx-user"></i>
+            <br />
+            <div
+              th:if="${#fields.hasErrors('lastName')}"
+              th:errors="*{lastName}"
+            ></div>
+          </div>
 
-        <div class="login-group">
-          <input
-            type="text"
-            required="required"
-            id="address"
-            name="address"
-            th:field="*{address}"
-            placeholder="Address"
-          />
-          <i class='bx bx-location-plus' ></i>
-          <br />
-        </div>
-        <!-- Password Field -->
-        <div class="login-group">
-          <input
-            type="password"
-            required="required"
-            id="password"
-            name="password"
-            th:field="*{password}"
-            placeholder="Password"
-          />
-          <i class='bx bx-lock-alt' ></i>
-          <br />
-          <div
-            th:if="${#fields.hasErrors('password')}"
-            th:errors="*{password}"
-          ></div>
-        </div>
+          <!-- Mail -->
+          <div class="login-group">
+            <input
+              type="email"
+              required="required"
+              id="mail"
+              name="mail"
+              th:field="*{mail}"
+              placeholder="Mail (NOT FROM MESSAGE.PROPERTIES)"
+            />
+            <i class="bx bx-user"></i>
+            <br />
+            <div th:if="${#fields.hasErrors('mail')}" th:errors="*{mail}"></div>
+          </div>
 
-        <div class="login-group">
-          <input
-            type="password"
-            required="required"
-            id="confirm_password"
-            name="confirm_password"
-            th:field="*{confirm_password}"
-            placeholder="Confirm Password"
-          />
-          <i class='bx bx-lock-alt' ></i>
-          <br />
-          <div
-            th:if="${#fields.hasErrors('confirm_password')}"
-            th:errors="*{confirm_password}"
-          ></div>
-        </div>
+          <!-- Phone Number -->
+          <div class="login-group">
+            <input
+              type="number"
+              required="required"
+              id="phone"
+              name="phone"
+              th:field="*{phone}"
+              placeholder="Phone Number (NOT FROM MESSAGE.PROPERTIES)"
+            />
+            <i class="bx bx-phone"></i>
+            <br />
+            <div
+              th:if="${#fields.hasErrors('phone')}"
+              th:errors="*{phone}"
+            ></div>
+          </div>
 
-        <button type="submit" th:text="#{register.register}" class="ui-button">
-          Register
-        </button>
-      </form>
+          <div class="login-group">
+            <input
+              type="text"
+              required="required"
+              id="address"
+              name="address"
+              th:field="*{address}"
+              placeholder="Address (NOT FROM MESSAGE.PROPERTIES)"
+            />
+            <i class="bx bx-location-plus"></i>
+            <br />
+          </div>
+
+          <!-- Password Field -->
+          <div class="login-group">
+            <input
+              type="password"
+              required="required"
+              id="password"
+              name="password"
+              th:field="*{password}"
+              placeholder="Password (NOT FROM MESSAGE.PROPERTIES)"
+            />
+            <i class="bx bx-lock-alt"></i>
+            <br />
+            <div
+              th:if="${#fields.hasErrors('password')}"
+              th:errors="*{password}"
+            ></div>
+          </div>
+
+          <div class="login-group">
+            <input
+              type="password"
+              required="required"
+              id="confirm_password"
+              name="confirm_password"
+              th:field="*{confirm_password}"
+              placeholder="Confirm Password (NOT FROM MESSAGE.PROPERTIES)"
+            />
+            <i class="bx bx-lock-alt"></i>
+            <br />
+            <div
+              th:if="${#fields.hasErrors('confirm_password')}"
+              th:errors="*{confirm_password}"
+            ></div>
+          </div>
+
+          <button
+            type="submit"
+            th:text="#{register.register}"
+            class="ui-button"
+          >
+            Register
+          </button>
+        </form>
       </div>
     </section>
   </body>
