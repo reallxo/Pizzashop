@@ -44,6 +44,7 @@ public class DisplayItem extends CatalogItem {
     private List<Integer> ingredientAmounts = new LinkedList<>();
 
     public DisplayItem() {
+        addCategory("displayItem");
     }
 
     /**

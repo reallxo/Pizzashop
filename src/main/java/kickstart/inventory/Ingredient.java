@@ -22,6 +22,7 @@ import kickstart.catalog.ProductCatalog;;
 @Entity
 public class Ingredient extends CatalogItem {
 	public Ingredient() {
+		addCategory("ingredient");
 	}
 
 	/**

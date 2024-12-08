@@ -14,7 +14,7 @@ import org.salespointframework.quantity.Quantity;
 import kickstart.catalog.DisplayItem;
 import kickstart.inventory.Ingredient;
 
-public class CatalogUnitTests {
+public class DisplayItemUnitTests {
 
     private DisplayItem displayItem;
     private Ingredient ingredient1;
@@ -39,7 +39,16 @@ public class CatalogUnitTests {
 
     @Test
     void DisplayItemConstructor() {
-        DisplayItem testDisplayItem = new DisplayItem("Test", Metric.UNIT);
+        // First test an empty constructor
+
+        DisplayItem testDisplayItem = new DisplayItem();
+        assertEquals(null, testDisplayItem.getName());
+        assertEquals(null, testDisplayItem.getMetric());
+        assertEquals(null, testDisplayItem.getPrice());
+        assertTrue(testDisplayItem.getCategories().get().anyMatch(category -> category.equals("displayItem")));
+
+        // Then test one with values
+        testDisplayItem = new DisplayItem("Test", Metric.UNIT);
         assertEquals("Test", testDisplayItem.getName());
         assertEquals(Metric.UNIT, testDisplayItem.getMetric());
         assertEquals(ZERO_EURO, testDisplayItem.getPrice());
