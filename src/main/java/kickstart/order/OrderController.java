@@ -3,8 +3,6 @@ package kickstart.order;
 import jakarta.servlet.http.HttpServletRequest;
 import kickstart.customer.Customer;
 import kickstart.customer.CustomerManagement;
-import kickstart.ovens.OrderLineEntity;
-import org.salespointframework.catalog.Catalog;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.order.OrderStatus;

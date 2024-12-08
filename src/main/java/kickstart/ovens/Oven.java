@@ -1,7 +1,6 @@
 package kickstart.ovens;
 
-import org.salespointframework.catalog.Product;
-import org.salespointframework.order.OrderLine;
+import kickstart.order.OrderLineEntity;
 
 public class Oven {
 	private int id;

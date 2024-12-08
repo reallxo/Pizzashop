@@ -1,27 +1,26 @@
 package kickstart.order;
 
-import kickstart.ovens.OrderLineEntity;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderLine;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 @Service
 public class OrderService {
 	ArrayList<ArrayList<OrderLineEntity>> incomingOrderLines = new ArrayList<>();
 	ArrayList<HashMap<OrderLineEntity, Integer>> readyOrderLines = new ArrayList<>();
+	private static int orderNumber = 0;
 
 	public OrderService() {}
 
 	public void addOrder(Order order) {
 		ArrayList<OrderLineEntity> curOrder = new ArrayList<>();
 		for(OrderLine orderLine : order.getOrderLines()) {
-			curOrder.add(new OrderLineEntity(orderLine, incomingOrderLines.size()));
+			curOrder.add(new OrderLineEntity(orderLine, orderNumber));
 		}
+		orderNumber++;
 		incomingOrderLines.add(curOrder);
 		System.out.println("OrderLines before baking: \n" + incomingOrderLines);
 	}

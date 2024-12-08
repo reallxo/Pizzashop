@@ -1,7 +1,6 @@
-package kickstart.ovens;
+package kickstart.order;
 
 import org.salespointframework.catalog.Product;
-import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderLine;
 
 import java.util.UUID;
