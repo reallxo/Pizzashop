@@ -11,10 +11,19 @@
   <body>
     <section layout:fragment="content">
       <h1 th:text="#{myaccount.title}">Account Details</h1>
-      <h4 th:text="#{myaccount.name}">Benutzername</h4>
-      <span th:text="${customer_name}"></span>
+
+      <h4 th:text="#{myaccount.firstname}">Vorname</h4>
+      <span th:text="${customer_firstname}"></span>
+
+      <h4 th:text="#{myaccount.lastname}">Vorname</h4>
+      <span th:text="${customer_lastname}"></span>
+
+      <h4 th:text="#{myaccount.mail}">EMail Adresse</h4>
+      <span th:text="${customer_mail}"></span>
+
       <h4 th:text="#{myaccount.address}">Adresse</h4>
       <span th:text="${customer_address}"></span>
+
       <h4 th:text="#{myaccount.phone}">Telefon</h4>
       <span th:text="${customer_phone}"></span>
     </section>

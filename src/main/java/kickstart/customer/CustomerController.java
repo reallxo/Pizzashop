@@ -12,11 +12,27 @@ import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
+/**
+ * Responsible for user interaction with the web application.
+ * 
+ * <h4>Key Responsibilities:</h4>
+ * <ul>
+ * <li>Processing customer registration requests & role checks.</li>
+ * <li>Validating and sanitizing input data.</li>
+ * <li>Returning error messages responses to the user.</li>
+ * </ul>
+ */
 @Controller
 class CustomerController {
 
 	private final CustomerManagement customerManagement;
 
+	/**
+	 * Creates a new instance of {@link CustomerController} with the specified
+	 * {@link CustomerManagement}
+	 * 
+	 * @param customerManagement must not be null.
+	 */
 	CustomerController(CustomerManagement customerManagement) {
 		Assert.notNull(customerManagement, "CustomerManagement must not be null!");
 		this.customerManagement = customerManagement;
@@ -27,6 +43,13 @@ class CustomerController {
 		return "register";
 	}
 
+	/**
+	 * Validates the matching password of the {@link RegistrationForm} and if its
+	 * mail address doesn't already exists.
+	 * 
+	 * If both tests pass, the {@link CustomerManagement} registers the new
+	 * Customer.
+	 */
 	@PostMapping("/register")
 	String registerNew(@Valid RegistrationForm form, Errors result) {
 
@@ -34,9 +57,9 @@ class CustomerController {
 			return "register";
 		}
 
-		// check if username is alrdy existing
-		if (customerManagement.usernameExists(form.getName())) {
-			result.rejectValue("name", null, "Name not available");
+		// check if mail is alrdy existing
+		if (customerManagement.userExists(form.getMail())) {
+			result.rejectValue("mail", "registration.mail.used", "Mail not available");
 			return "register";
 		}
 
@@ -50,34 +73,28 @@ class CustomerController {
 		return "redirect:/";
 	}
 
+	/**
+	 * Redirects user to "My Account" view that displays personal information (first
+	 * name, last
+	 * name, mail, address, phone) of the user
+	 * 
+	 */
 	@GetMapping("/account")
-	@PreAuthorize("hasRole('BOSS') || hasRole('CUSTOMER')")
+	@PreAuthorize("hasRole('BOSS') || hasRole('CUSTOMER') || hasRole('STAFF')")
 	String toAccount(Model model) {
 
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-		String name = auth.getName();
-		// find the user matching the name for address & phone
-		String address = customerManagement.findAll()
-				.filter(customer -> customer.getUserAccount().getUsername().equals(name)).iterator().next()
-				.getAddress();
-		String phone = customerManagement.findAll()
-				.filter(customer -> customer.getUserAccount().getUsername().equals(name)).iterator().next()
-				.getPhone();
+		String mail = auth.getName();
+		// find the user matching the mail
+		var customer = customerManagement.findAll()
+				.filter(_customer -> _customer.getUserAccount().getUsername().equals(mail)).iterator().next();
 
-		model.addAttribute("customer_name", name);
-		model.addAttribute("customer_address", address);
-		model.addAttribute("customer_phone", phone);
+		model.addAttribute("customer_firstname", customer.getUserAccount().getFirstname());
+		model.addAttribute("customer_lastname", customer.getUserAccount().getLastname());
+		model.addAttribute("customer_mail", customer.getUserAccount().getUsername());
+		model.addAttribute("customer_address", customer.getAddress());
+		model.addAttribute("customer_phone", customer.getPhone());
 
 		return "account";
 	}
-
-	/*
-	 * @GetMapping("/customers")
-	 * 
-	 * @PreAuthorize("hasRole('BOSS')")
-	 * String customers(Model model) {
-	 * model.addAttribute("customerList", customerManagement.findAll());
-	 * return "customers";
-	 * }
-	 */
 }

@@ -1,8 +1,8 @@
 package kickstart.customer;
 
 // Salespoint
+import com.mysema.commons.lang.Assert;
 import org.salespointframework.core.AbstractAggregateRoot;
-import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.jmolecules.ddd.types.Identifier;
 
@@ -16,6 +16,11 @@ import kickstart.catalog.DisplayItem;
 import java.io.Serializable;
 import java.util.UUID;
 
+/**
+ * This class describes a customer within the web application.
+ * This class encapsulates the essential information about a customer, including
+ * personal details such as first name, last name, email, address & phone.
+ */
 @Entity
 public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier> {
 
@@ -28,9 +33,6 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	@OneToOne
 	private DisplayItem customPizzaTemplate;
 
-	// @ManyToMany
-	// private Role role;
-
 	// Customer Attributes to register
 	private String address, phone;
 
@@ -38,49 +40,85 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	Customer() {
 	}
 
+	/**
+	 * Used to create an instance of {@link Customer}
+	 * 
+	 * @param userAccount must not be null.
+	 * @param address     must not be null.
+	 * @param phone       must not be null.
+	 */
 	public Customer(UserAccount userAccount, String address, String phone) {
+		Assert.notNull(userAccount, "userAccount must not be null");
+		Assert.notNull(address, "address must not be null");
+		Assert.notNull(phone, "phone must not be null");
+
 		this.userAccount = userAccount;
 		this.address = address;
 		this.phone = phone;
 	}
 
+	/**
+	 * Returns the ID of this {@link Customer}.
+	 */
 	@Override
 	public CustomerIdentifier getId() {
 		return id;
 	}
 
+	/**
+	 * Sets the ID of this {@link Customer}.
+	 * 
+	 * @param id must not be null.
+	 */
 	public void setId(CustomerIdentifier id) {
+		Assert.notNull(id, "ID must not be null!");
 		this.id = id;
 	}
 
+	/**
+	 * Returns the address of this {@link Customer}.
+	 */
 	public String getAddress() {
 		return address;
 	}
 
+	/**
+	 * Sets the address of this {@link Customer}.
+	 * 
+	 * @param address must not be null.
+	 */
 	public void setAddress(String address) {
+		Assert.notNull(address, "Address must not be null!");
 		this.address = address;
 	}
 
+	/**
+	 * Returns the phone of this {@link Customer}.
+	 */
 	public String getPhone() {
 		return phone;
 	}
 
+	/**
+	 * Sets the phone of this {@link Customer}.
+	 * 
+	 * @param phone must not be null.
+	 */
 	public void setPhone(String phone) {
+		Assert.notNull(phone, "Phone must not be null!");
 		this.phone = phone;
 	}
 
+	/**
+	 * Returns the userAccount of this {@link Customer}.
+	 */
 	public UserAccount getUserAccount() {
 		return userAccount;
 	}
 
-	/*
-	 * public void giveRole(Role role) {
-	 * if (!this.userAccount.hasRole(role)) {
-	 * this.userAccount.add(role);
-	 * }
-	 * }
+	/**
+	 * A unique identifier for a {@link Customer}.
 	 */
-
 	@Embeddable
 	public static final class CustomerIdentifier implements Identifier, Serializable {
 

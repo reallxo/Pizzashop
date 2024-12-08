@@ -10,6 +10,12 @@ import org.springframework.util.Assert;
 
 import kickstart.customer.Customer.CustomerIdentifier;
 
+/**
+ * Central unit responsible for managing all {@link Customer} by
+ * deleting, demoting, promoting, finding, creating, ... etc.
+ * them. Provides {@link CustomerController} with all necessary methods
+ * to handle interactions.
+ */
 @Service
 @Transactional
 public class CustomerManagement {
@@ -21,6 +27,13 @@ public class CustomerManagement {
     private final CustomerRepository customers;
     private final UserAccountManagement userAccounts;
 
+    /**
+     * Used to instantiate the {@link CustomerManagement} that manages all
+     * customers.
+     * 
+     * @param customers    must not be null.
+     * @param userAccounts must not be null.
+     */
     CustomerManagement(CustomerRepository customers, UserAccountManagement userAccounts) {
         Assert.notNull(customers, "CustomerRepository must not be null!");
         Assert.notNull(userAccounts, "UserAccountManagement must not be null!");
@@ -29,37 +42,88 @@ public class CustomerManagement {
         this.userAccounts = userAccounts;
     }
 
+    /**
+     * Creates an user account with the Customer Role & saves it to the
+     * {@link CustomerRepository}
+     * 
+     * @param form must not be null.
+     */
     public Customer createCustomer(RegistrationForm form) {
         Assert.notNull(form, "Registration form must not be null!");
 
+        // create userAccount : USERNAME = MAIL
         var password = UnencryptedPassword.of(form.getPassword());
-        var userAccount = userAccounts.create(form.getName(), password, CUSTOMER_ROLE);
+        var userAccount = userAccounts.create(form.getMail(), password, CUSTOMER_ROLE);
+
+        userAccount.setFirstname(form.getName());
+        userAccount.setLastname(form.getLastName());
+        userAccounts.save(userAccount);
 
         return customers.save(new Customer(userAccount, form.getAddress(), form.getPhone()));
     }
 
+    /**
+     * Creates an user account with the Boss + Customer Role &
+     * saves it to the
+     * {@link CustomerRepository}
+     * 
+     * @param form must not be null.
+     */
     public void createBoss(RegistrationForm form) {
+        Assert.notNull(form, "Registration form must not be null!");
+
+        // create userAccount : USERNAME = MAIL
         var password = UnencryptedPassword.of(form.getPassword());
-        var userAccount = userAccounts.create(form.getName(), password, CUSTOMER_ROLE, BOSS_ROLE);
+        var userAccount = userAccounts.create(form.getMail(), password, CUSTOMER_ROLE, BOSS_ROLE);
+        // set first & last name
+        userAccount.setFirstname(form.getName());
+        userAccount.setLastname(form.getLastName());
+        userAccounts.save(userAccount);
 
         customers.save(new Customer(userAccount, form.getAddress(), form.getPhone()));
     }
 
+    /**
+     * Creates an user account with the Staff + Customer Role &
+     * saves it to the
+     * {@link CustomerRepository}
+     * 
+     * @param form must not be null.
+     */
     public void createStaff(RegistrationForm form) {
+        Assert.notNull(form, "Registration form must not be null!");
+
+        // create userAccount : USERNAME = MAIL
         var password = UnencryptedPassword.of(form.getPassword());
-        var userAccount = userAccounts.create(form.getName(), password, CUSTOMER_ROLE, STAFF_ROLE);
+        var userAccount = userAccounts.create(form.getMail(), password, CUSTOMER_ROLE, STAFF_ROLE);
+        // set first & last name
+        userAccount.setFirstname(form.getName());
+        userAccount.setLastname(form.getLastName());
+        userAccounts.save(userAccount);
 
         customers.save(new Customer(userAccount, form.getAddress(), form.getPhone()));
     }
 
-    // check if name alrdy exists
-    public boolean usernameExists(String username) {
+    /**
+     * Checks if an user account with the given mail address already
+     * exists & returns true if so
+     * 
+     * @param username must not be null.
+     */
+    public boolean userExists(String username) {
+        Assert.notNull(username, "Username must not be null.");
         return userAccounts.findByUsername(username).isPresent();
     }
 
-    // promote Customer to Staff
-    // @Transactional
+    /**
+     * Promotes an user based on the given {@link CustomerIdentifier} to Staff
+     * if the user doesn't have the Staff-Role yet.
+     * 
+     * @param id must not be null.
+     */
     public void promoteToStaff(CustomerIdentifier id) {
+        Assert.notNull(id, "ID must not be null.");
+
         // check if user exists with id
         customers.findById(id).ifPresent(customer -> {
             // check if user is alrdy STAFF or not
@@ -73,8 +137,15 @@ public class CustomerManagement {
         });
     }
 
-    // demote Staff to Customer
+    /**
+     * Demotes an user based on the given {@link CustomerIdentifier} to Customer
+     * if the user has the staff role.
+     * 
+     * @param id must not be null.
+     */
     public void demoteToCustomer(CustomerIdentifier id) {
+        Assert.notNull(id, "ID must not be null.");
+
         // check if user exists with id
         customers.findById(id).ifPresent(customer -> {
             // check if user is alrdy STAFF or not
@@ -88,8 +159,14 @@ public class CustomerManagement {
         });
     }
 
-    // delete a user via CustomerID
+    /**
+     * Deletes an user based on the given {@link CustomerIdentifier}
+     * 
+     * @param id must not be null.
+     */
     public void deleteUser(CustomerIdentifier id) {
+        Assert.notNull(id, "ID must not be null.");
+
         customers.findById(id).ifPresent(customer -> {
             customers.deleteById(id);
             System.out.println("USER WURDE GELÖSCHT: " + customer.getUserAccount().getUsername());
@@ -98,6 +175,10 @@ public class CustomerManagement {
         });
     }
 
+    /**
+     * Retrieves all {@link Customer} entities as a
+     * {@link org.springframework.data.util.Streamable}.
+     */
     public Streamable<Customer> findAll() {
         return customers.findAll();
     }
