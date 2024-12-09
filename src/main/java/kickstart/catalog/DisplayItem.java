@@ -49,6 +49,9 @@ public class DisplayItem extends CatalogItem {
      */
     private @NotNull String imageURL;
 
+    // Staging
+    private MonetaryAmount bias = ZERO_EURO;
+
     public DisplayItem() {
         addCategory("displayItem");
     }
@@ -113,6 +116,7 @@ public class DisplayItem extends CatalogItem {
         for (int i = 0; i < ingredients.size(); i++) {
             ingredientPrices.add(ingredients.get(i).getPrice().multiply(ingredientAmounts.get(i)));
         }
+        ingredientPrices.add(bias);
 
         MonetaryAmount sum = ingredientPrices.stream().reduce(MonetaryFunctions::sum).orElse(ZERO_EURO);
         return sum;
@@ -196,4 +200,16 @@ public class DisplayItem extends CatalogItem {
         this.imageURL = imageURL;
     }
 
+    // Staging
+    public MonetaryAmount getBias() {
+        return bias;
+    }
+
+    // Staging
+    public void setBias(MonetaryAmount bias) {
+        Assert.notNull(bias, "Bias must not be empty!");
+        this.bias = bias;
+
+        setPrice(calculatePrice());
+    }
 }
