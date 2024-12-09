@@ -46,6 +46,7 @@ public class DisplayItemUnitTests {
         assertEquals(null, testDisplayItem.getMetric());
         assertEquals(null, testDisplayItem.getPrice());
         assertEquals(null, testDisplayItem.getImageURL());
+        assertEquals(ZERO_EURO, testDisplayItem.getBias());
         assertTrue(testDisplayItem.getCategories().get().anyMatch(category -> category.equals("displayItem")));
 
         // Then test one with values
@@ -54,6 +55,7 @@ public class DisplayItemUnitTests {
         assertEquals(Metric.UNIT, testDisplayItem.getMetric());
         assertEquals(ZERO_EURO, testDisplayItem.getPrice());
         assertEquals("/resources/assets/catalog/Cola.jpg", testDisplayItem.getImageURL());
+        assertEquals(ZERO_EURO, testDisplayItem.getBias());
         assertTrue(testDisplayItem.getCategories().get().anyMatch(category -> category.equals("displayItem")));
     }
 
@@ -198,6 +200,18 @@ public class DisplayItemUnitTests {
         // Finally set an legit value and see if it returns successfully
         displayItem.setImageURL("TEST");
         assertEquals("TEST", displayItem.getImageURL());
+    }
+
+    @Test
+    void setBias() {
+        // First try to add bias of null
+        assertThrows(IllegalArgumentException.class, () -> {
+            displayItem.setBias(null);
+        });
+
+        // Then try to add an legit bias
+        displayItem.setBias(Money.of(10, EURO));
+        assertEquals(Money.of(10, EURO), displayItem.getBias());
     }
 
 }
