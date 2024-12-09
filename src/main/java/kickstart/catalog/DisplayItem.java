@@ -191,7 +191,7 @@ public class DisplayItem extends CatalogItem {
      */
     public void setImageURL(String imageURL) {
         Assert.notNull(imageURL, "ImageURL must not be null!");
-        Assert.isTrue(imageURL.equals(""), "ImageURL must not be empty!");
+        Assert.isTrue(!imageURL.equals(""), "ImageURL must not be empty!");
 
         this.imageURL = imageURL;
     }

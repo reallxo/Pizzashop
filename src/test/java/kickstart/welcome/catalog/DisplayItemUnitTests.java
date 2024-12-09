@@ -45,6 +45,7 @@ public class DisplayItemUnitTests {
         assertEquals(null, testDisplayItem.getName());
         assertEquals(null, testDisplayItem.getMetric());
         assertEquals(null, testDisplayItem.getPrice());
+        assertEquals(null, testDisplayItem.getImageURL());
         assertTrue(testDisplayItem.getCategories().get().anyMatch(category -> category.equals("displayItem")));
 
         // Then test one with values
@@ -52,11 +53,18 @@ public class DisplayItemUnitTests {
         assertEquals("Test", testDisplayItem.getName());
         assertEquals(Metric.UNIT, testDisplayItem.getMetric());
         assertEquals(ZERO_EURO, testDisplayItem.getPrice());
+        assertEquals("/resources/assets/catalog/Cola.jpg", testDisplayItem.getImageURL());
         assertTrue(testDisplayItem.getCategories().get().anyMatch(category -> category.equals("displayItem")));
     }
 
     @Test
     void addOrUpdateIngredient() {
+        // Test if method throws if argument is not instanceof Ingredient
+        DisplayItem illegalArg = new DisplayItem();
+        assertThrows(IllegalArgumentException.class, () -> {
+            displayItem.addOrUpdateIngredient(illegalArg, 1);
+        });
+
         // Test if simply adding an ingredient works
         displayItem.addOrUpdateIngredient(ingredient1, 2);
         assertTrue(displayItem.getIngredients().containsKey(ingredient1));
@@ -153,6 +161,12 @@ public class DisplayItemUnitTests {
 
     @Test
     void getIngredientQunatity() {
+        // Test if method throws if argument is not instanceof Ingredient
+        DisplayItem illegalArg = new DisplayItem();
+        assertThrows(IllegalArgumentException.class, () -> {
+            displayItem.getIngredientQuantity(illegalArg);
+        });
+
         // First check if it returns 0 for Elements it does not contain
         assertEquals(0, displayItem.getIngredientQuantity(ingredient1));
 
@@ -167,6 +181,23 @@ public class DisplayItemUnitTests {
         // Lastly delete the Ingredient
         displayItem.addOrUpdateIngredient(ingredient1, -5);
         assertEquals(0, displayItem.getIngredientQuantity(ingredient1));
+    }
+
+    @Test
+    void setImageURL() {
+        // First try to set imageURL to null
+        assertThrows(IllegalArgumentException.class, () -> {
+            displayItem.setImageURL(null);
+        });
+
+        // Then try to set it to the empty string
+        assertThrows(IllegalArgumentException.class, () -> {
+            displayItem.setImageURL("");
+        });
+
+        // Finally set an legit value and see if it returns successfully
+        displayItem.setImageURL("TEST");
+        assertEquals("TEST", displayItem.getImageURL());
     }
 
 }
