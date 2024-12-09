@@ -38,7 +38,9 @@
             />
             <i class="bx bx-user"></i>
             <br />
-            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            <div  class="error-message"
+              th:if="${#fields.hasErrors('name')}"
+              th:errors="*{name}"></div>
           </div>
 
           <!-- Last Name -->
@@ -53,7 +55,7 @@
             />
             <i class="bx bx-user"></i>
             <br />
-            <div
+            <div class="error-message"
               th:if="${#fields.hasErrors('lastName')}"
               th:errors="*{lastName}"
             ></div>
@@ -71,7 +73,8 @@
             />
             <i class="bx bx-user"></i>
             <br />
-            <div th:if="${#fields.hasErrors('mail')}" th:errors="*{mail}"></div>
+            <div class="error-message"
+              th:if="${#fields.hasErrors('mail')}" th:errors="*{mail}"></div>
           </div>
 
           <!-- Phone Number -->
@@ -86,7 +89,7 @@
             />
             <i class="bx bx-phone"></i>
             <br />
-            <div
+            <div class="error-message"
               th:if="${#fields.hasErrors('phone')}"
               th:errors="*{phone}"
             ></div>
@@ -106,7 +109,7 @@
           </div>
 
           <!-- Password Field -->
-          <div class="login-group">
+          <div class="login-group last-item">
             <input
               type="password"
               required="required"
@@ -117,13 +120,13 @@
             />
             <i class="bx bx-lock-alt"></i>
             <br />
-            <div
+            <div class="error-message"
               th:if="${#fields.hasErrors('password')}"
               th:errors="*{password}"
             ></div>
           </div>
 
-          <div class="login-group">
+          <div class="login-group last-item" >
             <input
               type="password"
               required="required"
@@ -134,7 +137,7 @@
             />
             <i class="bx bx-lock-alt"></i>
             <br />
-            <div
+            <div  class="error-message"
               th:if="${#fields.hasErrors('confirm_password')}"
               th:errors="*{confirm_password}"
             ></div>
