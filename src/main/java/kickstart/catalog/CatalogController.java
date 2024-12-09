@@ -1,5 +1,11 @@
 package kickstart.catalog;
 
+import static org.salespointframework.core.Currencies.EURO;
+import static org.salespointframework.core.Currencies.ZERO_EURO;
+
+import javax.money.MonetaryAmount;
+
+import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.order.Cart;
 import org.salespointframework.quantity.Metric;
@@ -44,6 +50,14 @@ public class CatalogController {
         model.addAttribute("drinks", catalog.findByCategory("Drinks"));
 
         return "catalog";
+    }
+
+    @PostMapping("/changeprice")
+    String changePrice(@RequestParam("item") DisplayItem item, @RequestParam("newPrice") Double newPrice) {
+        item.setBias(item.getBias().add(Money.of(newPrice, EURO).subtract(item.getPrice())));
+        catalog.save(item);
+
+        return "redirect:catalog";
     }
 
     @GetMapping("/custompizza")
