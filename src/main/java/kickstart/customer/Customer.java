@@ -3,6 +3,7 @@ package kickstart.customer;
 // Salespoint
 import com.mysema.commons.lang.Assert;
 import org.salespointframework.core.AbstractAggregateRoot;
+import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.jmolecules.ddd.types.Identifier;
 
@@ -109,9 +110,43 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 		this.phone = phone;
 	}
 
+
+	/**
+	 *
+	 * return String of highest role
+	 */
+	public String getHighestRole() {
+		if (isBoss()) {
+			return "BOSS";
+		}
+		if (isStaff() && !isBoss()) {
+			return "STAFF";
+		} else {
+			return "CUSTOMER";
+		}
+	}
+
+	/**
+	 *
+	 * returns TRUE if user is STAFF
+	 */
+	public boolean isStaff() {
+		return getUserAccount().hasRole(Role.of("STAFF"));
+}
+	/**
+	 *
+	 * returns TRUE if user is BOSS
+	 */
+	public boolean isBoss() {
+		return getUserAccount().hasRole(Role.of("BOSS"));
+	}
 	/**
 	 * Returns the userAccount of this {@link Customer}.
 	 */
+
+	public boolean isOnlyCustomer() {
+		return getUserAccount().hasRole(Role.of("CUSTOMER")) && getUserAccount().getRoles().stream().count()==1;
+	}
 	public UserAccount getUserAccount() {
 		return userAccount;
 	}
