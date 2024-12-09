@@ -19,6 +19,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.validation.constraints.NotNull;
 import kickstart.inventory.Ingredient;;
 
 /**
@@ -38,10 +39,13 @@ public class DisplayItem extends CatalogItem {
     private List<CatalogItem> ingredients = new LinkedList<>();
 
     /**
-     * This stores the amounts of the {@link Ingredient}s saved in this 
+     * This stores the amounts of the {@link Ingredient}s saved in this
      * {@link DisplayItem}.
      */
     private List<Integer> ingredientAmounts = new LinkedList<>();
+
+    // Staging
+    private @NotNull String imageURL;
 
     public DisplayItem() {
         addCategory("displayItem");
@@ -52,11 +56,18 @@ public class DisplayItem extends CatalogItem {
      * The price is calculated automatically through the saved Ingredients and
      * their amounts.
      * 
-     * @param name must not be null or empty.
-     * @param metric must not be null.
+     * @param name     must not be null or empty.
+     * @param metric   must not be null.
+     * @param imageURL must not be null or empty.
      */
-    public DisplayItem(String name, Metric metric) {
+    public DisplayItem(String name, Metric metric, String imageURL) {
         super(name, ZERO_EURO, metric);
+        Assert.notNull(imageURL, "ImageURL must not be null!");
+        if (imageURL.equals("")) {
+            throw new IllegalArgumentException("ImageURL must not be empty!");
+        }
+
+        this.imageURL = imageURL;
         addCategory("displayItem");
     }
 
@@ -66,7 +77,7 @@ public class DisplayItem extends CatalogItem {
      * amount.
      * 
      * @param ingredient must be an {@link Ingredient} and not be null!
-     * @param amount must not be null!
+     * @param amount     must not be null!
      */
     public void addOrUpdateIngredient(CatalogItem ingredient, Integer amount) {
         Assert.notNull(ingredient, "Ingredient must not be null!");
@@ -106,7 +117,7 @@ public class DisplayItem extends CatalogItem {
     }
 
     /**
-     * Qualitatively prints the {@link Ingredient}s saved in this 
+     * Qualitatively prints the {@link Ingredient}s saved in this
      * {@link DisplayItem}.
      */
     @Override
@@ -162,6 +173,16 @@ public class DisplayItem extends CatalogItem {
         }
 
         return 0;
+    }
+
+    // Staging
+    public String getImageURL() {
+        return imageURL;
+    }
+
+    // Staging
+    public void setImageURL(String imageURL) {
+        this.imageURL = imageURL;
     }
 
 }

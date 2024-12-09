@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
-
 @Controller
 @SessionAttributes("cart")
 public class CatalogController {
@@ -23,12 +22,12 @@ public class CatalogController {
     private String pizzaOwner;
 
     @ModelAttribute("cart")
-	public Cart initializeCart() {
-		return new Cart();
-	}
+    public Cart initializeCart() {
+        return new Cart();
+    }
 
     private void resetCustomPizza() {
-        customPizza = new DisplayItem("tba", Metric.UNIT);
+        customPizza = new DisplayItem("tba", Metric.UNIT, "/resources/assets/image.png");
         customPizza.addOrUpdateIngredient(catalog.findItemByName("Teig"), 1);
 
         customPizza.addCategory("customPizza");
@@ -42,7 +41,7 @@ public class CatalogController {
     @GetMapping("/catalog")
     String catalog(Model model) {
         model.addAttribute("pizza", catalog.findByCategory("Pizza"));
-		model.addAttribute("drinks", catalog.findByCategory("Drinks"));
+        model.addAttribute("drinks", catalog.findByCategory("Drinks"));
 
         return "catalog";
     }
@@ -50,7 +49,7 @@ public class CatalogController {
     @GetMapping("/custompizza")
     String customPizzaInit(Model model) {
         String currUser = SecurityContextHolder.getContext().getAuthentication().getName();
-        if(!currUser.equals(pizzaOwner)) {
+        if (!currUser.equals(pizzaOwner)) {
             resetCustomPizza();
             pizzaOwner = currUser;
         }
@@ -65,7 +64,7 @@ public class CatalogController {
     String changeQuantity(@RequestParam Integer mode, @RequestParam Product.ProductIdentifier id) {
         CatalogItem item = catalog.findById(id).get();
         customPizza.addOrUpdateIngredient(item, mode);
-        
+
         return "redirect:custompizza";
     }
 
