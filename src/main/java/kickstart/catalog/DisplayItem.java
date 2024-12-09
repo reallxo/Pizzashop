@@ -44,7 +44,9 @@ public class DisplayItem extends CatalogItem {
      */
     private List<Integer> ingredientAmounts = new LinkedList<>();
 
-    // Staging
+    /**
+     * This stores the URL of the image of this {@link DisplayItem}.
+     */
     private @NotNull String imageURL;
 
     public DisplayItem() {
@@ -52,9 +54,9 @@ public class DisplayItem extends CatalogItem {
     }
 
     /**
-     * Creates a new {@link DisplayItem} with the given nameand {@link Metric}.
-     * The price is calculated automatically through the saved Ingredients and
-     * their amounts.
+     * Creates a new {@link DisplayItem} with the given name, {@link Metric}
+     * and imageURL. The price is calculated automatically through the saved
+     * Ingredients and their amounts.
      * 
      * @param name     must not be null or empty.
      * @param metric   must not be null.
@@ -175,13 +177,22 @@ public class DisplayItem extends CatalogItem {
         return 0;
     }
 
-    // Staging
+    /**
+     * Returns the URL of the image attached to this {@link DisplayItem}.
+     */
     public String getImageURL() {
         return imageURL;
     }
 
-    // Staging
+    /**
+     * Sets the URL of the image attached to this {@link DisplayItem}.
+     * 
+     * @param imageURL must not be null or empty!
+     */
     public void setImageURL(String imageURL) {
+        Assert.notNull(imageURL, "ImageURL must not be null!");
+        Assert.isTrue(imageURL.equals(""), "ImageURL must not be empty!");
+
         this.imageURL = imageURL;
     }
 
