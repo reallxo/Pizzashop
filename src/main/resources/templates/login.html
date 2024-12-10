@@ -6,7 +6,7 @@
   layout:decorate="~{layout.html}"
 >
   <head>
-    <title>Login Page</title>
+    <title th:title="#{login.title}">Login Page</title>
     <script th:src="@{../resources/js/login.js}"></script>
     <link
       th:href="@{/resources/css/login.css}"
@@ -24,9 +24,10 @@
           <div class="login-group">
             <input
               type="text"
+              th:placeholder="#{login.mail}"
               placeholder="Mail Address (NOT FROM MESSAGE.PROPERTIES)"
-              id="username"
-              name="username"
+              id="mail"
+              name="mail"
               autofocus="autofocus"
               required
             />
@@ -38,6 +39,7 @@
           <div class="login-group">
             <input
               type="password"
+              th:placeholder="#{login.password}"
               placeholder="Password (NOT FROM MESSAGE.PROPERTIES)"
               id="password"
               name="password"
@@ -51,8 +53,8 @@
             Log in
           </button>
           <div class="register">
-            <p>
-              Don't have an account yet? <a th:href="@{/register}">Register</a>
+            <p th:inline="text">
+              [[#{login.no_account}]] <a th:href="@{/register}">Register</a>
             </p>
           </div>
         </form>
