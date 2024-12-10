@@ -30,7 +30,7 @@
                 <tr th:each="pizza : ${pizza}">
                     <td>
                         <p th:text="${pizza.name}">Salami Pizza</p>
-                        <img th:src="${pizza.imageURL}" width="300" height="300">
+                        <img class="pizzas" th:src="${pizza.imageURL}" width="300" height="300">
                     </td>
                     <td th:text="${pizza.price}">10€</td>
                     <td th:text="${pizza.printIngredients()}">Salami, Käse, ...</td>
