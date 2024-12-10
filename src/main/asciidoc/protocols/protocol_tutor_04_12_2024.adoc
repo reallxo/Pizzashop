@@ -1,33 +1,32 @@
 = Protokoll Gruppe 30
 
-Treffen am 27.11.2024
+Treffen am 04.12.2024
 
-Ort:      online
-Beginn:   20:00
-Ende:     21:00
+Ort:      SE2/102
+Beginn:   13:00
+Ende:     13:30
 
-__Schriftführer:__ Marius Tranitz
+__Schriftführer:__ Sergey Kreis
 
 *Nächstes Treffen:* +
-04.12.2024, 13 Uhr, SE2/102
+10.12.2024, 20 Uhr, online
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
 - Sergey Kreis (Scrum Master)
-- Clemens Böse
 - Khanh Nam Ha
 - Louis Jörg Großholz
-- Marius Tranitz
 - Max Schlesinger
 - Maximilian Bär
 - Oliver Fritz
 
 == Bemerkungen
-- Absprache zum weiteren Vorgehen mit den Branches
--	Erstellen von Issues und Absprache wie wir mit diesen zukünftig umgehen
-- Login-Name soll eventuell durch E-Mail-Adresse ersetzt werden
-- Unit-Tests sollen stattfinden
+- Issues eventuell aufsplitten weil sie zu allgemein sind
+- Mitarbeiter einer Filiale sollen nur die Bestellungen aus der jeweiligen Filiale sehen
+- mehr Test-Coverage (bis zum nächsten Meilenstein mindestens 60%)
+- Java-Docs machen
+. Simon wollte alles Geplante wissen (siehe aktueller Stand)
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -42,7 +41,22 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Aufgaben für die nächsten Tage sind geplant.
+Für die nächste Zeit sind mehrere Sachen geplant.
+Catalog/Inventory:
+- Essgarnitur und Filialen implementieren
+- verschiedene Kataloge Problem beheben
+Order/Cart:
+- incoming orders Tab für Bäcker
+- delivery Tab für Lieferanten
+- Bestellungen abschließen
+Managment:
+- Ofen Statistik
+- bis nächste Woche auf jeden Fall angehen und am besten auch gleich fertigstellen
+Account:
+- Staff sieht noch nicht die incoming orders
+- Boss soll nicht löschbar sein
+- Daten-Rework
+- Fehlermeldungen in Register/Login Ansicht verbessern
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
