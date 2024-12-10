@@ -12,7 +12,6 @@ import jakarta.persistence.Embeddable;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
-import kickstart.catalog.DisplayItem;
 
 import java.io.Serializable;
 import java.util.UUID;
@@ -30,9 +29,6 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 
 	@OneToOne
 	private UserAccount userAccount;
-
-	@OneToOne
-	private DisplayItem customPizzaTemplate;
 
 	// Customer Attributes to register
 	private String address, phone;
@@ -64,16 +60,6 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	@Override
 	public CustomerIdentifier getId() {
 		return id;
-	}
-
-	/**
-	 * Sets the ID of this {@link Customer}.
-	 * 
-	 * @param id must not be null.
-	 */
-	public void setId(CustomerIdentifier id) {
-		Assert.notNull(id, "ID must not be null!");
-		this.id = id;
 	}
 
 	/**
@@ -110,43 +96,18 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 		this.phone = phone;
 	}
 
-
 	/**
 	 *
 	 * return String of highest role
 	 */
 	public String getHighestRole() {
-		if (isBoss()) {
+		if (userAccount.hasRole(Role.of("BOSS")))
 			return "BOSS";
-		}
-		if (isStaff() && !isBoss()) {
+		if (userAccount.hasRole(Role.of("STAFF")))
 			return "STAFF";
-		} else {
-			return "CUSTOMER";
-		}
+		return "CUSTOMER";
 	}
 
-	/**
-	 *
-	 * returns TRUE if user is STAFF
-	 */
-	public boolean isStaff() {
-		return getUserAccount().hasRole(Role.of("STAFF"));
-}
-	/**
-	 *
-	 * returns TRUE if user is BOSS
-	 */
-	public boolean isBoss() {
-		return getUserAccount().hasRole(Role.of("BOSS"));
-	}
-	/**
-	 * Returns the userAccount of this {@link Customer}.
-	 */
-
-	public boolean isOnlyCustomer() {
-		return getUserAccount().hasRole(Role.of("CUSTOMER")) && getUserAccount().getRoles().stream().count()==1;
-	}
 	public UserAccount getUserAccount() {
 		return userAccount;
 	}
