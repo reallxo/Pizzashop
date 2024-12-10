@@ -31,11 +31,11 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	@OneToOne
 	private UserAccount userAccount;
 
-	@OneToOne
-	private DisplayItem customPizzaTemplate;
-
 	// Customer Attributes to register
 	private String address, phone;
+
+	// Chosen location, is null by default
+	private String location = null;
 
 	@SuppressWarnings("unused")
 	Customer() {
@@ -149,6 +149,25 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	}
 	public UserAccount getUserAccount() {
 		return userAccount;
+	}
+
+	/**
+	 * Returns the chosen location of this {@link Customer}.
+	 * Might be null!
+	 */
+	public String getLocation() {
+		return location;
+	}
+
+	/**
+	 * Sets the chosen location of this {@link Customer}.
+	 * Can be null, if no location has been selected by
+	 * the user.
+	 * 
+	 * @param location
+	 */
+	public void setLocation(String location) {
+		this.location = location;
 	}
 
 	/**

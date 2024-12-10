@@ -7,6 +7,7 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
+import org.springframework.web.context.request.RequestContextHolder;
 
 import kickstart.customer.Customer.CustomerIdentifier;
 
@@ -26,6 +27,9 @@ public class CustomerManagement {
 
     private final CustomerRepository customers;
     private final UserAccountManagement userAccounts;
+
+    // Session of the user currently using the site
+    private Session currentSession = null;
 
     /**
      * Used to instantiate the {@link CustomerManagement} that manages all
@@ -181,6 +185,23 @@ public class CustomerManagement {
      */
     public Streamable<Customer> findAll() {
         return customers.findAll();
+    }
+
+    /**
+     * Returns the {@link Session} of the current user of the site.
+     * This method detects if the current {@link Session} is null or has
+     * changed and will try to save the previeous {@link Session} before
+     * returning a new one.
+     */
+    public Session getCurrentSession() {
+        String sessionID = RequestContextHolder.getRequestAttributes().getSessionId();
+        if (currentSession == null) {
+            currentSession = new Session(this);
+        } else if (!currentSession.getSessionId().equals(sessionID)) {
+            currentSession.trySave();
+            currentSession = new Session(this);
+        }
+        return currentSession;
     }
 
 }
