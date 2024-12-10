@@ -1,15 +1,11 @@
 package kickstart.catalog;
 
 import static org.salespointframework.core.Currencies.EURO;
-import static org.salespointframework.core.Currencies.ZERO_EURO;
-
-import javax.money.MonetaryAmount;
 
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.order.Cart;
 import org.salespointframework.quantity.Metric;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,20 +25,19 @@ public class CatalogController {
     private final ProductCatalog catalog;
     private final CustomerManagement customerManagement;
 
-    private DisplayItem customPizza;
-    private String pizzaOwner;
-
     @ModelAttribute("cart")
     public Cart initializeCart() {
         return new Cart();
     }
 
-    private void resetCustomPizza() {
-        customPizza = new DisplayItem("tba", Metric.UNIT, "/resources/assets/image.png");
+    private DisplayItem customPizzaTemplate() {
+        DisplayItem customPizza = new DisplayItem("PLACEHOLDER", Metric.UNIT, "/resources/assets/image.png");
         customPizza.addOrUpdateIngredient(catalog.findItemByName("Teig"), 1);
-
+        customPizza.setBias(Money.of(5, EURO));
         customPizza.addCategory("customPizza");
         customPizza.setName("Pizza " + customPizza.getId().toString().substring(0, 5));
+
+        return customPizza;
     }
 
     public CatalogController(ProductCatalog catalog, CustomerManagement customerManagement) {
@@ -79,14 +74,12 @@ public class CatalogController {
 
     @GetMapping("/custompizza")
     String customPizzaInit(Model model) {
-        String currUser = SecurityContextHolder.getContext().getAuthentication().getName();
-        if (!currUser.equals(pizzaOwner)) {
-            resetCustomPizza();
-            pizzaOwner = currUser;
+        if (customerManagement.getCurrentSession().getCustomPizza() == null) {
+            customerManagement.getCurrentSession().setCustomPizza(customPizzaTemplate());
         }
 
         model.addAttribute("ingredients", catalog.findByCategory("pizzaIngredient"));
-        model.addAttribute("customPizza", customPizza);
+        model.addAttribute("customPizza", customerManagement.getCurrentSession().getCustomPizza());
 
         return "custompizza";
     }
@@ -94,22 +87,22 @@ public class CatalogController {
     @PostMapping("/custompizza_changequantity")
     String changeQuantity(@RequestParam Integer mode, @RequestParam Product.ProductIdentifier id) {
         CatalogItem item = catalog.findById(id).get();
-        customPizza.addOrUpdateIngredient(item, mode);
+        customerManagement.getCurrentSession().getCustomPizza().addOrUpdateIngredient(item, mode);
 
         return "redirect:custompizza";
     }
 
     @PostMapping("/custompizza_addtocart")
     String addToCart(@ModelAttribute Cart cart) {
-        cart.addOrUpdateItem(customPizza, 1);
-        resetCustomPizza();
+        cart.addOrUpdateItem(customerManagement.getCurrentSession().getCustomPizza(), 1);
+        customerManagement.getCurrentSession().setCustomPizza(customPizzaTemplate());
 
         return "redirect:catalog";
     }
 
     @PostMapping("/custompizza_cancel")
     String cancel() {
-        resetCustomPizza();
+        customerManagement.getCurrentSession().setCustomPizza(customPizzaTemplate());
 
         return "redirect:";
     }

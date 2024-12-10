@@ -1,10 +1,13 @@
 package kickstart.customer;
 
 import java.util.List;
+
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.context.request.RequestContextHolder;
 
 import com.mysema.commons.lang.Assert;
+
+import kickstart.catalog.DisplayItem;
 
 // Staging
 public class Session {
@@ -13,7 +16,9 @@ public class Session {
 
     private String sessionID;
     private Customer customer;
+
     private String location;
+    private DisplayItem customPizza = null; // non persistent
 
     public Session(CustomerManagement customerManagement) {
         // Setup imports
@@ -55,4 +60,13 @@ public class Session {
     public String getLocation() {
         return location;
     }
+
+    public void setCustomPizza(DisplayItem customPizza) {
+        this.customPizza = customPizza;
+    }
+
+    public DisplayItem getCustomPizza() {
+        return customPizza;
+    }
+
 }
