@@ -18,11 +18,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
+import com.mysema.commons.lang.Assert;
+
+import kickstart.customer.CustomerManagement;
+
 @Controller
 @SessionAttributes("cart")
 public class CatalogController {
 
     private final ProductCatalog catalog;
+    private final CustomerManagement customerManagement;
 
     private DisplayItem customPizza;
     private String pizzaOwner;
@@ -40,8 +45,20 @@ public class CatalogController {
         customPizza.setName("Pizza " + customPizza.getId().toString().substring(0, 5));
     }
 
-    public CatalogController(ProductCatalog catalog) {
+    public CatalogController(ProductCatalog catalog, CustomerManagement customerManagement) {
+        Assert.notNull(catalog, "Catalog must not be null!");
+        Assert.notNull(customerManagement, "CustomerManagement must not be null!");
+
         this.catalog = catalog;
+        this.customerManagement = customerManagement;
+    }
+
+    // Staging
+    @GetMapping("/changelocation")
+    String changeLocation(@RequestParam("location") String location) {
+        customerManagement.getCurrentSession().setLocation(location);
+
+        return "redirect:catalog";
     }
 
     @GetMapping("/catalog")

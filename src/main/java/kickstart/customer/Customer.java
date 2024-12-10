@@ -30,8 +30,8 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	@OneToOne
 	private UserAccount userAccount;
 
-	@OneToOne
-	private DisplayItem customPizzaTemplate;
+	// Staging
+	private String location;
 
 	// Customer Attributes to register
 	private String address, phone;
@@ -114,6 +114,16 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	 */
 	public UserAccount getUserAccount() {
 		return userAccount;
+	}
+
+	// Staging
+	public String getLocation() {
+		return location;
+	}
+
+	// Staging
+	public void setLocation(String location) {
+		this.location = location;
 	}
 
 	/**

@@ -12,8 +12,8 @@
       <h2 id="Intro" th:text="#{welcome.text}">Welcome</h2>
       <span class="flex-container">
         <div class="flex-item">
-          <a href="catalog.html" th:href="@{catalog}"
-            ><img
+          <a th:href="@{/changelocation?location=Neustadt}">
+            <img
               src="../static/resources/assets/neustadt.png"
               th:src="@{/resources/assets/neustadt.png}"
               alt="Standort Neustadt"
@@ -22,7 +22,7 @@
           </a>
         </div>
         <div class="flex-item">
-          <a href="catalog.html" th:href="@{catalog}">
+          <a th:href="@{/changelocation?location=Altstadt}">
             <img
               src="../static/resources/assets/altstadt.png"
               th:src="@{/resources/assets/altstadt.png}"
@@ -32,7 +32,7 @@
           </a>
         </div>
         <div class="flex-item">
-          <a href="catalog.html" th:href="@{catalog}">
+          <a th:href="@{/changelocation?location=Suedvorstadt}">
             <img
               src="../static/resources/assets/suedvorstadt.png"
               th:src="@{/resources/assets/suedvorstadt.png}"
