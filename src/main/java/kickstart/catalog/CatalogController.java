@@ -59,7 +59,7 @@ public class CatalogController {
     String catalog(Model model) {
         model.addAttribute("pizza", catalog.findByCategory("Pizza"));
         model.addAttribute("drinks", catalog.findByCategory("Drinks"));
-
+        System.out.println(customerManagement.getCurrentSession().getLocation());
         return "catalog";
     }
 

@@ -139,7 +139,7 @@ public class Session {
     /**
      * Reurns the custom pizza of a user.
      * 
-     * @return custom pizza of this {@link Session}.
+     * @return custom pizza of {@link Session}.
      */
     public DisplayItem getCustomPizza() {
         return customPizza;
