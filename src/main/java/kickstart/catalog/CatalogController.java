@@ -48,7 +48,6 @@ public class CatalogController {
         this.customerManagement = customerManagement;
     }
 
-    // Staging
     @GetMapping("/changelocation")
     String changeLocation(@RequestParam("location") String location) {
         customerManagement.getCurrentSession().setLocation(location);

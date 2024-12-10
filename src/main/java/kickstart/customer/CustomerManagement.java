@@ -28,7 +28,7 @@ public class CustomerManagement {
     private final CustomerRepository customers;
     private final UserAccountManagement userAccounts;
 
-    // Staging
+    // Session of the user currently using the site
     private Session currentSession = null;
 
     /**
@@ -187,7 +187,12 @@ public class CustomerManagement {
         return customers.findAll();
     }
 
-    // Staging
+    /**
+     * Returns the {@link Session} of the current user of the site.
+     * This method detects if the current {@link Session} is null or has
+     * changed and will try to save the previeous {@link Session} before
+     * returning a new one.
+     */
     public Session getCurrentSession() {
         String sessionID = RequestContextHolder.getRequestAttributes().getSessionId();
         if (currentSession == null) {

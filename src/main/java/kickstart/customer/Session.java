@@ -9,17 +9,55 @@ import com.mysema.commons.lang.Assert;
 
 import kickstart.catalog.DisplayItem;
 
-// Staging
+/**
+ * This class represents a {@link Session} of an user. Registered aswell
+ * as unregistered Users can have {@link Session}s. Upon construction, this
+ * class will set a final sessionID, which is non persistent when someone
+ * reloggs to the site. Because of this, the class tries to connect someones
+ * sessionID to their CustomerAccount if they are registered.
+ */
 public class Session {
 
+    /**
+     * This is here in order to find someones {@link Customer}-Account
+     * upon construction.
+     */
     private final CustomerManagement customerManagement;
 
-    private String sessionID;
-    private Customer customer;
+    /**
+     * Unique per {@link Session} and non persistent across different
+     * connections of the same user.
+     */
+    private final String sessionID;
+    /**
+     * Reference to an {@link Customer} if user is registered otherwise
+     * null!
+     */
+    private Customer customer = null;
 
-    private String location;
-    private DisplayItem customPizza = null; // non persistent
+    /**
+     * Chosen location (Filiale). Might be null if no location has been
+     * selected!
+     */
+    private String location = null;
+    /**
+     * Custom pizza object of user, theoretically this should only
+     * exist for {@link Customer}s but probably wont cause problems
+     * this way, since the custom pizza tab can only be accessed as
+     * a {@link Customer}.
+     * 
+     * This attribute is NOT PERSISTENT, eg. it is not saved to an
+     * CustomerAccount via the trySave() method.
+     */
+    private DisplayItem customPizza = null;
 
+    /**
+     * The constructor of a {@link Session}. This will automatically
+     * generate the sessionID and find the {@link Customer}-Account
+     * along their chosen location if the user is registered.
+     * 
+     * @param customerManagement must not be null!
+     */
     public Session(CustomerManagement customerManagement) {
         // Setup imports
         Assert.notNull(customerManagement, "CustomerManagement must not be null!");
@@ -40,6 +78,13 @@ public class Session {
         }
     }
 
+    /**
+     * Saves the chosen location to the {@link Customer}-Account
+     * if the user is registered.
+     * 
+     * @return true if the data was able to be linked to a
+     *         {@link Customer}-Account, false otherwise.
+     */
     public boolean trySave() {
         if (customer == null) {
             return false;
@@ -49,22 +94,53 @@ public class Session {
         return true;
     }
 
+    /**
+     * Returns the unique sessionID of this {@link Session}.
+     * Might be used to detect if the current session has changed.
+     * 
+     * @return sessionID of this {@link Session}.
+     */
     public String getSessionId() {
         return sessionID;
     }
 
+    /**
+     * Sets the chosen location of this User-{@link Session}.
+     * 
+     * @param location must not be null or empty.
+     */
     public void setLocation(String location) {
+        Assert.notNull(location, "Location must not be null!");
+        Assert.isFalse(location.equals(""), "Location must not be empty!");
+
         this.location = location;
     }
 
+    /**
+     * Reurns the chosen location of a user.
+     * 
+     * @return location of this {@link Session}.
+     */
     public String getLocation() {
         return location;
     }
 
+    /**
+     * Sets the custom pizza object of this User-{@link Session}.
+     * 
+     * @param customPizza must not be null!
+     */
     public void setCustomPizza(DisplayItem customPizza) {
+        Assert.notNull(customPizza, "CustomPizza must not be null!");
+
         this.customPizza = customPizza;
     }
 
+    /**
+     * Reurns the custom pizza of a user.
+     * 
+     * @return custom pizza of this {@link Session}.
+     */
     public DisplayItem getCustomPizza() {
         return customPizza;
     }
