@@ -1,13 +1,13 @@
 package kickstart.ovens;
 
 import kickstart.order.OrderLineEntity;
+import org.salespointframework.order.Order;
 
 public class Oven {
 	private int id;
 	private int remainingTime;
 	private Status status;
 	private OrderLineEntity orderLine;
-
 
 	public Oven(int id) {
 		this.id = id;
@@ -47,6 +47,7 @@ public class Oven {
 		}
 		return false;
 	}
+
 
 	public OrderLineEntity free() {
 		status = Status.EMPTY;

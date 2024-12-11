@@ -31,8 +31,8 @@ public class OrderController {
 	@GetMapping("/incoming_orders")
 	@PreAuthorize("hasRole('BOSS')")
 	public String showIncomingOrders(Model model) {
-		ArrayList<ArrayList<OrderLineEntity>> orderLines = orderService.getIncomingOrderLines();
-		model.addAttribute("orderLines", orderLines);
+		ArrayList<OrderEntity> orders = orderService.getOrders();
+		model.addAttribute("orders", orders);
 		return "incomingorders";
 	}
 
@@ -48,9 +48,8 @@ public class OrderController {
 
 	@GetMapping("/ready_orders")
 	public String readyOrders(Model model) {
-		ArrayList<HashMap<OrderLineEntity, Integer>> readyOrders = orderService.getReadyOrderLines();
-		ArrayList<ArrayList<OrderLineEntity>> incomingOrders = orderService.getIncomingOrderLines();
-
+		ArrayList<OrderEntity> readyOrders = orderService.getOrders();
+		System.out.println(readyOrders);
 		model.addAttribute("readyOrders", readyOrders);
 		return "readyorders";
 	}

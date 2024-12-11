@@ -1,11 +1,19 @@
 package kickstart.order;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.order.OrderLine;
 
+import java.util.Objects;
 import java.util.UUID;
 
+@Entity
 public class OrderLineEntity {
+	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO)
 	private final String iD;
 	private final Product.ProductIdentifier productId;
 	private final String productName;
@@ -13,11 +21,29 @@ public class OrderLineEntity {
 	private final int numberOrder;
 
 	public OrderLineEntity(OrderLine orderLine, int numberOrder) {
+
 		iD = UUID.randomUUID().toString();
 		productName = orderLine.getProductName();
 		productId = orderLine.getProductIdentifier();
 		quantity = orderLine.getQuantity().getAmount().intValue();
 		this.numberOrder = numberOrder;
+	}
+
+	public OrderLineEntity(OrderLineEntity orderLine, int numberOrder) {
+
+		iD = UUID.randomUUID().toString();
+		productName = orderLine.getProductName();
+		productId = orderLine.getProductId();
+		quantity = 1;
+		this.numberOrder = numberOrder;
+	}
+
+	public OrderLineEntity() {
+		iD = null;
+		productId = null;
+		productName = null;
+		quantity = 0;
+		numberOrder = 0;
 	}
 
 	public int getNumberOrder() {
@@ -30,7 +56,6 @@ public class OrderLineEntity {
 
 	public boolean decrementQuantity() {
 		quantity--;
-		System.out.println("Quantity is now: " + quantity);
 		return quantity == 0;
 	}
 
@@ -48,5 +73,17 @@ public class OrderLineEntity {
 
 	public int getQuantity() {
 		return quantity;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+		OrderLineEntity that = (OrderLineEntity) o;
+		return numberOrder == that.numberOrder && Objects.equals(productId, that.productId);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(productId, numberOrder);
 	}
 }

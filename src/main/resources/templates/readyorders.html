@@ -20,9 +20,9 @@
             </td>
             <td class="incoming-order-cell">
                 <ul>
-                    <li th:each="product : ${order}">
-                      <p th:text="${product.key.productName}"></p>
-                      <p th:text="${product.value}"></p>
+                    <li th:each="product : ${order.readyOrderLines}">
+                      <p th:text="${product.productName}"></p>
+                      <p th:text="${product.quantity}"></p>
                     </li>
                 </ul>
             </td>

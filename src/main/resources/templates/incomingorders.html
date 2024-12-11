@@ -15,12 +15,12 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="order, orderNumber : ${orderLines} ">
+        <tr th:each="order, orderNumber : ${orders} ">
             <td class="incoming-order-cell" th:text="${orderNumber.index + 1}">
             </td>
             <td class="incoming-order-cell">
                 <ul>
-                    <li th:each="product : ${order}">
+                    <li th:each="product : ${order.incomingOrderLines}">
                       <p th:text="${product.productName}"></p>
                             <form method="post" th:action="@{/process}">
                                 <input type="hidden" name="item" th:value="${product.iD}"/>
