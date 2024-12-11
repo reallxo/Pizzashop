@@ -2,8 +2,8 @@ package kickstart.customer;
 
 import java.util.List;
 
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.web.context.request.RequestAttributes;
 
 import com.mysema.commons.lang.Assert;
 
@@ -57,16 +57,21 @@ public class Session {
      * along their chosen location if the user is registered.
      * 
      * @param customerManagement must not be null!
+     * @param requestContext
+     * @param
      */
-    public Session(CustomerManagement customerManagement) {
+    public Session(CustomerManagement customerManagement, RequestAttributes requestContext,
+            SecurityContext securityContext) {
         // Setup imports
         Assert.notNull(customerManagement, "CustomerManagement must not be null!");
+        Assert.notNull(requestContext, "RequestContext must not be null!");
+        Assert.notNull(securityContext, "SecurityContext must not be null!");
         this.customerManagement = customerManagement;
 
         // Assign attributes
-        sessionID = RequestContextHolder.getRequestAttributes().getSessionId();
+        sessionID = requestContext.getSessionId();
 
-        String currUserEmail = SecurityContextHolder.getContext().getAuthentication().getName();
+        String currUserEmail = securityContext.getAuthentication().getName();
         List<Customer> filteredUsers = customerManagement.findAll()
                 .filter(user -> user.getUserAccount().getUsername().equals(currUserEmail)).toList();
         if (filteredUsers.size() == 0) {
