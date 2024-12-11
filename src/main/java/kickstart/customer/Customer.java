@@ -33,6 +33,9 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	// Customer Attributes to register
 	private String address, phone;
 
+	// Chosen location, is null by default
+	private Location location = null;
+
 	@SuppressWarnings("unused")
 	Customer() {
 	}
@@ -107,9 +110,77 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 			return "STAFF";
 		return "CUSTOMER";
 	}
-
+  
 	public UserAccount getUserAccount() {
 		return userAccount;
+	}
+
+	/**
+	 * Returns the chosen location of this {@link Customer}.
+	 * Might be null!
+	 */
+	public Location getLocation() {
+		return location;
+	}
+
+	/**
+	 * Sets the chosen location of this {@link Customer}.
+	 * Can be null, if no location has been selected by
+	 * the user.
+	 * 
+	 * @param location
+	 */
+	public void setLocation(Location location) {
+		this.location = location;
+	}
+
+	/**
+	 * An enum representing the chosen {@link Location} (Filiale)
+	 * of a {@link Customer}.
+	 */
+	public enum Location {
+		NEUTSTADT,
+		ALTSTADT,
+		SUEDVORSTADT;
+
+		/**
+		 * Get this {@link Location} as an {@link String}.
+		 */
+		@Override
+		public String toString() {
+			switch (this) {
+				case NEUTSTADT:
+					return "Neustadt";
+				case ALTSTADT:
+					return "Altstadt";
+				case SUEDVORSTADT:
+					return "Suedvorstadt";
+			}
+			return null; // This should never happen
+		}
+
+		/**
+		 * Generate an {@link Location}-Object from an
+		 * {@link String}.
+		 * 
+		 * @param name must not be null or otherwise
+		 *             invalid!
+		 */
+		public static Location of(String name) {
+			if (!name.equals("Neustadt") & !name.equals("Altstadt") & !name.equals("Suedvorstadt")) {
+				throw new IllegalArgumentException("Name must either be Neustadt, Altstadt or Suedvorstadt");
+			}
+
+			switch (name) {
+				case "Neustadt":
+					return NEUTSTADT;
+				case "Altstadt":
+					return ALTSTADT;
+				case "Suedvorstadt":
+					return SUEDVORSTADT;
+			}
+			return null; // This should never happen
+		}
 	}
 
 	/**

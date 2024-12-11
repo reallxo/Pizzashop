@@ -1,12 +1,17 @@
 package kickstart.customer;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.data.util.Streamable;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
+import org.springframework.web.context.request.RequestContextHolder;
 
 import kickstart.customer.Customer.CustomerIdentifier;
 
@@ -26,6 +31,11 @@ public class CustomerManagement {
 
     private final CustomerRepository customers;
     private final UserAccountManagement userAccounts;
+
+    // All sessions that have existed since startup
+    // Could for sure be optimized
+    private Map<String, Session> sessions = new HashMap<>();
+    private String activeSessionID = null;
 
     /**
      * Used to instantiate the {@link CustomerManagement} that manages all
@@ -181,6 +191,33 @@ public class CustomerManagement {
      */
     public Streamable<Customer> findAll() {
         return customers.findAll();
+    }
+
+    /**
+     * Returns the {@link Session} of the current user of the site.
+     * This method detects if the current {@link Session} is null or has
+     * changed and will try to save the previeous {@link Session} before
+     * returning a new one.
+     */
+    public Session getCurrentSession() {
+        String currentSessionID = RequestContextHolder.getRequestAttributes().getSessionId();
+
+        if (activeSessionID == null) {
+            activeSessionID = currentSessionID;
+            sessions.put(currentSessionID,
+                    new Session(this, RequestContextHolder.getRequestAttributes(), SecurityContextHolder.getContext()));
+        }
+        if (!currentSessionID.equals(activeSessionID)) {
+            sessions.get(activeSessionID).trySave();
+            activeSessionID = currentSessionID;
+
+            if (sessions.get(currentSessionID) == null) {
+                sessions.put(currentSessionID, new Session(this, RequestContextHolder.getRequestAttributes(),
+                        SecurityContextHolder.getContext()));
+            }
+        }
+
+        return sessions.get(currentSessionID);
     }
 
 }
