@@ -10,7 +10,7 @@ import org.springframework.data.util.Streamable;
  * The {@link CustomerRepository} provides CRUD operations and additional query
  * methods for interacting with the {@link Customer} data in the database.
  */
-interface CustomerRepository extends CrudRepository<Customer, CustomerIdentifier> {
+public interface CustomerRepository extends CrudRepository<Customer, CustomerIdentifier> {
 
 	/**
 	 * Retrieves all {@link Customer} entities as a

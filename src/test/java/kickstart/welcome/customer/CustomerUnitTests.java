@@ -7,7 +7,6 @@ import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 
 import kickstart.customer.Customer;
@@ -69,20 +68,5 @@ public class CustomerUnitTests {
         customer.setAddress("newAddress");
         assertEquals("newAddress", customer.getAddress());
     }
-
-    /*
-     * @Test
-     * void TestUserHighestRole() {
-     * // give user staff role & check if it's returned when looking for highest
-     * role
-     * customer.getUserAccount().add(Role.of("BOSS"));
-     * assertEquals("STAFF", customer.getHighestRole());
-     * // now give him boss role & check if it's returned when looking for highest
-     * role
-     * customer.getUserAccount().add(Role.of("BOSS"));
-     * assertEquals("CUSTOMER", customer.getHighestRole());
-     * System.out.println(customer.getHighestRole());
-     * }
-     */
 
 }
