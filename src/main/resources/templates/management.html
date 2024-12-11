@@ -19,29 +19,47 @@
           <th sec:authorize="hasRole('BOSS')">Delete User</th>
           <th sec:authorize="hasRole('BOSS')">Role</th>
         </tr>
-        <tr th:each="customer : ${customers}" th:if="${!customer.boss}">
+        <tr
+          th:each="customer : ${customers}"
+          th:if="${!customer.getUserAccount().hasRole('BOSS')}"
+        >
           <td th:text="${customer.userAccount.username}"></td>
           <td th:text="${customer.address}"></td>
           <td th:text="${customer.phone}"></td>
           <td sec:authorize="hasRole('BOSS')">
-            <form th:if="${!customer.staff and !customer.boss}" th:action="@{/management/promote}" method="post">
+            <form
+              th:if="${!customer.getUserAccount().hasRole('STAFF') and !customer.getUserAccount().hasRole('BOSS')}"
+              th:action="@{/management/promote}"
+              method="post"
+            >
               <input type="hidden" name="id" th:value="${customer.id}" />
               <button type="submit">Promote</button>
             </form>
           </td>
           <td sec:authorize="hasRole('BOSS')">
-            <form th:if="${!customer.isOnlyCustomer() && !customer.boss}" th:action="@{/management/demote}" method="post">
+            <form
+              th:if="${customer.getUserAccount().hasRole('STAFF') && !customer.getUserAccount().hasRole('BOSS')}"
+              th:action="@{/management/demote}"
+              method="post"
+            >
               <input type="hidden" name="id" th:value="${customer.id}" />
               <button type="submit">Demote</button>
             </form>
           </td>
           <td sec:authorize="hasRole('BOSS')">
-            <form th:if="${!customer.boss}" th:action="@{/management/deleteUser}" method="post">
+            <form
+              th:if="${!customer.getUserAccount().hasRole('BOSS')}"
+              th:action="@{/management/deleteUser}"
+              method="post"
+            >
               <input type="hidden" name="id" th:value="${customer.id}" />
               <button type="submit">Delete User</button>
             </form>
           </td>
-          <td sec:authorize="hasRole('BOSS')" th:text="${customer.getHighestRole()}">
+          <td
+            sec:authorize="hasRole('BOSS')"
+            th:text="${customer.getHighestRole()}"
+          ></td>
         </tr>
       </table>
     </section>

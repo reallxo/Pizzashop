@@ -66,16 +66,6 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	}
 
 	/**
-	 * Sets the ID of this {@link Customer}.
-	 * 
-	 * @param id must not be null.
-	 */
-	public void setId(CustomerIdentifier id) {
-		Assert.notNull(id, "ID must not be null!");
-		this.id = id;
-	}
-
-	/**
 	 * Returns the address of this {@link Customer}.
 	 */
 	public String getAddress() {
@@ -114,40 +104,13 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	 * return String of highest role
 	 */
 	public String getHighestRole() {
-		if (isBoss()) {
+		if (userAccount.hasRole(Role.of("BOSS")))
 			return "BOSS";
-		}
-		if (isStaff() && !isBoss()) {
+		if (userAccount.hasRole(Role.of("STAFF")))
 			return "STAFF";
-		} else {
-			return "CUSTOMER";
-		}
+		return "CUSTOMER";
 	}
-
-	/**
-	 *
-	 * returns TRUE if user is STAFF
-	 */
-	public boolean isStaff() {
-		return getUserAccount().hasRole(Role.of("STAFF"));
-	}
-
-	/**
-	 *
-	 * returns TRUE if user is BOSS
-	 */
-	public boolean isBoss() {
-		return getUserAccount().hasRole(Role.of("BOSS"));
-	}
-
-	/**
-	 * Returns the userAccount of this {@link Customer}.
-	 */
-
-	public boolean isOnlyCustomer() {
-		return getUserAccount().hasRole(Role.of("CUSTOMER")) && getUserAccount().getRoles().stream().count() == 1;
-	}
-
+  
 	public UserAccount getUserAccount() {
 		return userAccount;
 	}

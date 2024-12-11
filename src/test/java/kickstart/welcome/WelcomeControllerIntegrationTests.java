@@ -29,12 +29,14 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc
 class WelcomeControllerIntegrationTests {
 
-	@Autowired MockMvc mvc;
+	@Autowired
+	MockMvc mvc;
 
 	@Test
 	@Disabled
 	void showsWelcomeMessage() throws Exception {
 		mvc.perform(get("/")) //
 				.andExpect(status().isOk());
+
 	}
 }
