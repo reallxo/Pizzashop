@@ -21,7 +21,7 @@ import kickstart.customer.RegistrationForm;
 
 import java.util.Optional;
 
-class CustomerManagementTest {
+class CustomerManagementUnitTest {
 
     @Mock
     private CustomerRepository customerRepository;
