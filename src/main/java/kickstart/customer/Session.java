@@ -57,8 +57,8 @@ public class Session {
      * along their chosen location if the user is registered.
      * 
      * @param customerManagement must not be null!
-     * @param requestContext
-     * @param
+     * @param requestContext     must not be null!
+     * @param securityContext    must not be null!
      */
     public Session(CustomerManagement customerManagement, RequestAttributes requestContext,
             SecurityContext securityContext) {
@@ -107,6 +107,16 @@ public class Session {
      */
     public String getSessionId() {
         return sessionID;
+    }
+
+    /**
+     * Returns the {@link Customer}-Account associated with this
+     * session.
+     * 
+     * @return {@link Customer} of this {@link Session}, might be null!
+     */
+    public Customer getCustomer() {
+        return customer;
     }
 
     /**
