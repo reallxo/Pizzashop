@@ -40,7 +40,6 @@ public class DisplayItemUnitTests {
     @Test
     void DisplayItemConstructor() {
         // First test an empty constructor
-
         DisplayItem testDisplayItem = new DisplayItem();
         assertEquals(null, testDisplayItem.getName());
         assertEquals(null, testDisplayItem.getMetric());

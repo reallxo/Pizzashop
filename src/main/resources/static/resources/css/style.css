@@ -44,7 +44,8 @@ html {
 }
 body {
   min-height: 50vh;
-  overflow-x: hidden;
+  min-width: 1420px;
+  overflow-x: scroll;
   background-color: var(--base-clr);
   color: var(--text-clr);
   display: flex;
@@ -196,9 +197,7 @@ main p {
   justify-content: center;
   align-items: center;
   position: relative;
-  width: 12vw;
-  height: 6vh;
-  left: 75vw;
+  left: 1200px;
   top: -15vh;
   font-size: 25px;
   box-shadow: 2px 2px 50px rgba(213, 14, 14, 1);
@@ -389,4 +388,11 @@ input:invalid {
 }
 div.login-group.last-item{
   margin: 6em 0 6em;
+}
+
+img.pizzas{
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  margin: auto;
 }

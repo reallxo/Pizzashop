@@ -56,7 +56,7 @@
               th:placeholder="#{register.lastname}"
               placeholder="Last Name (NOT FROM MESSAGE.PROPERTIES)"
             />
-            <i class="bx bx-user"></i>
+            <i class='bx bxs-user' ></i>
             <br />
             <div class="error-message"
               th:if="${#fields.hasErrors('lastName')}"
@@ -75,7 +75,7 @@
               th:placeholder="#{register.mail}"
               placeholder="Mail (NOT FROM MESSAGE.PROPERTIES)"
             />
-            <i class="bx bx-user"></i>
+            <i class='bx bx-envelope'></i>
             <br />
             <div class="error-message"
               th:if="${#fields.hasErrors('mail')}" th:errors="*{mail}"></div>
@@ -125,7 +125,7 @@
               th:placeholder="#{register.password}"
               placeholder="Password (NOT FROM MESSAGE.PROPERTIES)"
             />
-            <i class="bx bx-lock-alt"></i>
+            <i  class="bx bx-lock-alt"></i>
             <br />
             <div class="error-message"
               th:if="${#fields.hasErrors('password')}"
@@ -144,7 +144,7 @@
               th:placeholder="#{register.confirm_password}"
               placeholder="Confirm Password (NOT FROM MESSAGE.PROPERTIES)"
             />
-            <i class="bx bx-lock-alt"></i>
+            <i id="confirm-password-icon" class="bx bxs-lock"></i>
             <br />
             <div  class="error-message"
               th:if="${#fields.hasErrors('confirm_password')}"
