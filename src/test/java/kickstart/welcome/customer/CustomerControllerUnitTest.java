@@ -22,7 +22,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-class CustomerControllerTest {
+class CustomerControllerUnitTest {
 
     @Mock
     private CustomerManagement customerManagement;
