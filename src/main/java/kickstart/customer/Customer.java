@@ -12,7 +12,6 @@ import jakarta.persistence.Embeddable;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
-import kickstart.catalog.DisplayItem;
 
 import java.io.Serializable;
 import java.util.UUID;
@@ -35,7 +34,7 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	private String address, phone;
 
 	// Chosen location, is null by default
-	private String location = null;
+	private Location location = null;
 
 	@SuppressWarnings("unused")
 	Customer() {
@@ -110,7 +109,6 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 		this.phone = phone;
 	}
 
-
 	/**
 	 *
 	 * return String of highest role
@@ -132,7 +130,8 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	 */
 	public boolean isStaff() {
 		return getUserAccount().hasRole(Role.of("STAFF"));
-}
+	}
+
 	/**
 	 *
 	 * returns TRUE if user is BOSS
@@ -140,13 +139,15 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	public boolean isBoss() {
 		return getUserAccount().hasRole(Role.of("BOSS"));
 	}
+
 	/**
 	 * Returns the userAccount of this {@link Customer}.
 	 */
 
 	public boolean isOnlyCustomer() {
-		return getUserAccount().hasRole(Role.of("CUSTOMER")) && getUserAccount().getRoles().stream().count()==1;
+		return getUserAccount().hasRole(Role.of("CUSTOMER")) && getUserAccount().getRoles().stream().count() == 1;
 	}
+
 	public UserAccount getUserAccount() {
 		return userAccount;
 	}
@@ -155,7 +156,7 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	 * Returns the chosen location of this {@link Customer}.
 	 * Might be null!
 	 */
-	public String getLocation() {
+	public Location getLocation() {
 		return location;
 	}
 
@@ -166,8 +167,57 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	 * 
 	 * @param location
 	 */
-	public void setLocation(String location) {
+	public void setLocation(Location location) {
 		this.location = location;
+	}
+
+	/**
+	 * An enum representing the chosen {@link Location} (Filiale)
+	 * of a {@link Customer}.
+	 */
+	public enum Location {
+		NEUTSTADT,
+		ALTSTADT,
+		SUEDVORSTADT;
+
+		/**
+		 * Get this {@link Location} as an {@link String}.
+		 */
+		@Override
+		public String toString() {
+			switch (this) {
+				case NEUTSTADT:
+					return "Neustadt";
+				case ALTSTADT:
+					return "Altstadt";
+				case SUEDVORSTADT:
+					return "Suedvorstadt";
+			}
+			return null; // This should never happen
+		}
+
+		/**
+		 * Generate an {@link Location}-Object from an
+		 * {@link String}.
+		 * 
+		 * @param name must not be null or otherwise
+		 *             invalid!
+		 */
+		public static Location of(String name) {
+			if (!name.equals("Neustadt") & !name.equals("Altstadt") & !name.equals("Suedvorstadt")) {
+				throw new IllegalArgumentException("Name must either be Neustadt, Altstadt or Suedvorstadt");
+			}
+
+			switch (name) {
+				case "Neustadt":
+					return NEUTSTADT;
+				case "Altstadt":
+					return ALTSTADT;
+				case "Suedvorstadt":
+					return SUEDVORSTADT;
+			}
+			return null; // This should never happen
+		}
 	}
 
 	/**

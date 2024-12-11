@@ -24,6 +24,7 @@ import kickstart.catalog.DisplayItem;
 import kickstart.customer.Customer;
 import kickstart.customer.CustomerManagement;
 import kickstart.customer.Session;
+import kickstart.customer.Customer.Location;
 
 import org.springframework.data.util.Streamable;
 
@@ -88,11 +89,11 @@ public class SessionUnitTests {
 
         // Then try a user with customer account and location
         when(testCustomer.getUserAccount().getUsername()).thenReturn("TestEmail");
-        when(testCustomer.getLocation()).thenReturn("TestLocation");
+        when(testCustomer.getLocation()).thenReturn(Location.NEUTSTADT);
         testSession = new Session(customerManagement, requestContext, securityContext);
 
         assertEquals(testCustomer, testSession.getCustomer());
-        assertEquals("TestLocation", testSession.getLocation());
+        assertEquals(Location.NEUTSTADT, testSession.getLocation());
         assertEquals("TestSessionID", testSession.getSessionId());
     }
 
@@ -100,14 +101,14 @@ public class SessionUnitTests {
     void trySave() {
         // First try to save if the customer ref is null
         when(testCustomer.getUserAccount().getUsername()).thenReturn("NoAccount");
-        when(testCustomer.getLocation()).thenReturn("TestLocation");
+        when(testCustomer.getLocation()).thenReturn(Location.NEUTSTADT);
         testSession = new Session(customerManagement, requestContext, securityContext);
 
         assertFalse(testSession.trySave());
 
         // Then try to save if the customer ref is existend
         when(testCustomer.getUserAccount().getUsername()).thenReturn("TestEmail");
-        when(testCustomer.getLocation()).thenReturn("TestLocation");
+        when(testCustomer.getLocation()).thenReturn(Location.NEUTSTADT);
         testSession = new Session(customerManagement, requestContext, securityContext);
 
         assertTrue(testSession.trySave());
@@ -116,7 +117,7 @@ public class SessionUnitTests {
     @Test
     void getSessionID() {
         when(testCustomer.getUserAccount().getUsername()).thenReturn("TestEmail");
-        when(testCustomer.getLocation()).thenReturn("TestLocation");
+        when(testCustomer.getLocation()).thenReturn(Location.NEUTSTADT);
         testSession = new Session(customerManagement, requestContext, securityContext);
 
         assertEquals("TestSessionID", testSession.getSessionId());
@@ -126,14 +127,14 @@ public class SessionUnitTests {
     void getCustomer() {
         // First try if customer ref is null
         when(testCustomer.getUserAccount().getUsername()).thenReturn("NoAccount");
-        when(testCustomer.getLocation()).thenReturn("TestLocation");
+        when(testCustomer.getLocation()).thenReturn(Location.NEUTSTADT);
         testSession = new Session(customerManagement, requestContext, securityContext);
 
         assertNull(testSession.getCustomer());
 
         // Otherwise
         when(testCustomer.getUserAccount().getUsername()).thenReturn("TestEmail");
-        when(testCustomer.getLocation()).thenReturn("TestLocation");
+        when(testCustomer.getLocation()).thenReturn(Location.NEUTSTADT);
         testSession = new Session(customerManagement, requestContext, securityContext);
 
         assertEquals(testCustomer, testSession.getCustomer());
@@ -150,29 +151,24 @@ public class SessionUnitTests {
             testSession.setLocation(null);
         });
 
-        // Then if location is empty
-        assertThrows(IllegalArgumentException.class, () -> {
-            testSession.setLocation("");
-        });
-
         // Then legit value
-        testSession.setLocation("SomeLocation");
-        assertEquals("SomeLocation", testSession.getLocation());
+        testSession.setLocation(Location.ALTSTADT);
+        assertEquals(Location.ALTSTADT, testSession.getLocation());
     }
 
     @Test
     void getLocation() {
         when(testCustomer.getUserAccount().getUsername()).thenReturn("TestEmail");
-        when(testCustomer.getLocation()).thenReturn("TestLocation");
+        when(testCustomer.getLocation()).thenReturn(Location.NEUTSTADT);
         testSession = new Session(customerManagement, requestContext, securityContext);
 
-        assertEquals("TestLocation", testSession.getLocation());
+        assertEquals(Location.NEUTSTADT, testSession.getLocation());
     }
 
     @Test
     void set_getCustomPizza() {
         when(testCustomer.getUserAccount().getUsername()).thenReturn("TestEmail");
-        when(testCustomer.getLocation()).thenReturn("TestLocation");
+        when(testCustomer.getLocation()).thenReturn(Location.NEUTSTADT);
         testSession = new Session(customerManagement, requestContext, securityContext);
         DisplayItem testCustomPizza = new DisplayItem();
 

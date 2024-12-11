@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import com.mysema.commons.lang.Assert;
 
 import kickstart.customer.CustomerManagement;
+import kickstart.customer.Customer.Location;
 
 @Controller
 @SessionAttributes("cart")
@@ -50,7 +51,7 @@ public class CatalogController {
 
     @GetMapping("/changelocation")
     String changeLocation(@RequestParam("location") String location) {
-        customerManagement.getCurrentSession().setLocation(location);
+        customerManagement.getCurrentSession().setLocation(Location.of(location));
 
         return "redirect:catalog";
     }

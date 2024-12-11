@@ -8,6 +8,7 @@ import org.springframework.web.context.request.RequestAttributes;
 import com.mysema.commons.lang.Assert;
 
 import kickstart.catalog.DisplayItem;
+import kickstart.customer.Customer.Location;
 
 /**
  * This class represents a {@link Session} of an user. Registered aswell
@@ -39,7 +40,7 @@ public class Session {
      * Chosen location (Filiale). Might be null if no location has been
      * selected!
      */
-    private String location = null;
+    private Location location = null;
     /**
      * Custom pizza object of user, theoretically this should only
      * exist for {@link Customer}s but probably wont cause problems
@@ -124,9 +125,8 @@ public class Session {
      * 
      * @param location must not be null or empty.
      */
-    public void setLocation(String location) {
+    public void setLocation(Location location) {
         Assert.notNull(location, "Location must not be null!");
-        Assert.isFalse(location.equals(""), "Location must not be empty!");
 
         this.location = location;
     }
@@ -136,7 +136,7 @@ public class Session {
      * 
      * @return location of this {@link Session}.
      */
-    public String getLocation() {
+    public Location getLocation() {
         return location;
     }
 
