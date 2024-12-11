@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.PostMapping;
  * </ul>
  */
 @Controller
-class CustomerController {
+public class CustomerController {
 
 	private final CustomerManagement customerManagement;
 
@@ -39,7 +39,7 @@ class CustomerController {
 	}
 
 	@GetMapping("/register")
-	String register(Model model, RegistrationForm form) {
+	public String register(Model model, RegistrationForm form) {
 		return "register";
 	}
 
@@ -51,7 +51,7 @@ class CustomerController {
 	 * Customer.
 	 */
 	@PostMapping("/register")
-	String registerNew(@Valid RegistrationForm form, Errors result) {
+	public String registerNew(@Valid RegistrationForm form, Errors result) {
 
 		if (result.hasErrors()) {
 			return "register";
@@ -65,7 +65,7 @@ class CustomerController {
 
 		// check if password matches confirm password
 		if (!form.getPassword().equals(form.getConfirm_password())) {
-			result.rejectValue("confirm_password", "registration.password.mismatch", "Passwords aren't mat");
+			result.rejectValue("confirm_password", "registration.password.mismatch", "Passwords aren't matching");
 			return "register";
 		}
 
@@ -81,7 +81,7 @@ class CustomerController {
 	 */
 	@GetMapping("/account")
 	@PreAuthorize("hasRole('BOSS') || hasRole('CUSTOMER') || hasRole('STAFF')")
-	String toAccount(Model model) {
+	public String toAccount(Model model) {
 
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		String mail = auth.getName();
