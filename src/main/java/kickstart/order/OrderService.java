@@ -51,6 +51,7 @@ public class OrderService {
 		for(OrderEntity order : orders) {
 			if(order.getOrderNumber() == orderLine.getNumberOrder()) {
 				order.addOrderLineEntity(orderLine);
+				order.checkIfReady();
 				return;
 			}
 		}
@@ -58,9 +59,6 @@ public class OrderService {
 
 	public boolean processOrderLine(String id) {
 		OrderLineEntity orderLine = findOrderLine(id);
-		if(orderLine == null) {
-			throw new NullPointerException();
-		}
 		if (orderLine.getProductName().contains("Pizza")) {
 			return true;
 		} else {

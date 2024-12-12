@@ -12,6 +12,7 @@
         <tr>
             <th class="incoming-order-cell" th:text="#{orders.number}">Datum</th>
             <th class="incoming-order-cell" th:text="#{orders.products}">Name</th>
+            <th class="incoming-order-cell" th:text="#{orders.state}">Status</th>
         </tr>
         </thead>
         <tbody>
@@ -26,6 +27,13 @@
                     </li>
                 </ul>
             </td>
+          <td class="incoming-order-cell">
+            <form action="/finalize_order" method="post">
+              <button type="submit" class="ui button"
+                      th:if="${T(kickstart.order.OrderStatus).READY == order.currentOrderStatus}"
+                      th:text="${order.getCurrentOrderStatus().toString()}"></button>
+            </form>
+          </td>
         </tr>
         </tbody>
     </table>

@@ -20,6 +20,10 @@ public class OrderEntity extends Order {
         cascade = {CascadeType.ALL}
     )
     private List<OrderLineEntity> readyOrderLines = new ArrayList<>();
+	@OneToMany(
+		cascade = {CascadeType.ALL}
+	)
+	private List<OrderLineEntity> completedOrders = new ArrayList<>();
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus = OrderStatus.OPEN;
 
@@ -42,10 +46,10 @@ public class OrderEntity extends Order {
 
     public boolean checkIfReady() {
         int sumReadyOrders = 0;
-        if(!readyOrderLines.isEmpty() || orderStatus != OrderStatus.IN_PROCESS) {
-            return false;
+        if(!incomingOrderLines.isEmpty() || orderStatus != OrderStatus.IN_PROCESS) {
+			return false;
         }
-        for(OrderLineEntity orderLineEntity : incomingOrderLines) {
+        for(OrderLineEntity orderLineEntity : readyOrderLines) {
             sumReadyOrders += orderLineEntity.getQuantity();
         }
         if(sumReadyOrders == sumProducts) {
@@ -97,7 +101,8 @@ public class OrderEntity extends Order {
     }
 
     public void reduceQuantity(OrderLineEntity orderLineEntity) {
-        if(orderLineEntity.decrementQuantity()){
+        orderStatus = OrderStatus.IN_PROCESS;
+		if(orderLineEntity.decrementQuantity()){
             incomingOrderLines.remove(orderLineEntity);
         }
     }

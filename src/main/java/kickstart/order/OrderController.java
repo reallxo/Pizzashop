@@ -12,7 +12,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
 import java.util.*;
 
 @Controller
@@ -45,12 +44,16 @@ public class OrderController {
 		System.out.println(item);
 		return "redirect:/incoming_orders";
 	}
+	@PostMapping("/finalize_order")
+	public String finalizeOrder(){
+		return "redirect:/ready_orders";
+	}
 
 	@GetMapping("/ready_orders")
 	public String readyOrders(Model model) {
 		ArrayList<OrderEntity> readyOrders = orderService.getOrders();
-		System.out.println(readyOrders);
 		model.addAttribute("readyOrders", readyOrders);
+
 		return "readyorders";
 	}
 
