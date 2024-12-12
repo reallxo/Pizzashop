@@ -22,7 +22,7 @@ public class DisplayItemUnitTests {
 
     @BeforeEach
     void setup() {
-        displayItem = new DisplayItem("Test Meal", Metric.UNIT, "/resources/assets/catalog/Cola.jpg");
+        displayItem = new DisplayItem("Test Meal","Test Meal", Metric.UNIT, "/resources/assets/catalog/Cola.jpg");
 
         ingredient1 = mock(Ingredient.class);
         ingredient2 = mock(Ingredient.class);
@@ -49,7 +49,7 @@ public class DisplayItemUnitTests {
         assertTrue(testDisplayItem.getCategories().get().anyMatch(category -> category.equals("displayItem")));
 
         // Then test one with values
-        testDisplayItem = new DisplayItem("Test", Metric.UNIT, "/resources/assets/catalog/Cola.jpg");
+        testDisplayItem = new DisplayItem("Test","Test", Metric.UNIT, "/resources/assets/catalog/Cola.jpg");
         assertEquals("Test", testDisplayItem.getName());
         assertEquals(Metric.UNIT, testDisplayItem.getMetric());
         assertEquals(ZERO_EURO, testDisplayItem.getPrice());

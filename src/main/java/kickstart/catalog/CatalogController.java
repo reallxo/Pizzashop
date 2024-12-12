@@ -32,7 +32,7 @@ public class CatalogController {
     }
 
     private DisplayItem customPizzaTemplate() {
-        DisplayItem customPizza = new DisplayItem("PLACEHOLDER", Metric.UNIT, "/resources/assets/image.png");
+        DisplayItem customPizza = new DisplayItem("PLACEHOLDER", "PLACEHOLDER", Metric.UNIT, "/resources/assets/image.png");
         customPizza.addOrUpdateIngredient(catalog.findItemByName("Teig"), 1);
         customPizza.setBias(Money.of(5, EURO));
         customPizza.addCategory("customPizza");
@@ -58,8 +58,22 @@ public class CatalogController {
 
     @GetMapping("/catalog")
     String catalog(Model model) {
-        model.addAttribute("pizza", catalog.findByCategory("Pizza"));
-        model.addAttribute("drinks", catalog.findByCategory("Drinks"));
+		if (customerManagement.getCurrentSession().getLocation() != null) {
+			switch (customerManagement.getCurrentSession().getLocation().toString()) {
+				case "Suedvorstadt":
+					model.addAttribute("pizza", catalog.findByCategory("SuedvorstadtPizza"));
+					model.addAttribute("drinks", catalog.findByCategory("SuedvorstadtDrinks"));
+					break;
+				case "Altstadt":
+					model.addAttribute("pizza", catalog.findByCategory("AltstadtPizza"));
+					model.addAttribute("drinks", catalog.findByCategory("AltstadtDrinks"));
+					break;
+				case "Neustadt":
+					model.addAttribute("pizza", catalog.findByCategory("NeustadtPizza"));
+					model.addAttribute("drinks", catalog.findByCategory("NeustadtDrinks"));
+					break;
+			}
+		}
 
         return "catalog";
     }

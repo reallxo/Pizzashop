@@ -29,7 +29,7 @@
 
                 <tr th:each="pizza : ${pizza}">
                     <td>
-                        <p th:text="${pizza.name}">Salami Pizza</p>
+                        <p th:text="${pizza.displayName}">Salami Pizza</p>
                         <img class="pizzas" th:src="${pizza.imageURL}" width="300" height="300">
                     </td>
                     <td th:text="${pizza.price}">10€</td>
@@ -60,7 +60,7 @@
                 </tr>
                 <tr th:each="drink : ${drinks}">
                     <td>
-                        <p th:text="${drink.name}">Salami Pizza</p>
+                        <p th:text="${drink.displayName}">Salami Pizza</p>
                         <img th:src="${drink.imageURL}" width="300" height="300">
                     </td>
                     <td th:text="${drink.price}">10€</td>

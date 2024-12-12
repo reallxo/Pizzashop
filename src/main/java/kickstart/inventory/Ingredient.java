@@ -33,8 +33,8 @@ public class Ingredient extends CatalogItem {
 	 * @param price  must not be null.
 	 * @param metric must not be null.
 	 */
-	public Ingredient(String name, MonetaryAmount price, Metric metric) {
-		super(name, price, metric);
+	public Ingredient(String displayName, String name, MonetaryAmount price, Metric metric) {
+		super(displayName, name, price, metric);
 		addCategory("ingredient");
 	}
 
