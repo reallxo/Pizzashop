@@ -1,37 +1,69 @@
 package kickstart.ovens;
 
+import kickstart.order.OrderLineEntity;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
 
 @Component
 public class OvenManager {
-	private HashMap<Integer, Oven> ovens;
+	private ArrayList<Oven> ovens;
 
 	public OvenManager() {
-		this.ovens = new HashMap<>();
+		this.ovens = new ArrayList<>();
 
 		for (int i = 1; i <= 4; i++) { //hardcoded maximale öfen
-			ovens.put(i, new Oven(i));
+			ovens.add(new Oven(i));
 		}
 	}
 
-	public boolean occupyOven(int id) {
-		return ovens.get(id).occupy();
+	public void occupyOven(OrderLineEntity orderLine) {
+		Oven oven = findOven();
+		if(oven != null) {
+			oven.occupy(orderLine);
+		}
 	}
 
-	public void freeOven(int id) {
-		ovens.get(id).free();
+	public void occupyOven(int id, OrderLineEntity orderLine) {
+		ovens.get(id - 1).occupy(orderLine);
 	}
 
-	public Map<Integer, Oven> getOvens() {
+	private Oven findOven() {
+		for (Oven oven : ovens) {
+			if(oven.isEmpty()){
+				return oven;
+			}
+		}
+		return null;
+	}
+
+	public boolean isOvenAvailable() {
+		for (Oven oven : ovens) {
+			if (oven.isEmpty()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public boolean isOvenAvailable(int id) {
+		return ovens.get(id - 1).isEmpty();
+	}
+
+	public OrderLineEntity freeOven(int id) {
+		if(!(1 <= id && id <= ovens.size())) {
+			throw new IllegalArgumentException("Invalid Oven ID");
+		}
+		return ovens.get(id - 1).free();
+	}
+
+	public ArrayList<Oven> getOvens() {
 		return ovens;
 	}
 
 	public void updateOvenTimers() {
-		for (Oven oven: ovens.values()) {
-			if (oven.getStatus() == Oven.Status.OCCUPIED) {
+		for (Oven oven: ovens) {
+			if (oven.getStatus() == Status.OCCUPIED) {
 				oven.decreaseRemainingTime();
 			}
 		}

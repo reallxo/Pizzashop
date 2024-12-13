@@ -38,8 +38,7 @@
                 <td>
                     <form method="post" th:action="@{/cart}">
                         <input type="hidden" name="item" th:value="${item.id}">
-                        <!--<input type="hidden" name="product" th:value="${item.product.id}">-->
-                        <button type="submit" th:text="Entfernen">Entfernen</button>
+                        <button type="submit" th:text="#{cart.remove}">Entfernen</button>
                     </form>
                 </td>
             </tr>
@@ -48,7 +47,13 @@
         <br>
         <h2 th:text="${cart.price}"></h2>
         <form action="/stepbeforecheckout" method="post">
-            <button type="submit" class="ui button" th:text="#{cart.buy}">Kaufen</button>
+          <p th:text="#{cart.question}"> Möchten Sie die Bestellung abholen oder liefern lassen?</p>
+          <input type="radio" id="pickup" name="deliveryOption" value="pickup" required>
+          <label for="pickup" th:text="#{cart.pickup}">Abholen</label><br>
+
+          <input type="radio" id="delivery" name="deliveryOption" value="delivery" required>
+          <label for="delivery" th:text="#{cart.deliver}">Liefern lassen</label><br><br>
+          <button type="submit" class="ui button" th:text="#{cart.buy}">Kaufen</button>
         </form>
         <br>
     </section>

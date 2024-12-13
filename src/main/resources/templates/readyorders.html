@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html(title=#{readyorders.title})}">
+<head>
+  <style>
+    .order-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .order-table-container {
+      width: 48%;
+    }
+  </style>
+</head>
+<body>
+<section layout:fragment="content">
+  <h1 th:text="#{readyorders.title}"></h1>
+  <div class="order-container">
+    <div class="order-table-container">
+      <h2 th:text="#{table.title1}">Ausliefern</h2>
+      <table class="incoming-order-table">
+        <thead>
+        <tr>
+          <th class="incoming-order-cell" th:text="#{orders.number}">Datum</th>
+          <th class="incoming-order-cell" th:text="#{orders.products}">Name</th>
+          <th class="incoming-order-cell" th:text="#{orders.state}">Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order, orderNumber : ${deliveryOrders} ">
+          <td class="incoming-order-cell" th:text="${orderNumber.index + 1}"></td>
+          <td class="incoming-order-cell">
+            <ul>
+              <li th:each="product : ${order.readyOrderLines}">
+                <p th:text="${product.productName}"></p>
+                <p th:text="${product.quantity}"></p>
+              </li>
+            </ul>
+          </td>
+          <td class="incoming-order-cell">
+            <form th:action="@{/finalize_order}" method="post">
+              <input type="hidden" name="id" th:value="${order.orderNumber}"/>
+              <button type="submit" class="ui button"
+                      th:if="${T(kickstart.order.OrderStatus).READY == order.currentOrderStatus}"
+                      th:text="#{orders.delivered}">Geliefert>></button>
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="order-table-container">
+      <h2 th:text="#{table.title2}">Abholen</h2>
+      <table class="incoming-order-table">
+        <thead>
+        <tr>
+          <th class="incoming-order-cell" th:text="#{orders.number}">Datum</th>
+          <th class="incoming-order-cell" th:text="#{orders.products}">Name</th>
+          <th class="incoming-order-cell" th:text="#{orders.state}">Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order, orderNumber : ${pickUpOrders} ">
+          <td class="incoming-order-cell" th:text="${orderNumber.index + 1}"></td>
+          <td class="incoming-order-cell">
+            <ul>
+              <li th:each="product : ${order.readyOrderLines}">
+                <p th:text="${product.productName}"></p>
+                <p th:text="${product.quantity}"></p>
+              </li>
+            </ul>
+          </td>
+          <td class="incoming-order-cell">
+            <form th:action="@{/finalize_order}" method="post">
+              <input type="hidden" name="id" th:value="${order.orderNumber}"/>
+              <button type="submit" class="ui button"
+                      th:if="${T(kickstart.order.OrderStatus).READY == order.currentOrderStatus}"
+                      th:text="#{orders.pickup}">Abgeholt></button>
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</body>
+</html>

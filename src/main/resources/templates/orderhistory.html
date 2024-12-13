@@ -20,9 +20,9 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="order : ${test} ">
+        <tr th:each="order : ${orderhistory} ">
             <td th:text="${#temporals.format(order.value.dateCreated, 'dd.MM.yyyy HH:mm')}"></td>
-            <td th:text="${order.key.getUserAccount().getUsername()}"></td>
+            <td th:text="${order.key.userAccount}"></td>
             <td th:text="${order.key.address}"></td>
             <td th:text="${order.key.phone}"></td>
             <!-- <td th:text="${order.value.getOrderLines().toString()}"></td> --->

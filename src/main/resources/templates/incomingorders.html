@@ -15,14 +15,18 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="orderMap, order : ${orderLines} ">
-            <td class="incoming-order-cell" th:text="${order.index + 1}">
+        <tr th:each="order, orderNumber : ${orders} ">
+            <td class="incoming-order-cell" th:text="${orderNumber.index + 1}">
             </td>
             <td class="incoming-order-cell">
                 <ul>
-                    <li th:each="product : ${orderMap}">
-                        <p th:text="${product.key.productName}"></p>
-                        <p th:text="${product.value}"></p>
+                    <li th:each="product : ${order.incomingOrderLines}">
+                      <p th:text="${product.productName}"></p>
+                            <form method="post" th:action="@{/process}">
+                                <input type="hidden" name="item" th:value="${product.iD}"/>
+                                <button type="submit" th:text="#{orders.process}"></button>
+                            </form>
+                        <p th:text="${product.quantity}"></p>
                     </li>
                 </ul>
             </td>
@@ -30,11 +34,11 @@
         </tbody>
     </table>
     <a
-                class="item"
-                href="ovens.html"
-                th:href="@{/ovens}"
-                th:text="#{orders.ovens}"
-        >Öfen</a>
+      class="item"
+      href="ovens.html"
+      th:href="@{/ovens}"
+      th:text="#{orders.ovens}"
+    >Ovens</a>
 </section>
 </body>
 </html>
