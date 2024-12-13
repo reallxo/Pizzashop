@@ -3,18 +3,29 @@ package kickstart.order;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class OrderService {
 	ArrayList<OrderEntity> orders = new ArrayList<>();
+	ArrayList<OrderEntity> completedOrders= new ArrayList<>();
+	ArrayList<OrderEntity> readyOrders = new ArrayList<>();
 	public OrderService() {}
 
 	public void addOrder(OrderEntity order) {
 		orders.add(order);
 	}
 
+	public void addReadyOrder(OrderEntity order) {
+		readyOrders.add(order);
+	}
+
 	public ArrayList<OrderEntity> getOrders() {
 		return orders;
+	}
+
+	public void addCompletedOrder(OrderEntity order){
+		completedOrders.add(order);
 	}
 
 	public OrderLineEntity getNextPizza() {
@@ -26,6 +37,20 @@ public class OrderService {
 			}
 		}
 		return null;
+	}
+
+	public List<OrderEntity> filterDelivery(){
+		List<OrderEntity> deliveryOrders = getOrders().stream()
+			.filter(order -> !order.isWillBePickedUp())
+			.toList();
+		return deliveryOrders;
+	}
+
+	public List<OrderEntity> filterPickup(){
+		List<OrderEntity> pickUpOrders = getOrders().stream()
+			.filter(OrderEntity::isWillBePickedUp)
+			.toList();
+		return pickUpOrders;
 	}
 
 	public OrderLineEntity findOrderLine(String iD) {
@@ -45,6 +70,20 @@ public class OrderService {
 				order.reduceQuantity(orderLine);
 			}
 		}
+	}
+
+	public void moveAndFinalize(int orderNumber){
+		ArrayList<OrderEntity> readyOrders = getOrders();
+
+		OrderEntity movingOrder = null;
+		for (OrderEntity order : readyOrders) {
+			if (order.getOrderNumber() == orderNumber) {
+				movingOrder = order;
+				break;
+			}
+		}
+		completedOrders.add(movingOrder);
+		readyOrders.remove(movingOrder);
 	}
 
 	public void addToReadyOrderLines(OrderLineEntity orderLine) {

@@ -31,6 +31,8 @@ public class OrderController {
 	@PreAuthorize("hasRole('BOSS')")
 	public String showIncomingOrders(Model model) {
 		ArrayList<OrderEntity> orders = orderService.getOrders();
+		ArrayList<OrderEntity> unreadyOrders = new ArrayList<>();
+
 		model.addAttribute("orders", orders);
 		return "incomingorders";
 	}
@@ -45,14 +47,20 @@ public class OrderController {
 		return "redirect:/incoming_orders";
 	}
 	@PostMapping("/finalize_order")
-	public String finalizeOrder(){
+	public String finalizeOrder(Model model, @RequestParam("id") int orderNumber ){
+
+		orderService.moveAndFinalize(orderNumber);
 		return "redirect:/ready_orders";
 	}
 
 	@GetMapping("/ready_orders")
 	public String readyOrders(Model model) {
-		ArrayList<OrderEntity> readyOrders = orderService.getOrders();
-		model.addAttribute("readyOrders", readyOrders);
+
+		List<OrderEntity> deliveryOrders = orderService.filterDelivery();
+		List<OrderEntity> pickUpOrders = orderService.filterPickup();
+
+		model.addAttribute("pickUpOrders", pickUpOrders);
+		model.addAttribute("deliveryOrders", deliveryOrders);
 
 		return "readyorders";
 	}
@@ -61,18 +69,16 @@ public class OrderController {
 	@PreAuthorize("hasRole('BOSS')")
 	String orders(Model model) {
 		Map<Customer, Order> customers = new HashMap<>();
-		var paidOrders = orderManagement.findBy(OrderStatus.PAID);
-		paidOrders.forEach(order -> {
+		orderService.completedOrders.forEach(order -> {
 			var x = order.getUserAccountIdentifier();
 			customerManagement.findAll().forEach(customer -> {
 				var y = customer.getUserAccount().getId();
 				if (x.equals(y)) {
-					// System.out.println(customer.getUserAccount().getUsername());
 					customers.put(customer, order);
 				}
 			});
 		});
-		model.addAttribute("test", customers);
+		model.addAttribute("orderhistory", customers);
 		return "orderhistory";
 	}
 

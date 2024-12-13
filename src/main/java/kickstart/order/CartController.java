@@ -76,7 +76,7 @@ public class CartController {
 	}
 
 	@PostMapping("/stepbeforecheckout")
-	public String processCheckout(@ModelAttribute Cart cart, @LoggedIn UserAccount userAccount) {
+	public String processCheckout(@ModelAttribute Cart cart, @LoggedIn UserAccount userAccount, @RequestParam("deliveryOption") String deliveryOption) {
 		// Reduce inventory quantity
 		cart.forEach(cartItem -> {
 			CatalogItem catalogItem = (CatalogItem) cartItem.getProduct();
@@ -91,8 +91,8 @@ public class CartController {
 			});
 		});
 
-		OrderEntity order = new OrderEntity(userAccount.getId(),
-			Cash.CASH, orderCount, false);
+		boolean isPickup = "pickup".equals(deliveryOption); // Abholen oder Liefern
+		OrderEntity order = new OrderEntity(userAccount.getId(), Cash.CASH, orderCount, isPickup);
 		orderCount++;
 
 		cart.addItemsTo(order);
