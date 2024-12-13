@@ -56,13 +56,7 @@ public class CartController {
 	@PostMapping("/cart")
 	public String removeFromCart(@RequestParam("item") String cartItemId, /*@RequestParam Product product,*/
 			@ModelAttribute Cart cart) {
-		/*
-		Quantity updatedQuantity = cart.getQuantity(product).subtract(Quantity.of(1));
-		cart.removeItem(cartItemId);
-		if (!updatedQuantity.equals(Quantity.of(0))) {
-			cart.addOrUpdateItem(product, updatedQuantity);
-		}
-		*/
+
 		Product product = cart.getItem(cartItemId).get().getProduct();
 		cart.addOrUpdateItem(product, -1);
 		

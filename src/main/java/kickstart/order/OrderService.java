@@ -1,5 +1,6 @@
 package kickstart.order;
 
+
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -9,23 +10,15 @@ import java.util.List;
 public class OrderService {
 	ArrayList<OrderEntity> orders = new ArrayList<>();
 	ArrayList<OrderEntity> completedOrders= new ArrayList<>();
-	ArrayList<OrderEntity> readyOrders = new ArrayList<>();
+
 	public OrderService() {}
 
 	public void addOrder(OrderEntity order) {
 		orders.add(order);
 	}
 
-	public void addReadyOrder(OrderEntity order) {
-		readyOrders.add(order);
-	}
-
 	public ArrayList<OrderEntity> getOrders() {
 		return orders;
-	}
-
-	public void addCompletedOrder(OrderEntity order){
-		completedOrders.add(order);
 	}
 
 	public OrderLineEntity getNextPizza() {
@@ -40,16 +33,24 @@ public class OrderService {
 	}
 
 	public List<OrderEntity> filterDelivery(){
-		List<OrderEntity> deliveryOrders = getOrders().stream()
-			.filter(order -> !order.isWillBePickedUp())
-			.toList();
+		ArrayList<OrderEntity> deliveryOrders = new ArrayList<>();
+		orders.forEach(order -> {
+			if(!order.getReadyOrderLines().isEmpty()
+			&& !order.isWillBePickedUp()) {
+				deliveryOrders.add(order);
+			}
+		});
 		return deliveryOrders;
 	}
 
 	public List<OrderEntity> filterPickup(){
-		List<OrderEntity> pickUpOrders = getOrders().stream()
-			.filter(OrderEntity::isWillBePickedUp)
-			.toList();
+		ArrayList<OrderEntity> pickUpOrders = new ArrayList<>();
+		orders.forEach(order -> {
+			if(!order.getReadyOrderLines().isEmpty()
+			&& order.isWillBePickedUp()) {
+				pickUpOrders.add(order);
+			}
+		});
 		return pickUpOrders;
 	}
 
@@ -74,7 +75,6 @@ public class OrderService {
 
 	public void moveAndFinalize(int orderNumber){
 		ArrayList<OrderEntity> readyOrders = getOrders();
-
 		OrderEntity movingOrder = null;
 		for (OrderEntity order : readyOrders) {
 			if (order.getOrderNumber() == orderNumber) {
@@ -96,13 +96,19 @@ public class OrderService {
 		}
 	}
 
+	public List<OrderEntity> getDisplayOrders() {
+		return orders.stream().
+			filter(order -> !order.getIncomingOrderLines().isEmpty()).
+			toList();
+	}
+
 	public boolean processOrderLine(String id) {
 		OrderLineEntity orderLine = findOrderLine(id);
 		if (orderLine.getProductName().contains("Pizza")) {
 			return true;
 		} else {
-			addToReadyOrderLines(orderLine);
 			checkForEmptiness(orderLine);
+			addToReadyOrderLines(orderLine);
 		}
 		return false;
 	}

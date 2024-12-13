@@ -5,7 +5,6 @@ import kickstart.customer.Customer;
 import kickstart.customer.CustomerManagement;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
-import org.salespointframework.order.OrderStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -30,9 +29,7 @@ public class OrderController {
 	@GetMapping("/incoming_orders")
 	@PreAuthorize("hasRole('BOSS')")
 	public String showIncomingOrders(Model model) {
-		ArrayList<OrderEntity> orders = orderService.getOrders();
-		ArrayList<OrderEntity> unreadyOrders = new ArrayList<>();
-
+		List<OrderEntity> orders = orderService.getDisplayOrders();
 		model.addAttribute("orders", orders);
 		return "incomingorders";
 	}
@@ -61,7 +58,7 @@ public class OrderController {
 
 		model.addAttribute("pickUpOrders", pickUpOrders);
 		model.addAttribute("deliveryOrders", deliveryOrders);
-
+		System.out.println(pickUpOrders);
 		return "readyorders";
 	}
 
