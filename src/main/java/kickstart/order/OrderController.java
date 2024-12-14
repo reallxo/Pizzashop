@@ -29,7 +29,11 @@ public class OrderController {
 	@GetMapping("/incoming_orders")
 	@PreAuthorize("hasRole('BOSS')")
 	public String showIncomingOrders(Model model) {
-		List<OrderEntity> orders = orderService.getDisplayOrders();
+		Customer.Location location = customerManagement.getCurrentSession().getLocation();
+		if(location == null) {
+			return "welcome";
+		}
+		List<OrderEntity> orders = orderService.getDisplayIncomingOrders(location);
 		model.addAttribute("orders", orders);
 		return "incomingorders";
 	}
@@ -44,7 +48,7 @@ public class OrderController {
 		return "redirect:/incoming_orders";
 	}
 	@PostMapping("/finalize_order")
-	public String finalizeOrder(Model model, @RequestParam("id") int orderNumber ){
+	public String finalizeOrder(@RequestParam("id") int orderNumber ){
 
 		orderService.moveAndFinalize(orderNumber);
 		return "redirect:/ready_orders";
@@ -52,13 +56,15 @@ public class OrderController {
 
 	@GetMapping("/ready_orders")
 	public String readyOrders(Model model) {
-
-		List<OrderEntity> deliveryOrders = orderService.filterDelivery();
-		List<OrderEntity> pickUpOrders = orderService.filterPickup();
+		Customer.Location location = customerManagement.getCurrentSession().getLocation();
+		if(location == null) {
+			return "welcome";
+		}
+		List<OrderEntity> deliveryOrders = orderService.filterDelivery(location);
+		List<OrderEntity> pickUpOrders = orderService.filterPickup(location);
 
 		model.addAttribute("pickUpOrders", pickUpOrders);
 		model.addAttribute("deliveryOrders", deliveryOrders);
-		System.out.println(pickUpOrders);
 		return "readyorders";
 	}
 

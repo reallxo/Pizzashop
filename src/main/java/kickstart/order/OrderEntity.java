@@ -1,6 +1,7 @@
 package kickstart.order;
 
 import jakarta.persistence.*;
+import kickstart.customer.Customer;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderLine;
 import org.salespointframework.payment.PaymentMethod;
@@ -24,21 +25,25 @@ public class OrderEntity extends Order {
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus = OrderStatus.OPEN;
 
+	private final Customer.Location location;
     private final int orderNumber;
     private final boolean willBePickedUp;
     int sumProducts = 0;
 
     public OrderEntity(UserAccount.UserAccountIdentifier userAccountIdentifier,
-                       PaymentMethod paymentMethod, int orderNumber, boolean willBePickedUp) {
+                       PaymentMethod paymentMethod, int orderNumber, boolean willBePickedUp,
+					   Customer.Location location) {
         super(userAccountIdentifier, paymentMethod);
         this.orderNumber = orderNumber;
         this.willBePickedUp = willBePickedUp;
+		this.location = location;
     }
 
     public OrderEntity() {
         super();
         this.orderNumber = 0;
         this.willBePickedUp = false;
+		this.location = null;
     }
 
     public boolean checkIfReady() {
@@ -102,7 +107,11 @@ public class OrderEntity extends Order {
 		return willBePickedUp;
 	}
 
-    public void reduceQuantity(OrderLineEntity orderLineEntity) {
+	public Customer.Location getLocation() {
+		return location;
+	}
+
+	public void reduceQuantity(OrderLineEntity orderLineEntity) {
         orderStatus = OrderStatus.IN_PROCESS;
 		if(orderLineEntity.decrementQuantity()){
             incomingOrderLines.remove(orderLineEntity);

@@ -1,6 +1,7 @@
 package kickstart.order;
 
 
+import kickstart.customer.Customer;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -32,26 +33,16 @@ public class OrderService {
 		return null;
 	}
 
-	public List<OrderEntity> filterDelivery(){
-		ArrayList<OrderEntity> deliveryOrders = new ArrayList<>();
-		orders.forEach(order -> {
-			if(!order.getReadyOrderLines().isEmpty()
-			&& !order.isWillBePickedUp()) {
-				deliveryOrders.add(order);
-			}
-		});
-		return deliveryOrders;
+	public List<OrderEntity> filterDelivery(Customer.Location location){
+		return getDisplayReadyOrders(location).stream().
+			filter(order -> !order.isWillBePickedUp() &&
+				!order.getReadyOrderLines().isEmpty()).toList();
 	}
 
-	public List<OrderEntity> filterPickup(){
-		ArrayList<OrderEntity> pickUpOrders = new ArrayList<>();
-		orders.forEach(order -> {
-			if(!order.getReadyOrderLines().isEmpty()
-			&& order.isWillBePickedUp()) {
-				pickUpOrders.add(order);
-			}
-		});
-		return pickUpOrders;
+	public List<OrderEntity> filterPickup(Customer.Location location){
+		return getDisplayReadyOrders(location).stream().
+			filter(order -> order.isWillBePickedUp() &&
+				!order.getReadyOrderLines().isEmpty()).toList();
 	}
 
 	public OrderLineEntity findOrderLine(String iD) {
@@ -96,10 +87,18 @@ public class OrderService {
 		}
 	}
 
-	public List<OrderEntity> getDisplayOrders() {
-		return orders.stream().
-			filter(order -> !order.getIncomingOrderLines().isEmpty()).
-			toList();
+	public List<OrderEntity> getDisplayReadyOrders(Customer.Location location) {
+		return orders.stream().filter(order -> order.getLocation() == location).toList();
+	}
+
+	public List<OrderEntity> getDisplayIncomingOrders(Customer.Location location) {
+		ArrayList<OrderEntity> displayOrders = new ArrayList<>();
+		orders.forEach(order -> {
+			if(order.getLocation() == location && !order.getIncomingOrderLines().isEmpty()) {
+				displayOrders.add(order);
+			}
+		});
+		return displayOrders;
 	}
 
 	public boolean processOrderLine(String id) {
