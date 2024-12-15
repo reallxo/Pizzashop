@@ -33,8 +33,14 @@ public class OrderEntity extends Order {
     public OrderEntity(UserAccount.UserAccountIdentifier userAccountIdentifier,
                        PaymentMethod paymentMethod, int orderNumber, boolean willBePickedUp,
 					   Customer.Location location) {
-        super(userAccountIdentifier, paymentMethod);
-        this.orderNumber = orderNumber;
+		super(userAccountIdentifier, paymentMethod);
+        if(orderNumber < 0) {
+			throw new IllegalArgumentException("Order number cannot be negative");
+		}
+		if (location == null) {
+			throw new NullPointerException("Location cannot be null");
+		}
+		this.orderNumber = orderNumber;
         this.willBePickedUp = willBePickedUp;
 		this.location = location;
     }
@@ -56,9 +62,8 @@ public class OrderEntity extends Order {
         }
         if(sumReadyOrders == sumProducts) {
             orderStatus = OrderStatus.READY;
-
         }
-        return sumReadyOrders == orderNumber;
+        return sumReadyOrders == sumProducts;
     }
 
     public void pay() {
@@ -73,18 +78,6 @@ public class OrderEntity extends Order {
             sumProducts += orderLine.getQuantity().getAmount().intValue();
             incomingOrderLines.add(new OrderLineEntity(orderLine, this.orderNumber));
         }
-    }
-
-    public void deliver() {
-        //TODO
-    }
-
-    public void cancel() {
-        //TODO
-    }
-
-    public void pickUp() {
-        //TODO
     }
 
     public List<OrderLineEntity> getIncomingOrderLines() {
@@ -112,19 +105,31 @@ public class OrderEntity extends Order {
 	}
 
 	public void reduceQuantity(OrderLineEntity orderLineEntity) {
-        orderStatus = OrderStatus.IN_PROCESS;
+        if(orderLineEntity == null) {
+			throw new NullPointerException("OrderLineEntity cannot be null");
+		}
+		if(!incomingOrderLines.contains(orderLineEntity)) {
+			throw new IllegalArgumentException("OrderLineEntity " + orderLineEntity + " is not in incomingOrderLines");
+		}
+		orderStatus = OrderStatus.IN_PROCESS;
 		if(orderLineEntity.decrementQuantity()){
-            incomingOrderLines.remove(orderLineEntity);
+			incomingOrderLines.remove(orderLineEntity);
         }
     }
 
-    public void addOrderLineEntity(OrderLineEntity orderLineEntity) {
-        for (OrderLineEntity e : readyOrderLines) {
+    public void addToReadyOrderLines(OrderLineEntity orderLineEntity) {
+        if (orderLineEntity == null) {
+			throw new NullPointerException("OrderLineEntity cannot be null");
+		}
+		for (OrderLineEntity e : readyOrderLines) {
             if (e.equals(orderLineEntity)) {
                 e.incrementQuantity();
                 return;
             }
         }
+		if(orderLineEntity.getNumberOrder() != orderNumber) {
+			throw new IllegalArgumentException("Order number does not match.");
+		}
         readyOrderLines.add(new OrderLineEntity(orderLineEntity, this.orderNumber));
     }
 }

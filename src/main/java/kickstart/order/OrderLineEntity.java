@@ -10,8 +10,11 @@ import org.salespointframework.order.OrderLine;
 import java.util.Objects;
 import java.util.UUID;
 
+
+
 @Entity
 public class OrderLineEntity {
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private final String iD;
@@ -20,8 +23,7 @@ public class OrderLineEntity {
 	private int quantity;
 	private final int numberOrder;
 
-	public OrderLineEntity(OrderLine orderLine, int numberOrder) {
-
+	OrderLineEntity(OrderLine orderLine, int numberOrder) {
 		iD = UUID.randomUUID().toString();
 		productName = orderLine.getProductName();
 		productId = orderLine.getProductIdentifier();
@@ -29,12 +31,19 @@ public class OrderLineEntity {
 		this.numberOrder = numberOrder;
 	}
 
-	public OrderLineEntity(OrderLineEntity orderLine, int numberOrder) {
-
+	OrderLineEntity(OrderLineEntity orderLine, int numberOrder) {
 		iD = UUID.randomUUID().toString();
 		productName = orderLine.getProductName();
 		productId = orderLine.getProductId();
 		quantity = 1;
+		this.numberOrder = numberOrder;
+	}
+
+	public OrderLineEntity(Product.ProductIdentifier productId, String productName, int quantity, int numberOrder) {
+		iD = UUID.randomUUID().toString();
+		this.productId = productId;
+		this.productName = productName;
+		this.quantity = quantity;
 		this.numberOrder = numberOrder;
 	}
 
@@ -55,6 +64,9 @@ public class OrderLineEntity {
 	}
 
 	public boolean decrementQuantity() {
+		if(quantity == 0) {
+			throw new IllegalStateException("Cannot decrement quantity zero.");
+		}
 		quantity--;
 		return quantity == 0;
 	}

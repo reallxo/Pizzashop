@@ -7,6 +7,12 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Handles all Objects from {@link OrderEntity} being instantiated
+ *
+ *
+ *
+ */
 @Service
 public class OrderService {
 	ArrayList<OrderEntity> orders = new ArrayList<>();
@@ -15,6 +21,14 @@ public class OrderService {
 	public OrderService() {}
 
 	public void addOrder(OrderEntity order) {
+		if(order == null) {
+			throw new NullPointerException("order is null");
+		}
+		orders.forEach(orderEntity -> {
+			if(orderEntity.getOrderNumber() == order.getOrderNumber()) {
+				throw new IllegalArgumentException("Order with same number already exists");
+			}
+		});
 		orders.add(order);
 	}
 
@@ -56,11 +70,15 @@ public class OrderService {
 		return null;
 	}
 
-	public void checkForEmptiness(OrderLineEntity orderLine) {
+	public void updateIncomingOrders(OrderLineEntity orderLine) {
+		if (orderLine == null) {
+			throw new NullPointerException("orderLine is null");
+		}
 		for(OrderEntity order : orders) {
 			if(order.getOrderNumber() == orderLine.getNumberOrder()) {
 				order.reduceQuantity(orderLine);
 			}
+			return;
 		}
 	}
 
@@ -73,40 +91,44 @@ public class OrderService {
 				break;
 			}
 		}
-		completedOrders.add(movingOrder);
-		readyOrders.remove(movingOrder);
+		if (movingOrder != null) {
+			completedOrders.add(movingOrder);
+			readyOrders.remove(movingOrder);
+		}
 	}
 
 	public void addToReadyOrderLines(OrderLineEntity orderLine) {
+		if(orderLine == null) {
+			throw new NullPointerException("orderLine is null");
+		}
 		for(OrderEntity order : orders) {
 			if(order.getOrderNumber() == orderLine.getNumberOrder()) {
-				order.addOrderLineEntity(orderLine);
+				order.addToReadyOrderLines(orderLine);
 				order.checkIfReady();
 				return;
 			}
 		}
 	}
 
-	public List<OrderEntity> getDisplayReadyOrders(Customer.Location location) {
+	private List<OrderEntity> getDisplayReadyOrders(Customer.Location location) {
 		return orders.stream().filter(order -> order.getLocation() == location).toList();
 	}
 
 	public List<OrderEntity> getDisplayIncomingOrders(Customer.Location location) {
-		ArrayList<OrderEntity> displayOrders = new ArrayList<>();
-		orders.forEach(order -> {
-			if(order.getLocation() == location && !order.getIncomingOrderLines().isEmpty()) {
-				displayOrders.add(order);
-			}
-		});
-		return displayOrders;
+		return orders.stream().
+			filter(order -> order.getLocation() == location && !order.getIncomingOrderLines().isEmpty()).
+			toList();
 	}
 
 	public boolean processOrderLine(String id) {
 		OrderLineEntity orderLine = findOrderLine(id);
+		if(orderLine == null) {
+			return false;
+		}
 		if (orderLine.getProductName().contains("Pizza")) {
 			return true;
 		} else {
-			checkForEmptiness(orderLine);
+			updateIncomingOrders(orderLine);
 			addToReadyOrderLines(orderLine);
 		}
 		return false;

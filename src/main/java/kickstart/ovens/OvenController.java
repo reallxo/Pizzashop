@@ -44,7 +44,7 @@ public class OvenController {
 		OrderLineEntity orderLine = orderService.getNextPizza();
 		if(ovenManager.isOvenAvailable(id) && orderLine != null){
 			ovenManager.occupyOven(id, orderLine);
-			orderService.checkForEmptiness(orderLine);
+			orderService.updateIncomingOrders(orderLine);
 		}
 		return "redirect:/ovens";
 	}
@@ -55,7 +55,7 @@ public class OvenController {
 		OrderLineEntity orderLine = orderService.findOrderLine(pizzaId);
 		if(ovenManager.isOvenAvailable() && orderLine != null){
 			ovenManager.occupyOven(orderLine);
-			orderService.checkForEmptiness(orderLine);
+			orderService.updateIncomingOrders(orderLine);
 		}
 		return "redirect:/incoming_orders";
 	}
