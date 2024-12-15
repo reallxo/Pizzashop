@@ -9,8 +9,8 @@
     <section layout:fragment="content">
         <h1 th:text="#{catalog.text}"></h1>
             <br>
-            <h3>
-                <a th:text="#{catalog.createcustompizza}" th:href=@{/custompizza}></a>
+            <h3 class="customPizzaLink" th:inline="text">
+              [[#{catalog.createcustompizza}]] <a th:href="@{/custompizza.html}">Custom Pizza</a>
             </h3>
             <table class="ui celled table">
                 <thead>
