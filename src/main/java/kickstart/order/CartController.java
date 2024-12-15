@@ -1,6 +1,8 @@
 package kickstart.order;
 
 import kickstart.catalog.CatalogItem;
+import kickstart.customer.Customer;
+import kickstart.customer.CustomerManagement;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
@@ -31,6 +33,7 @@ public class CartController {
 	private static int orderCount = 0;
 
 	private final Catalog catalog;
+	private final CustomerManagement customerManagement;
 	UniqueInventory<UniqueInventoryItem> inventory;
 	private final OrderService orderService;
 
@@ -40,11 +43,12 @@ public class CartController {
 	}
 
 	public CartController(OrderManagement<OrderEntity> orderManagement,
-						  UniqueInventory<UniqueInventoryItem> inventory, @Qualifier("catalog") Catalog catalog, OrderService orderService) {
+						  UniqueInventory<UniqueInventoryItem> inventory, @Qualifier("catalog") Catalog catalog, OrderService orderService, CustomerManagement customerManagement) {
 		this.orderManagement = orderManagement;
 		this.inventory = inventory;
 		this.catalog = catalog;
 		this.orderService = orderService;
+		this.customerManagement = customerManagement;
 	}
 
 	@PostMapping("/add")
@@ -85,15 +89,20 @@ public class CartController {
 			});
 		});
 
+		Customer.Location location = customerManagement.getCurrentSession().getLocation();
+		if(location == null) {
+			return "welcome";
+		}
 		boolean isPickup = "pickup".equals(deliveryOption); // Abholen oder Liefern
-		OrderEntity order = new OrderEntity(userAccount.getId(), Cash.CASH, orderCount, isPickup);
-		orderCount++;
+
+		OrderEntity order = new OrderEntity(userAccount.getId(), Cash.CASH, orderCount, isPickup, location);
 
 		cart.addItemsTo(order);
 		orderManagement.payOrder(order);
 		order.pay();
 		cart.clear();
 		orderService.addOrder(order);
+		orderCount++;
 		return "redirect:/checkout";
 	}
 
