@@ -39,6 +39,7 @@ class OrderServiceTest {
 		testOrder1 = new OrderEntity(userId, Cash.CASH, 1, false, Customer.Location.ALTSTADT);
 		cart.addItemsTo(testOrder1);
 		cart.clear();
+		orderService.addOrder(testOrder1);
 		testOrder1.pay();
 
 		cart.addOrUpdateItem(displayItem3, 1);
@@ -50,8 +51,6 @@ class OrderServiceTest {
 		testOrderLine1 = testOrder1.getIncomingOrderLines().getFirst();
 		testOrderLine2 = testOrder1.getIncomingOrderLines().getLast();
 		testOrderLine3 = testOrder2.getIncomingOrderLines().getFirst();
-
-		orderService.addOrder(testOrder1);
 	}
 
 	@AfterEach

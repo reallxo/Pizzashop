@@ -10,13 +10,26 @@ import org.salespointframework.useraccount.UserAccount;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Extends Salespoint's {@link Order} class with new functions.
+ */
+
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class OrderEntity extends Order {
+	/**
+	 * Saves multiple {@link OrderLineEntity} inside a list representing the products
+	 * that have not been processed yet.
+	 */
     @OneToMany(
         cascade = {CascadeType.ALL}
     )
     private List<OrderLineEntity> incomingOrderLines = new ArrayList<>();
+
+	/**
+	 * Saves the {@link OrderLineEntity} inside a list that are already processed.
+	 */
     @OneToMany(
         cascade = {CascadeType.ALL}
     )
@@ -25,11 +38,33 @@ public class OrderEntity extends Order {
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus = OrderStatus.OPEN;
 
+	/**
+	 * Saves restaurant where the order was placed.
+	 */
 	private final Customer.Location location;
+	/**
+	 * Saves the unique number of the order that also {@link OrderLineEntity} receives.
+	 */
     private final int orderNumber;
-    private final boolean willBePickedUp;
-    int sumProducts = 0;
 
+	/**
+	 * The customer gets the option to let the order be delivered or picking it up
+	 * from the restaurant by themselves.
+	 */
+    private final boolean willBePickedUp;
+
+	/**
+	 * Helps to compare how many products have been processed so far.
+	 */
+	int sumProducts = 0;
+
+	/**
+	 * @param userAccountIdentifier Attribute of {@link Order}
+	 * @param paymentMethod Attribute of {@link Order}
+	 * @param orderNumber number of order
+	 * @param willBePickedUp opposite of willBeDelivered
+	 * @param location designation for restaurant
+	 */
     public OrderEntity(UserAccount.UserAccountIdentifier userAccountIdentifier,
                        PaymentMethod paymentMethod, int orderNumber, boolean willBePickedUp,
 					   Customer.Location location) {
@@ -45,6 +80,10 @@ public class OrderEntity extends Order {
 		this.location = location;
     }
 
+
+	/**
+	 * Only relevant for SpringBoot
+	 */
     public OrderEntity() {
         super();
         this.orderNumber = 0;
@@ -52,6 +91,14 @@ public class OrderEntity extends Order {
 		this.location = null;
     }
 
+
+	/**
+	 * Method is responsible to change the order state to {@link OrderStatus} READY
+	 * the moment every product is in readyOrderLines.
+	 *
+	 * @return whether all products from order saved in lists of {@link OrderLineEntity}
+	 * have been processed.
+	 */
     public boolean checkIfReady() {
         int sumReadyOrders = 0;
         if(!incomingOrderLines.isEmpty() || orderStatus != OrderStatus.IN_PROCESS) {
@@ -66,6 +113,12 @@ public class OrderEntity extends Order {
         return sumReadyOrders == sumProducts;
     }
 
+
+	/**
+	 * Changes the {@link OrderStatus} to PAID
+	 * <p>is only supposed to be called in the {@link CartController}</p>
+	 * @throws IllegalStateException if the state is not OPEN, e.g. if it is already PAID.
+	 */
     public void pay() {
         if (super.getOrderLines().isEmpty()) {
             return;
@@ -104,6 +157,13 @@ public class OrderEntity extends Order {
 		return location;
 	}
 
+	/**
+	 * Decrements the quantity of the inside incomingOrderLines located product,
+	 * and removes it in case the new quantity is zero.
+	 *
+	 * @param orderLineEntity the product of which the quantity will be decremented.
+	 * @throws IllegalArgumentException when incomingOrderLines does not contain orderLineEntity
+	 */
 	public void reduceQuantity(OrderLineEntity orderLineEntity) {
         if(orderLineEntity == null) {
 			throw new NullPointerException("OrderLineEntity cannot be null");
@@ -117,6 +177,15 @@ public class OrderEntity extends Order {
         }
     }
 
+	/**
+	 * This method will be called when a product's process has finished.
+	 * It's {@link OrderLineEntity} quantity is either incremented or it will be
+	 * copied into readyOrderLines with quantity 1;
+	 *
+	 * @param orderLineEntity the product that will be added to readyOrderLines
+	 * @throws IllegalArgumentException if the entities orderNumber does not match with
+	 * order's order number.
+	 */
     public void addToReadyOrderLines(OrderLineEntity orderLineEntity) {
         if (orderLineEntity == null) {
 			throw new NullPointerException("OrderLineEntity cannot be null");

@@ -96,13 +96,13 @@ public class CartController {
 		boolean isPickup = "pickup".equals(deliveryOption); // Abholen oder Liefern
 
 		OrderEntity order = new OrderEntity(userAccount.getId(), Cash.CASH, orderCount, isPickup, location);
-		orderCount++;
 
 		cart.addItemsTo(order);
 		orderManagement.payOrder(order);
 		order.pay();
 		cart.clear();
 		orderService.addOrder(order);
+		orderCount++;
 		return "redirect:/checkout";
 	}
 

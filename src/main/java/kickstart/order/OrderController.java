@@ -44,7 +44,6 @@ public class OrderController {
 			request.setAttribute("pizzaId", item);
 			return "forward:/ovens/process";
 		}
-		System.out.println(item);
 		return "redirect:/incoming_orders";
 	}
 	@PostMapping("/finalize_order")
