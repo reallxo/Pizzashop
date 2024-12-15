@@ -150,6 +150,7 @@ main p {
 .socials {
   display: flex;
   gap: 2vw;
+  position: absolute;
 }
 .socials a {
   background-color: white;
@@ -187,8 +188,14 @@ main p {
 #logout-button form {
   margin: 0 0;
   border: none;
-  position: relative;
+  position: absolute;
 }
+form#logout-button {
+  border: none;
+  position: absolute;
+}
+
+
 #logout-button button {
   padding: 1em 2em;
   border: none;
@@ -197,9 +204,10 @@ main p {
   justify-content: center;
   align-items: center;
   position: relative;
-  left: 1200px;
-  top: -15vh;
-  font-size: 25px;
+  right: -85vw;
+  top: calc(0vh - 110px);
+  font-size: 30px;
+  font-weight: 700;
   box-shadow: 2px 2px 50px rgba(213, 14, 14, 1);
 }
 #logout-button button::before {
@@ -211,7 +219,7 @@ main p {
   z-index: -1;
 }
 #logout-button button:hover::before {
-  z-index: 0;
+  z-index: 1;
   color: var(--text-clr);
   box-shadow:
     20px 0 30px rgba(243, 139, 168, 0.5),
@@ -220,15 +228,22 @@ main p {
   transition: 0.2s;
 }
 #logout-button button:hover {
-  font-size: 27px;
+  scale: 120%;
+  font-weight: 800;
   transition: 0.2s;
-  scale: 115%;
 }
 #topbar ul {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2em;
+  gap: 30px;
+}
+#topbar a.item{
+  padding: 10px;
+  border: rgba(94, 3, 150, 0.2) 5px solid;
+
+  border-radius: 10px;
+background-color: skyblue;
 }
 .flex-item:hover h3 {
   color: var(--base-clr);
@@ -308,7 +323,6 @@ div.login-wrapper {
   backdrop-filter: blur(20px);
   padding: 30px 50px 50px 50px;
   position: relative;
-  scale: 90%;
 
 }
 
