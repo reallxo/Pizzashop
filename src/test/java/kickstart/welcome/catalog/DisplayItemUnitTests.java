@@ -30,6 +30,9 @@ public class DisplayItemUnitTests {
         when(ingredient1.getName()).thenReturn("Ingredient 1");
         when(ingredient2.getName()).thenReturn("Ingredient 2");
 
+		when(ingredient1.getDisplayName()).thenReturn("Ingredient 1");
+		when(ingredient2.getDisplayName()).thenReturn("Ingredient 2");
+
         when(ingredient1.getPrice()).thenReturn(Money.of(3, EURO));
         when(ingredient2.getPrice()).thenReturn(Money.of(5, EURO));
 
@@ -49,7 +52,7 @@ public class DisplayItemUnitTests {
         assertTrue(testDisplayItem.getCategories().get().anyMatch(category -> category.equals("displayItem")));
 
         // Then test one with values
-        testDisplayItem = new DisplayItem("Test","Test", Metric.UNIT, "/resources/assets/catalog/Cola.jpg");
+        testDisplayItem = new DisplayItem("TestItem","Test", Metric.UNIT, "/resources/assets/catalog/Cola.jpg");
         assertEquals("Test", testDisplayItem.getName());
         assertEquals(Metric.UNIT, testDisplayItem.getMetric());
         assertEquals(ZERO_EURO, testDisplayItem.getPrice());
