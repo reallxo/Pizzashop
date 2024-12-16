@@ -9,7 +9,10 @@
     <title>Account Details</title>
   </head>
   <body>
-    <section layout:fragment="content">
+
+
+  <section layout:fragment="content">
+    <div class="login-wrapper">
       <h1 th:text="#{myaccount.title}">Account Details</h1>
 
       <h4 th:text="#{myaccount.firstname}">Vorname</h4>
@@ -26,6 +29,7 @@
 
       <h4 th:text="#{myaccount.phone}">Telefon</h4>
       <span th:text="${customer_phone}"></span>
+    </div>
     </section>
   </body>
 </html>
