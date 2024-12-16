@@ -28,12 +28,7 @@ class InventoryInitializer implements DataInitializer {
 	@Override
 	public void initialize() {
 		// Iterate over ProductCatalog and save the items to the inventory
-		catalog.findByCategory("ingredient").forEach(ingredient -> {
-			if (inventory.findByProduct(ingredient).isEmpty()) {
-				inventory.save(new UniqueInventoryItem(ingredient, Quantity.of(10, ingredient.getMetric())));
-			}
-		});
-
-		System.out.println("Inventory initialized");
+		catalog.findByCategory("ingredient").forEach(ingredient -> inventory.save(new UniqueInventoryItem(ingredient, Quantity.of(10, ingredient.getMetric())))
+		);
 	}
 }

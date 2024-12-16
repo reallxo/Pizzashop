@@ -3,6 +3,8 @@ package kickstart.catalog;
 import java.util.Map;
 
 import javax.money.MonetaryAmount;
+
+import org.jetbrains.annotations.NotNull;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.quantity.Metric;
@@ -26,6 +28,12 @@ public abstract class CatalogItem extends Product {
      */
     protected @NonNull Metric _metric;
 
+	/**
+	 * This stores the name displayed on the catalog,
+	 * this hides the actual name referencing to the specific branch shop.
+	 */
+	protected @NonNull String displayName;
+
     @SuppressWarnings({ "deprecation" })
     public CatalogItem() {
     }
@@ -38,9 +46,9 @@ public abstract class CatalogItem extends Product {
      * @param price  must not be null.
      * @param metric must not be null.
      */
-    public CatalogItem(String name, MonetaryAmount price, Metric metric) {
+    public CatalogItem(@NotNull String displayName, String name, MonetaryAmount price, Metric metric) {
         super(name, price, metric);
-
+		this.displayName = displayName;
         this._metric = metric;
     }
 
@@ -74,4 +82,8 @@ public abstract class CatalogItem extends Product {
      * {@link Metric} attatched.
      */
     abstract public Map<CatalogItem, Quantity> getIngredients();
+
+	public String getDisplayName() {
+		return displayName;
+	}
 }

@@ -68,13 +68,12 @@ public class DisplayItem extends CatalogItem {
      * @param metric   must not be null.
      * @param imageURL must not be null or empty.
      */
-    public DisplayItem(String name, Metric metric, String imageURL) {
-        super(name, ZERO_EURO, metric);
+    public DisplayItem(String displayName, String name, Metric metric, String imageURL) {
+        super(displayName, name, ZERO_EURO, metric);
         Assert.notNull(imageURL, "ImageURL must not be null!");
         if (imageURL.equals("")) {
             throw new IllegalArgumentException("ImageURL must not be empty!");
         }
-
         this.imageURL = imageURL;
         addCategory("displayItem");
     }
@@ -137,7 +136,7 @@ public class DisplayItem extends CatalogItem {
 
         StringBuilder strBuilder = new StringBuilder();
         ingredients.forEach(ingredient -> {
-            strBuilder.append(ingredient.getName() + ", ");
+            strBuilder.append(ingredient.getDisplayName() + ", ");
         });
 
         strBuilder.replace(strBuilder.length() - 2, strBuilder.length(), "");
