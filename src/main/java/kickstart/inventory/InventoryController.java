@@ -7,6 +7,7 @@ import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,46 +17,57 @@ import kickstart.customer.CustomerManagement;
 import kickstart.customer.Customer.Location;
 import kickstart.catalog.ProductCatalog;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Controller
 class InventoryController {
-	private final UniqueInventory<UniqueInventoryItem> svs_inventory;
-	private final UniqueInventory<UniqueInventoryItem> as_inventory;
-	private final UniqueInventory<UniqueInventoryItem> neus_inventory;
-	private final CustomerManagement customerManagement;
 
-	InventoryController(UniqueInventory<UniqueInventoryItem> svs_inventory, UniqueInventory<UniqueInventoryItem> as_inventory, UniqueInventory<UniqueInventoryItem> neus_inventory, CustomerManagement customerManagement) {
-		this.svs_inventory = svs_inventory;
-		this.as_inventory = as_inventory;
-		this.neus_inventory = neus_inventory;
+	private final UniqueInventory<UniqueInventoryItem> inventory;
+	private final CustomerManagement customerManagement;
+	private final ProductCatalog catalog;
+
+	InventoryController(UniqueInventory<UniqueInventoryItem> inventory, ProductCatalog catalog, CustomerManagement customerManagement) {
+		this.catalog = catalog;
+		this.inventory = inventory;
 		this.customerManagement = customerManagement;
 	}
 	@GetMapping("/inventory")
 	@PreAuthorize("hasRole('BOSS')")
 	String inventory(Model model) {
-
-		if (customerManagement.getCurrentSession().getLocation() != null) {
-
-			switch (customerManagement.getCurrentSession().getLocation().toString()) {
-				case "Suedvorstadt":
-					model.addAttribute("inventory", svs_inventory);
-					break;
-				case "Altstadt":
-					model.addAttribute("inventory", as_inventory);
-					break;
-				case "Neustadt":
-					model.addAttribute("inventory", neus_inventory);
-					break;
-			}
+		if (customerManagement.getCurrentSession().getLocation() == null) {
+			return "welcome";
 		}
+		model.addAttribute("inventory", getBranchInventory());
+		model.addAttribute("branch", customerManagement.getCurrentSession().getLocation().toString());
 		return "inventory";
 	}
 	@PostMapping("/inventory")
-	public String addToStock(@RequestParam("inventory") UniqueInventory<UniqueInventoryItem> inventory, @RequestParam int addedQuantity, @RequestParam("id") UniqueInventoryItem.InventoryItemIdentifier id, Model model) {
+	public String addToStock(@RequestParam int addedQuantity, @RequestParam("id") UniqueInventoryItem.InventoryItemIdentifier id, Model model) {
 		inventory.findById(id).ifPresent(value -> {
 			value.increaseQuantity(Quantity.of(addedQuantity, value.getQuantity().getMetric()));
 			inventory.save(value);
 		});
-		model.addAttribute("inventory", inventory.findAll());
+		model.addAttribute("inventory", getBranchInventory());
 		return "inventory";
+	}
+
+	@Transactional
+	protected List<UniqueInventoryItem> getBranchInventory() {
+		List<UniqueInventoryItem> branchInventoryItems = new ArrayList<>();
+		if (customerManagement.getCurrentSession().getLocation() != null) {
+			switch (customerManagement.getCurrentSession().getLocation().toString()) {
+				case "Suedvorstadt":
+					catalog.findByCategory("SuedvorstadtIngredient").forEach(item -> inventory.findByProduct(item).ifPresent(branchInventoryItems::add));
+					break;
+				case "Altstadt":
+					catalog.findByCategory("AltstadtIngredient").forEach(item -> inventory.findByProduct(item).ifPresent(branchInventoryItems::add));
+					break;
+				case "Neustadt":
+					catalog.findByCategory("NeustadtIngredient").forEach(item -> inventory.findByProduct(item).ifPresent(branchInventoryItems::add));
+					break;
+			}
+		}
+		return branchInventoryItems;
 	}
 }

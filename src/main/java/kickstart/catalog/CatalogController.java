@@ -58,7 +58,11 @@ public class CatalogController {
 
     @GetMapping("/catalog")
     String catalog(Model model) {
+		if (customerManagement.getCurrentSession().getLocation() == null) {
+			return "welcome";
+		}
 		if (customerManagement.getCurrentSession().getLocation() != null) {
+			model.addAttribute("branch", customerManagement.getCurrentSession().getLocation().toString());
 			switch (customerManagement.getCurrentSession().getLocation().toString()) {
 				case "Suedvorstadt":
 					model.addAttribute("pizza", catalog.findByCategory("SuedvorstadtPizza"));
