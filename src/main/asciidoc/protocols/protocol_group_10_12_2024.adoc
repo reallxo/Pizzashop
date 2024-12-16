@@ -1,0 +1,75 @@
+= Protokoll Gruppe 30
+
+Treffen am 04.12.2024
+
+Ort:      SE2/102
+Beginn:   13:00
+Ende:     13:30
+
+__Schriftführer:__ Sergey Kreis
+
+*Nächstes Treffen:* +
+10.12.2024, 20 Uhr, online
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Sergey Kreis (Scrum Master)
+- Khanh Nam Ha
+- Louis Jörg Großholz
+- Max Schlesinger
+- Maximilian Bär
+- Oliver Fritz
+
+== Bemerkungen
+- Issues eventuell aufsplitten weil sie zu allgemein sind
+- Mitarbeiter einer Filiale sollen nur die Bestellungen aus der jeweiligen Filiale sehen
+- mehr Test-Coverage (bis zum nächsten Meilenstein mindestens 60%)
+- Java-Docs machen
+. Simon wollte alles Geplante wissen (siehe aktueller Stand)
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|-     |-       |-      |-
+|===
+
+
+== Aktueller Stand
+Für die nächste Zeit sind mehrere Sachen geplant.
+Catalog/Inventory:
+- Essgarnitur und Filialen implementieren
+- verschiedene Kataloge Problem beheben
+Order/Cart:
+- incoming orders Tab für Bäcker
+- delivery Tab für Lieferanten
+- Bestellungen abschließen
+Managment:
+- Ofen Statistik
+- bis nächste Woche auf jeden Fall angehen und am besten auch gleich fertigstellen
+Account:
+- Staff sieht noch nicht die incoming orders
+- Boss soll nicht löschbar sein
+- Daten-Rework
+- Fehlermeldungen in Register/Login Ansicht verbessern
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#25     |Create coherent GUI      |GUI isn't coherent            |Louis                |Planned
+|#26     |Make it possible to complete orders     |Orders can't get finished right now, they are only 'paid' but not delivered etc.          |Maximilian und Max                |Planned
+|#27     |Borrow set and calculate caution      |Add possibility to rent 'Essgarnitur' for 15€           |Oliver, Clemens und Maximilian                |Planned
+|#29     |Useraccount Data Rework      |Multiple changes for the account settings, details on the issue page           |Sergey und Marius                |Planned
+|#30     |Improve user management     |Multiple changes for the user management settings, details on the issue page           |Oliver               |Planned
+|#31     |Improve oven functionality     |Multiple changes for the oven functionality, details on the issue page           |Oliver                |Planned
+|#32     |Attach Image to DisplayItem     |Add a link between DisplayItems and pictures and Change UI accordingly       |Oliver                |Planned
+|===
