@@ -2,10 +2,20 @@ package kickstart.order;
 
 
 import kickstart.customer.Customer;
+import kickstart.management.Time;
+import org.javamoney.moneta.Money;
+import org.salespointframework.time.BusinessTime;
 import org.springframework.stereotype.Service;
 
+import javax.money.MonetaryAmount;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 /**
  * Handles all Objects from {@link OrderEntity} being instantiated in {@link CartController}
@@ -77,6 +87,70 @@ public class OrderService {
 	 * @return the list of orders staff sees when going to "Ready Orders"
 	 * in the table of orders that have to be delivered.
 	 */
+
+	/**
+	 * @return list of all completed orders
+	 */
+	public List<OrderEntity> getCompletedOrders() {
+		return completedOrders;
+	}
+
+	public MonetaryAmount getRevenueLastWeek() {
+		MonetaryAmount total = Money.of(0, "EUR");
+		for (OrderEntity order : getCompletedOrdersFromLastWeek()) {
+			total = total.add(order.getTotal());
+		}
+		return total;
+	}
+
+	/**
+	 *
+	 * @return list of all completed orders from last calendar week
+	 */
+	public List<OrderEntity> getCompletedOrdersFromLastWeek() {
+		Time time = new Time();
+
+		int[] lastWeekArray = time.getLastCalendarWeek(); // Letzte KW und Jahr
+		int lastWeek = lastWeekArray[0];
+		int lastWeekYear = lastWeekArray[1];
+
+		return completedOrders.stream()
+			.filter(order -> {
+				LocalDate completionDate = order.getDateCreated().toLocalDate();
+				int orderWeek = completionDate.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
+				int orderYear = completionDate.getYear();
+				return orderWeek == lastWeek && orderYear == lastWeekYear;
+			})
+			.collect(Collectors.toList());
+	}
+
+
+
+	public MonetaryAmount getRevenueThisWeek() {
+		MonetaryAmount total = Money.of(0, "EUR");
+		for (OrderEntity order : getCompletedOrdersFromThisWeek()) {
+			total = total.add(order.getTotal());
+		}
+		return total;
+	}
+
+	public List<OrderEntity> getCompletedOrdersFromThisWeek() {
+		Time time = new Time();
+
+		int[] WeekArray = time.getCalendarWeek(); // Letzte KW und Jahr
+		int week = WeekArray[0];
+		int weekYear = WeekArray[1];
+
+		return completedOrders.stream()
+			.filter(order -> {
+				LocalDate completionDate = order.getDateCreated().toLocalDate();
+				int orderWeek = completionDate.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
+				int orderYear = completionDate.getYear();
+				return orderWeek == week && orderYear == weekYear;
+			})
+			.collect(Collectors.toList());
+	}
+
 	public List<OrderEntity> filterDelivery(Customer.Location location){
 		return getDisplayReadyOrders(location).stream().
 			filter(order -> !order.isWillBePickedUp() &&
@@ -209,4 +283,6 @@ public class OrderService {
 		}
 		return false;
 	}
+
+
 }
