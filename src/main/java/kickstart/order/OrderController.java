@@ -27,7 +27,7 @@ public class OrderController {
 	}
 
 	@GetMapping("/incoming_orders")
-	@PreAuthorize("hasRole('BOSS')")
+	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	public String showIncomingOrders(Model model) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if(location == null) {
@@ -54,6 +54,7 @@ public class OrderController {
 	}
 
 	@GetMapping("/ready_orders")
+	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	public String readyOrders(Model model) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if(location == null) {

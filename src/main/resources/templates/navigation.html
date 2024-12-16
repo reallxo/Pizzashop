@@ -60,7 +60,7 @@
                     class="item"
                     href="incomingorders.html"
                     th:href="@{/incoming_orders}"
-                    sec:authorize="hasAnyRole('BOSS')"
+                    sec:authorize="hasAnyRole('BOSS','STAFF')"
                     th:text="#{nav.incoming.orders}"
            >Incoming Orders</a
            >

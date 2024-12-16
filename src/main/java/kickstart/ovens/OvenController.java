@@ -9,6 +9,7 @@ import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,6 +35,7 @@ public class OvenController {
 	}
 
 	@GetMapping("/ovens")
+	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	public String ovens(Model model) {
 		model.addAttribute("ovens", ovenManager.getOvens());
 		return "ovens";

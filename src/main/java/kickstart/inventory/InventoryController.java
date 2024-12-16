@@ -33,7 +33,7 @@ class InventoryController {
 		this.customerManagement = customerManagement;
 	}
 	@GetMapping("/inventory")
-	@PreAuthorize("hasRole('BOSS')")
+	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	String inventory(Model model) {
 		if (customerManagement.getCurrentSession().getLocation() == null) {
 			return "welcome";
