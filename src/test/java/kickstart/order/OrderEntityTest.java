@@ -26,8 +26,8 @@ class OrderEntityTest {
 		UserAccount.UserAccountIdentifier userId = UserAccount.UserAccountIdentifier.of("testAccount");
 		orderTest = new OrderEntity(userId, Cash.CASH, 1, false, Customer.Location.ALTSTADT);
 
-		DisplayItem product1 = new DisplayItem("Pizza Peperoni", Metric.UNIT, "path/to/image");
-		DisplayItem product2 = new DisplayItem("Cola", Metric.UNIT, "path/to/image");
+		DisplayItem product1 = new DisplayItem("Pizza Peperoni","PizzaPeperoni", Metric.UNIT, "path/to/image");
+		DisplayItem product2 = new DisplayItem("Cola", "Cola", Metric.UNIT, "path/to/image");
 		orderLineTest1 = new OrderLineEntity(product1.getId(), product1.getName(), 2, 1);
 		orderLineTest2 = new OrderLineEntity(product2.getId(), product2.getName(), 2, 1);
 
@@ -63,7 +63,7 @@ class OrderEntityTest {
 
 	@Test
 	void testAddToReadyOrderLines() {
-		DisplayItem product = new DisplayItem("Pizza Speciale", Metric.UNIT, "path/to/image");
+		DisplayItem product = new DisplayItem("Pizza Speciale", "PizzaSpeciale", Metric.UNIT, "path/to/image");
 		assertThrows(NullPointerException.class, () -> orderTest.addToReadyOrderLines(null));
 		assertThrows(IllegalArgumentException.class, () -> orderTest.addToReadyOrderLines(new OrderLineEntity(product.getId(), product.getName(), 1, 2)));
 

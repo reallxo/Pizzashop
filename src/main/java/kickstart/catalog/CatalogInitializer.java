@@ -112,6 +112,15 @@ public class CatalogInitializer implements DataInitializer {
 		Ingredient neus_fanta = new Ingredient("Fanta","NeustadtFanta", Money.of(3, EURO), Metric.LITER);
 		neus_fanta.addCategory("NeustadtIngredient");
 
+		Ingredient svs_set = new Ingredient("Besteck-Set", "SuedvorstadtSet", Money.of(15, EURO), Metric.UNIT);
+		svs_set.addCategory("SuedvorstadtIngredient");
+
+		Ingredient as_set = new Ingredient("Besteck-Set", "AltstadtSet", Money.of(15, EURO), Metric.UNIT);
+		as_set.addCategory("AltstadtIngredient");
+
+		Ingredient neus_set = new Ingredient("Besteck-Set", "NeustadtSet", Money.of(15, EURO), Metric.UNIT);
+		neus_set.addCategory("NeustadtIngredient");
+
 		catalog.save(svs_salami);
 		catalog.save(as_salami);
 		catalog.save(neus_salami);
@@ -136,6 +145,9 @@ public class CatalogInitializer implements DataInitializer {
 		catalog.save(svs_fanta);
 		catalog.save(as_fanta);
 		catalog.save(neus_fanta);
+		catalog.save(svs_set);
+		catalog.save(as_set);
+		catalog.save(neus_set);
 
 		// Initialize DisplayItems for each branch shop and save them to catalog
 		DisplayItem svs_pizzaSalami = new DisplayItem("Pizza Salami","SuedvorstadtPizzaSalami",Metric.UNIT,
@@ -237,6 +249,18 @@ public class CatalogInitializer implements DataInitializer {
 		neus_Fanta.addOrUpdateIngredient(catalog.findItemByName("NeustadtFanta"), 1);
 		neus_Fanta.addCategory("NeustadtDrinks");
 
+		DisplayItem svs_Set = new DisplayItem("Besteck-Set", "SuedvorstadtSet", Metric.UNIT, "/resources/assets/catalog/Set.jpg");
+		svs_Set.addOrUpdateIngredient(catalog.findItemByName("SuedvorstadtSet"), 1);
+		svs_Set.addCategory("SuedvorstadtSet");
+
+		DisplayItem as_Set = new DisplayItem("Besteck-Set", "AltstadtSet", Metric.UNIT, "/resources/assets/catalog/Set.jpg");
+		as_Set.addOrUpdateIngredient(catalog.findItemByName("AltstadtSet"), 1);
+		as_Set.addCategory("AltstadtSet");
+
+		DisplayItem neus_Set = new DisplayItem("Besteck-Set", "NeustadtSet", Metric.UNIT, "/resources/assets/catalog/Set.jpg");
+		neus_Set.addOrUpdateIngredient(catalog.findItemByName("NeustadtSet"), 1);
+		neus_Set.addCategory("NeustadtSet");
+
 		catalog.save(svs_pizzaSalami);
 		catalog.save(as_pizzaSalami);
 		catalog.save(neus_pizzaSalami);
@@ -255,6 +279,9 @@ public class CatalogInitializer implements DataInitializer {
 		catalog.save(svs_Fanta);
 		catalog.save(as_Fanta);
 		catalog.save(neus_Fanta);
+		catalog.save(svs_Set);
+		catalog.save(as_Set);
+		catalog.save(neus_Set);
 
 		System.out.println("Catalog initialized");
 	}

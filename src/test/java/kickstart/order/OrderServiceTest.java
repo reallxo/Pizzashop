@@ -27,9 +27,9 @@ class OrderServiceTest {
     @BeforeEach
     void setUp() {
         orderService = new OrderService();
-		DisplayItem displayItem1 = new DisplayItem("Pizza Peperoni", Metric.UNIT, "path/to/image");
-		DisplayItem displayItem2 = new DisplayItem("Cola", Metric.UNIT, "path/to/image");
-    	DisplayItem displayItem3 = new DisplayItem("Fanta", Metric.UNIT, "path/to/image");
+		DisplayItem displayItem1 = new DisplayItem("Pizza Peperoni", "PizzaPeperoni", Metric.UNIT, "path/to/image");
+		DisplayItem displayItem2 = new DisplayItem("Cola","Cola", Metric.UNIT, "path/to/image");
+    	DisplayItem displayItem3 = new DisplayItem("Fanta", "Fanta", Metric.UNIT, "path/to/image");
 		Cart cart = new Cart();
 
 		UserAccount.UserAccountIdentifier userId = UserAccount.UserAccountIdentifier.of("testUser");

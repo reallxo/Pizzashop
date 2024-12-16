@@ -15,7 +15,7 @@ class OrderLineEntityTest {
 
 	@BeforeEach
 	void setUp() {
-		productTest = new DisplayItem("Pizza Peperoni", Metric.UNIT, "path/to/image");
+		productTest = new DisplayItem("Pizza Peperoni", "PizzaPeperoni", Metric.UNIT, "path/to/image");
 		orderLineTest = new OrderLineEntity(productTest.getId(), productTest.getName(), 2, 1);
 	}
 

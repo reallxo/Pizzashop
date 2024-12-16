@@ -67,18 +67,20 @@ public class CatalogController {
 				case "Suedvorstadt":
 					model.addAttribute("pizza", catalog.findByCategory("SuedvorstadtPizza"));
 					model.addAttribute("drinks", catalog.findByCategory("SuedvorstadtDrinks"));
+					model.addAttribute("set", catalog.findByCategory("SuedvorstadtSet"));
 					break;
 				case "Altstadt":
 					model.addAttribute("pizza", catalog.findByCategory("AltstadtPizza"));
 					model.addAttribute("drinks", catalog.findByCategory("AltstadtDrinks"));
+					model.addAttribute("set", catalog.findByCategory("AltstadtSet"));
 					break;
 				case "Neustadt":
 					model.addAttribute("pizza", catalog.findByCategory("NeustadtPizza"));
 					model.addAttribute("drinks", catalog.findByCategory("NeustadtDrinks"));
+					model.addAttribute("set", catalog.findByCategory("NeustadtSet"));
 					break;
 			}
 		}
-
         return "catalog";
     }
 

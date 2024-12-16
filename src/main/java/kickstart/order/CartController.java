@@ -51,6 +51,25 @@ public class CartController {
 		this.customerManagement = customerManagement;
 	}
 
+	@PostMapping("/addSet")
+	public String addSet(Model model, @ModelAttribute Cart cart) {
+		if(customerManagement.getCurrentSession().getLocation() != null) {
+			switch(customerManagement.getCurrentSession().getLocation().toString()) {
+				case ("Suedvorstadt"):
+					catalog.findByCategory("SuedvorstadtSet").forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
+					break;
+				case ("Altstadt"):
+					catalog.findByCategory("AltstadtSet").forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
+					break;
+				case ("Neustadt"):
+					catalog.findByCategory("NeustadtSet").forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
+					System.out.println(catalog.findByName("NeustadtSet").toSet());
+					break;
+			}
+		}
+		model.addAttribute("cart", cart);
+		return "redirect:/cart";
+	}
 	@PostMapping("/add")
 	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart) {
 		cart.addOrUpdateItem(item, Quantity.of(1));
