@@ -97,7 +97,7 @@ public class CatalogController {
     @GetMapping("/custompizza")
     String customPizzaInit(Model model) {
         if (customerManagement.getCurrentSession().getLocation() == null) {
-            return "welcome";
+            return "redirect:";
         }
         if (customerManagement.getCurrentSession().getCustomPizza() == null) {
             customerManagement.getCurrentSession().setCustomPizza(customPizzaTemplate());
@@ -120,6 +120,10 @@ public class CatalogController {
 
     @PostMapping("/custompizza_addtocart")
     String addToCart(@ModelAttribute Cart cart) {
+        if (customerManagement.getCurrentSession().getCustomer() == null) {
+            return "redirect:login";
+        }
+
         cart.addOrUpdateItem(customerManagement.getCurrentSession().getCustomPizza(), 1);
         customerManagement.getCurrentSession().setCustomPizza(customPizzaTemplate());
 
