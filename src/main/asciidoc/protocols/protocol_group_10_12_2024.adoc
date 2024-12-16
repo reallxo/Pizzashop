@@ -1,32 +1,32 @@
 = Protokoll Gruppe 30
 
-Treffen am 04.12.2024
+Treffen am 10.12.2024
 
-Ort:      SE2/102
-Beginn:   13:00
-Ende:     13:30
+Ort:      online
+Beginn:   20:00
+Ende:     20:40
 
-__Schriftführer:__ Sergey Kreis
+__Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-10.12.2024, 20 Uhr, online
+11.12.2024, 13 Uhr, SE2/102
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
 - Sergey Kreis (Scrum Master)
+- Clemens Böse
 - Khanh Nam Ha
 - Louis Jörg Großholz
+- Marius Tranitz
 - Max Schlesinger
 - Maximilian Bär
 - Oliver Fritz
 
 == Bemerkungen
-- Issues eventuell aufsplitten weil sie zu allgemein sind
-- Mitarbeiter einer Filiale sollen nur die Bestellungen aus der jeweiligen Filiale sehen
-- mehr Test-Coverage (bis zum nächsten Meilenstein mindestens 60%)
-- Java-Docs machen
-. Simon wollte alles Geplante wissen (siehe aktueller Stand)
+- Grundlegende Besprechung zum aktuellen Fortschritt und Stand
+- kurze Veranschaulichung von wichtigen Änderungen
+- Absprachen für Geplantes
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -51,7 +51,7 @@ Order/Cart:
 - Bestellungen abschließen
 Managment:
 - Ofen Statistik
-- bis nächste Woche auf jeden Fall angehen und am besten auch gleich fertigstellen
+- diese Woche auf jeden Fall angehen und am besten auch gleich fertigstellen
 Account:
 - Staff sieht noch nicht die incoming orders
 - Boss soll nicht löschbar sein
