@@ -1,20 +1,19 @@
 = Protokoll Gruppe 30
 
-Treffen am 11.12.2024
+Treffen am 16.12.2024
 
-Ort:      SE2/102
-Beginn:   13:00
-Ende:     14:00
+Ort:      online
+Beginn:   20:00
+Ende:     20:40
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-16.12.2024, 20 Uhr, online
+18.12.2024, 13 Uhr, SE2/102
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
-- Simon Minch (Tutor und Kunde)
 - Sergey Kreis (Scrum Master)
 - Clemens Böse
 - Khanh Nam Ha
@@ -25,15 +24,10 @@ __Teilnehmer:__
 - Oliver Fritz
 
 == Bemerkungen
-- kleines Statusupdate von uns an Simon
-- bisher viele Gedanken gemacht, aber noch nicht alles umgesetzt
-- manches wurde auch einfach noch nicht in Main gemerget, z.B. die Ofenüberarbeitung
-- Wird die Website auch mal auf einem Server laufen und mehrere Leute darauf zugreifen? -> Nein (sonst würde auch vieles nicht funktionieren)
-- Abklärung von ein paar Problemen, vorwiegend mit dem Testen
-- als Kunde soll man eigene Bestellung ansehen können, das geht bisher nicht
-- Time Recording muss noch geupdated werden
-- Commits sollen ausgeglichener sein
-- bei der Bestellübersicht als Mitarbeiter erst Button "Liefern" und dann Button "Ausgeliefert", und die Adresse soll auch nach "liefern" noch angezeigt werden
+- kleines Statusupdate von allen
+- Erklärungen was neu ist und beachtet werden muss
+- paar weitere Issues erstellt
+- UI soll vereinheitlicht und überarbeitet werden
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
