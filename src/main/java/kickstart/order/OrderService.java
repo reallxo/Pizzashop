@@ -110,7 +110,7 @@ public class OrderService {
 	public List<OrderEntity> getCompletedOrdersFromLastWeek() {
 		Time time = new Time();
 
-		int[] lastWeekArray = time.getLastCalendarWeek(); // Letzte KW und Jahr
+		int[] lastWeekArray = time.getLastCalendarWeek();
 		int lastWeek = lastWeekArray[0];
 		int lastWeekYear = lastWeekArray[1];
 
@@ -125,7 +125,10 @@ public class OrderService {
 	}
 
 
-
+	/**
+	 *
+	 * @return revenue of current calendar week
+	 */
 	public MonetaryAmount getRevenueThisWeek() {
 		MonetaryAmount total = Money.of(0, "EUR");
 		for (OrderEntity order : getCompletedOrdersFromThisWeek()) {
@@ -134,10 +137,14 @@ public class OrderService {
 		return total;
 	}
 
+	/**
+	 *
+	 * @return completed orders from last calendar week
+	 */
 	public List<OrderEntity> getCompletedOrdersFromThisWeek() {
 		Time time = new Time();
 
-		int[] WeekArray = time.getCalendarWeek(); // Letzte KW und Jahr
+		int[] WeekArray = time.getCalendarWeek();
 		int week = WeekArray[0];
 		int weekYear = WeekArray[1];
 
