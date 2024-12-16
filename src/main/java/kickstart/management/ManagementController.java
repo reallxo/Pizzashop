@@ -2,8 +2,12 @@ package kickstart.management;
 
 import kickstart.customer.Customer;
 
+import java.time.LocalDate;
+import java.time.temporal.WeekFields;
+import java.util.Locale;
 import java.util.UUID;
 
+import kickstart.order.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -19,18 +23,29 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class ManagementController {
 	private CustomerManagement customerManagement;
 	private OvenManager ovenManager;
+	private OrderService orderService;
+
 
 	@Autowired
-	public ManagementController(CustomerManagement customerManagement, OvenManager ovenManager) {
+	public ManagementController(CustomerManagement customerManagement, OvenManager ovenManager, OrderService orderService) {
 		this.customerManagement = customerManagement;
 		this.ovenManager = ovenManager;
+		this.orderService = orderService;
 	}
 
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	@GetMapping("/management")
 	public String management(Model model) {
+		// Aktuelle Kalenderwoche berechnen
+		LocalDate today = LocalDate.now();
+		int currentWeek = today.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
+
+		// Umsatz der letzten Woche berechnen
 		model.addAttribute("customers", customerManagement.findAll());
 		model.addAttribute("ovens", ovenManager.getOvens());
+		model.addAttribute("currentWeek", currentWeek);
+		model.addAttribute("revenueLastWeek", orderService.getRevenueLastWeek());
+		model.addAttribute("revenueThisWeek", orderService.getRevenueThisWeek());
 		return "management";
 	}
 
