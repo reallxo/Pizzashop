@@ -1,19 +1,20 @@
 = Protokoll Gruppe 30
 
-Treffen am 10.12.2024
+Treffen am 11.12.2024
 
-Ort:      online
-Beginn:   20:00
-Ende:     20:40
+Ort:      SE2/102
+Beginn:   13:00
+Ende:     14:00
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-11.12.2024, 13 Uhr, SE2/102
+16.12.2024, 20 Uhr, online
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
+- Simon Minch (Tutor und Kunde)
 - Sergey Kreis (Scrum Master)
 - Clemens Böse
 - Khanh Nam Ha
@@ -24,9 +25,15 @@ __Teilnehmer:__
 - Oliver Fritz
 
 == Bemerkungen
-- Grundlegende Besprechung zum aktuellen Fortschritt und Stand
-- kurze Veranschaulichung von wichtigen Änderungen
-- Absprachen für Geplantes
+- kleines Statusupdate von uns an Simon
+- bisher viele Gedanken gemacht, aber noch nicht alles umgesetzt
+- manches wurde auch einfach noch nicht in Main gemerget, z.B. die Ofenüberarbeitung
+- Wird die Website auch mal auf einem Server laufen und mehrere Leute darauf zugreifen? -> Nein (sonst würde auch vieles nicht funktionieren)
+- Abklärung von ein paar Problemen, vorwiegend mit dem Testen
+- als Kunde soll man eigene Bestellung ansehen können, das geht bisher nicht
+- Time Recording muss noch geupdated werden
+- Commits sollen ausgeglichener sein
+- bei der Bestellübersicht als Mitarbeiter erst Button "Liefern" und dann Button "Ausgeliefert", und die Adresse soll auch nach "liefern" noch angezeigt werden
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -41,22 +48,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Für die nächste Zeit sind mehrere Sachen geplant.
-Catalog/Inventory:
-- Essgarnitur und Filialen implementieren
-- verschiedene Kataloge Problem beheben
-Order/Cart:
-- incoming orders Tab für Bäcker
-- delivery Tab für Lieferanten
-- Bestellungen abschließen
-Managment:
-- Ofen Statistik
-- diese Woche auf jeden Fall angehen und am besten auch gleich fertigstellen
-Account:
-- Staff sieht noch nicht die incoming orders
-- Boss soll nicht löschbar sein
-- Daten-Rework
-- Fehlermeldungen in Register/Login Ansicht verbessern
+Wir arbeiten auf die provisorische Fertigstellung für den Gruppenaustausch hin. Bis nächste Woche soll alles fertig sein, vieles wurde auch schon angegangen.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
