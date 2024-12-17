@@ -6,6 +6,7 @@ import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderLine;
 import org.salespointframework.payment.PaymentMethod;
 import org.salespointframework.useraccount.UserAccount;
+import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -216,10 +217,20 @@ public class OrderEntity extends Order {
 		// Staging
 		if (orderLineEntity.getProductName() == "SuedvorstadtSet" || orderLineEntity.getProductName() == "AltstadtSet"
 				|| orderLineEntity.getProductName() == "NeustadtSet") {
-			borrowedSet = new SetWithTimestamp(orderLineEntity.getQuantity());
+			borrowedSet = new SetWithTimestamp(1);
 		}
 
 		readyOrderLines.add(new OrderLineEntity(orderLineEntity, this.orderNumber));
+	}
+
+	// Staging
+	public SetWithTimestamp getBorrowedSet() {
+		return borrowedSet;
+	}
+
+	// Staging
+	public void setBorrowedSet(SetWithTimestamp set) {
+		borrowedSet = set;
 	}
 
 	// Staging
@@ -227,10 +238,10 @@ public class OrderEntity extends Order {
 	public class SetWithTimestamp {
 
 		private Integer amount;
-		private LocalDate timeDue;
+		private LocalDate deadline;
 
 		public SetWithTimestamp(Integer amount) {
-			timeDue = LocalDate.now().plusDays(14);
+			deadline = LocalDate.now().plusDays(14);
 			this.amount = amount;
 		}
 
@@ -238,9 +249,12 @@ public class OrderEntity extends Order {
 			amount++;
 		}
 
-		@Override
-		public String toString() {
-			return amount.toString() + " " + timeDue.toString();
+		public LocalDate getDeadline() {
+			return deadline;
+		}
+
+		public Integer getAmount() {
+			return amount;
 		}
 
 	}

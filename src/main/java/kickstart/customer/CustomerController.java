@@ -1,6 +1,11 @@
 package kickstart.customer;
 
 import jakarta.validation.Valid;
+import kickstart.order.OrderEntity.SetWithTimestamp;
+import kickstart.order.OrderService;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -26,6 +31,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class CustomerController {
 
 	private final CustomerManagement customerManagement;
+	private final OrderService orderService;
 
 	/**
 	 * Creates a new instance of {@link CustomerController} with the specified
@@ -33,9 +39,12 @@ public class CustomerController {
 	 * 
 	 * @param customerManagement must not be null.
 	 */
-	CustomerController(CustomerManagement customerManagement) {
+	CustomerController(CustomerManagement customerManagement, OrderService orderService) {
 		Assert.notNull(customerManagement, "CustomerManagement must not be null!");
+		Assert.notNull(orderService, "OrderService must not be null!");
+
 		this.customerManagement = customerManagement;
+		this.orderService = orderService;
 	}
 
 	@GetMapping("/register")
@@ -82,18 +91,23 @@ public class CustomerController {
 	@GetMapping("/account")
 	@PreAuthorize("hasRole('BOSS') || hasRole('CUSTOMER') || hasRole('STAFF')")
 	public String toAccount(Model model) {
+		Customer customer = customerManagement.getCurrentSession().getCustomer();
 
-		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-		String mail = auth.getName();
-		// find the user matching the mail
-		var customer = customerManagement.findAll()
-				.filter(_customer -> _customer.getUserAccount().getUsername().equals(mail)).iterator().next();
+		List<SetWithTimestamp> setWithTimestamps = new ArrayList<>();
+		orderService.getCompletedOrders().forEach(order -> {
+			if (order.getUserAccountIdentifier().equals(customer.getUserAccount().getId())) {
+				if (order.getBorrowedSet() != null) {
+					setWithTimestamps.add(order.getBorrowedSet());
+				}
+			}
+		});
 
 		model.addAttribute("customer_firstname", customer.getUserAccount().getFirstname());
 		model.addAttribute("customer_lastname", customer.getUserAccount().getLastname());
 		model.addAttribute("customer_mail", customer.getUserAccount().getUsername());
 		model.addAttribute("customer_address", customer.getAddress());
 		model.addAttribute("customer_phone", customer.getPhone());
+		model.addAttribute("setWithTimestamps", setWithTimestamps);
 
 		return "account";
 	}

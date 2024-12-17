@@ -71,18 +71,49 @@ public class OrderController {
 	@GetMapping("/orderhistory")
 	@PreAuthorize("hasRole('BOSS')")
 	String orders(Model model) {
-		Map<Customer, Order> customers = new HashMap<>();
+		List<OrderInformation> ordersWithoutOpenSets = new ArrayList<>();
+		List<OrderInformation> ordersWithOpenSets = new ArrayList<>();
+
 		orderService.completedOrders.forEach(order -> {
-			var x = order.getUserAccountIdentifier();
 			customerManagement.findAll().forEach(customer -> {
-				var y = customer.getUserAccount().getId();
-				if (x.equals(y)) {
-					customers.put(customer, order);
+				if (order.getUserAccountIdentifier().equals(customer.getUserAccount().getId())) {
+					if (order.getBorrowedSet() == null) {
+						ordersWithoutOpenSets.add(new OrderInformation(customer, order));
+					} else {
+						ordersWithOpenSets.add(new OrderInformation(customer, order));
+					}
 				}
 			});
 		});
-		model.addAttribute("orderhistory", customers);
+
+		model.addAttribute("ordersWithoutOpenSets", ordersWithoutOpenSets);
+		model.addAttribute("ordersWithOpenSets", ordersWithOpenSets);
 		return "orderhistory";
 	}
+
+	// Staging
+	@PostMapping("/returnborrowedset")
+	public String returnBorrowedSet(@RequestParam("order") OrderEntity order) {
+		orderService.completedOrders.forEach(foundOrder -> {
+			if (foundOrder.equals(order)) {
+				foundOrder.setBorrowedSet(null);
+			}
+		});
+
+		return "redirect:orderhistory";
+	}
+
+	// Staging
+	private class OrderInformation {
+		public Customer customerAccount;
+		public Order order;
+
+		public OrderInformation(Customer customerAccount, Order order) {
+			this.customerAccount = customerAccount;
+			this.order = order;
+		}
+
+	}
+
 
 }
