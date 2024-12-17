@@ -1,6 +1,5 @@
 package kickstart.order;
 
-
 import kickstart.customer.Customer;
 import kickstart.management.Time;
 import org.javamoney.moneta.Money;
@@ -18,11 +17,14 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 
 /**
- * Handles all Objects from {@link OrderEntity} being instantiated in {@link CartController}
+ * Handles all Objects from {@link OrderEntity} being instantiated in
+ * {@link CartController}
  * and fulfills many usages of {@link OrderController}
  *
- * <p>Contains all orders that have to be processed, that are ready and that
- * have been delivered in the past.</p>
+ * <p>
+ * Contains all orders that have to be processed, that are ready and that
+ * have been delivered in the past.
+ * </p>
  */
 @Service
 public class OrderService {
@@ -31,29 +33,32 @@ public class OrderService {
 	 */
 	ArrayList<OrderEntity> orders = new ArrayList<>();
 	/**
-	 * Holds all orders that have been completed. They either were picked up by the customer
+	 * Holds all orders that have been completed. They either were picked up by the
+	 * customer
 	 * or delivered by staff.
 	 */
-	ArrayList<OrderEntity> completedOrders= new ArrayList<>();
+	ArrayList<OrderEntity> completedOrders = new ArrayList<>();
 
-	public OrderService() {}
+	public OrderService() {
+	}
 
 	/**
 	 * @param order that will be added to orders
 	 * @throws IllegalArgumentException when the order status is not accepted or
-	 * orders already contains an order with the same number (duplicate).
+	 *                                  orders already contains an order with the
+	 *                                  same number (duplicate).
 	 */
 	public void addOrder(OrderEntity order) {
-		if(order == null) {
+		if (order == null) {
 			throw new NullPointerException("order is null");
 		}
 
-		if(!(order.getCurrentOrderStatus() == OrderStatus.OPEN ||
-			order.getCurrentOrderStatus() == OrderStatus.PAID)) {
+		if (!(order.getCurrentOrderStatus() == OrderStatus.OPEN ||
+				order.getCurrentOrderStatus() == OrderStatus.PAID)) {
 			throw new IllegalArgumentException("order is not open");
 		}
 		orders.forEach(orderEntity -> {
-			if(orderEntity.getOrderNumber() == order.getOrderNumber()) {
+			if (orderEntity.getOrderNumber() == order.getOrderNumber()) {
 				throw new IllegalArgumentException("Order with same number already exists");
 			}
 		});
@@ -72,8 +77,8 @@ public class OrderService {
 	 */
 	public OrderLineEntity getNextPizza() {
 		for (OrderEntity order : orders) {
-			for(OrderLineEntity orderLine : order.getIncomingOrderLines()) {
-				if(orderLine.getProductName().contains("Pizza")) {
+			for (OrderLineEntity orderLine : order.getIncomingOrderLines()) {
+				if (orderLine.getProductName().contains("Pizza")) {
 					return orderLine;
 				}
 			}
@@ -81,11 +86,10 @@ public class OrderService {
 		return null;
 	}
 
-
 	/**
 	 * @param location represents the restaurant
 	 * @return the list of orders staff sees when going to "Ready Orders"
-	 * in the table of orders that have to be delivered.
+	 *         in the table of orders that have to be delivered.
 	 */
 
 	/**
@@ -115,15 +119,14 @@ public class OrderService {
 		int lastWeekYear = lastWeekArray[1];
 
 		return completedOrders.stream()
-			.filter(order -> {
-				LocalDate completionDate = order.getDateCreated().toLocalDate();
-				int orderWeek = completionDate.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
-				int orderYear = completionDate.getYear();
-				return orderWeek == lastWeek && orderYear == lastWeekYear;
-			})
-			.collect(Collectors.toList());
+				.filter(order -> {
+					LocalDate completionDate = order.getDateCreated().toLocalDate();
+					int orderWeek = completionDate.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
+					int orderYear = completionDate.getYear();
+					return orderWeek == lastWeek && orderYear == lastWeekYear;
+				})
+				.collect(Collectors.toList());
 	}
-
 
 	/**
 	 *
@@ -149,36 +152,33 @@ public class OrderService {
 		int weekYear = WeekArray[1];
 
 		return completedOrders.stream()
-			.filter(order -> {
-				LocalDate completionDate = order.getDateCreated().toLocalDate();
-				int orderWeek = completionDate.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
-				int orderYear = completionDate.getYear();
-				return orderWeek == week && orderYear == weekYear;
-			})
-			.collect(Collectors.toList());
+				.filter(order -> {
+					LocalDate completionDate = order.getDateCreated().toLocalDate();
+					int orderWeek = completionDate.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
+					int orderYear = completionDate.getYear();
+					return orderWeek == week && orderYear == weekYear;
+				})
+				.collect(Collectors.toList());
 	}
 
-	public List<OrderEntity> filterDelivery(Customer.Location location){
-		return getDisplayReadyOrders(location).stream().
-			filter(order -> !order.isWillBePickedUp() &&
+	public List<OrderEntity> filterDelivery(Customer.Location location) {
+		return getDisplayReadyOrders(location).stream().filter(order -> !order.isWillBePickedUp() &&
 				!order.getReadyOrderLines().isEmpty()).toList();
 	}
 
 	/**
 	 * @param location represents the restaurant
 	 * @return the list of orders staff sees when going to "Ready Orders"
-	 * in the table of orders that will be picked up by customer.
+	 *         in the table of orders that will be picked up by customer.
 	 */
-	public List<OrderEntity> filterPickup(Customer.Location location){
-		return getDisplayReadyOrders(location).stream().
-			filter(order -> order.isWillBePickedUp() &&
+	public List<OrderEntity> filterPickup(Customer.Location location) {
+		return getDisplayReadyOrders(location).stream().filter(order -> order.isWillBePickedUp() &&
 				!order.getReadyOrderLines().isEmpty()).toList();
 	}
 
-
-	public OrderEntity findOrder(String id){
-		for (OrderEntity order : orders){
-			if(order.getUserAccountIdentifier().toString().equals(id)){
+	public OrderEntity findOrder(String id) {
+		for (OrderEntity order : orders) {
+			if (order.getUserAccountIdentifier().toString().equals(id)) {
 				return order;
 			}
 		}
@@ -187,15 +187,17 @@ public class OrderService {
 
 	/**
 	 * Searches for an OrderLineEntity inside orders.
-	 * <p>Potential null value has to be handled when calling this function.</p>
+	 * <p>
+	 * Potential null value has to be handled when calling this function.
+	 * </p>
 	 *
 	 * @param iD of {@link OrderLineEntity}
 	 * @return either found {@link OrderLineEntity} or null
 	 */
 	public OrderLineEntity findOrderLine(String iD) {
 		for (OrderEntity order : orders) {
-			for(OrderLineEntity orderLine : order.getIncomingOrderLines()) {
-				if(orderLine.getiD().equals(iD)) {
+			for (OrderLineEntity orderLine : order.getIncomingOrderLines()) {
+				if (orderLine.getiD().equals(iD)) {
 					return orderLine;
 				}
 			}
@@ -203,23 +205,20 @@ public class OrderService {
 		return null;
 	}
 
-
-	public OrderEntity findCompletedOrder(String id){
-		for (OrderEntity order : completedOrders){
-			if(order.getUserAccountIdentifier().toString().equals(id)){
+	public OrderEntity findCompletedOrder(String id) {
+		for (OrderEntity order : completedOrders) {
+			if (order.getUserAccountIdentifier().toString().equals(id)) {
 				return order;
 			}
 		}
 		return null;
 	}
 
-	public void checkForEmptiness(OrderLineEntity orderLine) {
-		for(OrderEntity order : orders) {
-
 	/**
 	 * Decrements the quantity of entity.
 	 * Quantity will be update inside incomingOrders-attribute of
 	 * {@link OrderEntity}.
+	 * 
 	 * @param orderLine whose quantity will be updated.
 	 */
 	public void updateIncomingOrders(OrderLineEntity orderLine) {
@@ -227,19 +226,20 @@ public class OrderService {
 			throw new NullPointerException("orderLine is null");
 		}
 		orders.forEach(order -> {
-			if(order.getOrderNumber() == orderLine.getNumberOrder()) {
+			if (order.getOrderNumber() == orderLine.getNumberOrder()) {
 				order.reduceQuantity(orderLine);
 				return;
 			}
 		});
 	}
 
-   /**
+	/**
 	 * Moves the matching order from orders to completedOrders,
 	 * as it was either picked up or delivered.
+	 * 
 	 * @param orderNumber of completed order.
 	 */
-	public void moveAndFinalize(int orderNumber, String orderType){
+	public void moveAndFinalize(int orderNumber, String orderType) {
 		OrderEntity movingOrder = null;
 		for (OrderEntity order : orders) {
 			if (order.getOrderNumber() == orderNumber) {
@@ -248,10 +248,10 @@ public class OrderService {
 			}
 		}
 		System.out.println(orderType);
-		if (orderType.equals("pickUp")){
+		if (orderType.equals("pickUp")) {
 			movingOrder.setPickup();
 		}
-		if (orderType.equals("delivery")){
+		if (orderType.equals("delivery")) {
 			movingOrder.setDelivery();
 		}
 		completedOrders.add(movingOrder);
@@ -261,15 +261,16 @@ public class OrderService {
 	/**
 	 * Increments or adds entity to readyOrderLines-attribute
 	 * inside {@link OrderEntity}.
+	 * 
 	 * @param orderLine that was processed.
 	 */
 	public void addToReadyOrderLines(OrderLineEntity orderLine) {
-		if(orderLine == null) {
+		if (orderLine == null) {
 			throw new NullPointerException("orderLine is null");
 		}
 
-		for(OrderEntity order : orders) {
-			if(order.getOrderNumber() == orderLine.getNumberOrder()) {
+		for (OrderEntity order : orders) {
+			if (order.getOrderNumber() == orderLine.getNumberOrder()) {
 				order.addToReadyOrderLines(orderLine);
 				order.checkIfReady();
 
@@ -277,7 +278,6 @@ public class OrderService {
 			}
 		}
 	}
-
 
 	/**
 	 * @param location of restaurant
@@ -287,27 +287,27 @@ public class OrderService {
 		return orders.stream().filter(order -> order.getLocation() == location).toList();
 	}
 
-
 	/**
 	 * @param location of restaurant
-	 * @return list of orders that still have to be processed match the given location.
+	 * @return list of orders that still have to be processed match the given
+	 *         location.
 	 */
 	public List<OrderEntity> getDisplayIncomingOrders(Customer.Location location) {
-		return orders.stream().
-			filter(order -> order.getLocation() == location && !order.getIncomingOrderLines().isEmpty()).
-			toList();
+		return orders.stream()
+				.filter(order -> order.getLocation() == location && !order.getIncomingOrderLines().isEmpty()).toList();
 	}
 
 	/**
 	 * If the entity's product is a pizza, the controller will be
 	 * handed over to the {@link kickstart.ovens.OvenController}, otherwise
 	 * the entity will be processed immediately.
+	 * 
 	 * @param id of {@link OrderLineEntity}
 	 * @return if object is a pizza or not
 	 */
 	public boolean processOrderLine(String id) {
 		OrderLineEntity orderLine = findOrderLine(id);
-		if(orderLine == null) {
+		if (orderLine == null) {
 			return false;
 		}
 		if (orderLine.getProductName().contains("Pizza")) {
@@ -318,6 +318,5 @@ public class OrderService {
 		}
 		return false;
 	}
-
 
 }
