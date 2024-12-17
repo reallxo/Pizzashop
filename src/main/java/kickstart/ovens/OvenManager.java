@@ -17,6 +17,18 @@ public class OvenManager {
 		}
 	}
 
+	public void addOven() {
+		ovens.add(new Oven(ovens.size() + 1));
+	}
+
+	public void removeOven() {
+		if (!ovens.isEmpty()) {
+			ovens.remove(ovens.size() - 1);
+		} else {
+			throw new IllegalStateException("Ovens already empty.");
+		}
+	}
+
 	public void occupyOven(OrderLineEntity orderLine) {
 		Oven oven = findOven();
 		if(oven != null) {

@@ -26,6 +26,7 @@ public class OvenController {
 	private final Catalog catalog;
 	private final OrderService orderService;
 
+
 	@Autowired
 	public OvenController(OvenManager ovenManager, OrderManagement<Order> orderManagement, Catalog catalog, OrderService orderService) {
 		this.ovenManager = ovenManager;

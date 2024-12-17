@@ -78,4 +78,17 @@ public class ManagementController {
 		customerManagement.deleteUser(_id);
 		return "redirect:/management";
 	}
+
+	@PostMapping("/management/addOven")
+	public String addOven() {
+		ovenManager.addOven();
+		return "redirect:/management";
+	}
+
+	@PostMapping("/management/removeOven")
+	public String removeOven() {
+		ovenManager.removeOven();
+		return "redirect:/management";
+	}
+
 }
