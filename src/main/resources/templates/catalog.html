@@ -7,10 +7,10 @@
 </head>
 <body>
     <section layout:fragment="content">
-        <h1 th:text="#{catalog.text}"></h1>
+        <h1 th:text="#{catalog.text} + ' ' + ${branch} + ':'"></h1>
             <br>
-            <h3>
-                <a th:text="#{catalog.createcustompizza}" th:href=@{/custompizza}></a>
+            <h3 class="customPizzaLink" th:inline="text">
+              [[#{catalog.createcustompizza}]] <a th:href="@{/custompizza}">Custom Pizza</a>
             </h3>
             <table class="ui celled table">
                 <thead>
@@ -29,7 +29,7 @@
 
                 <tr th:each="pizza : ${pizza}">
                     <td>
-                        <p th:text="${pizza.name}">Salami Pizza</p>
+                        <p th:text="${pizza.displayName}">Salami Pizza</p>
                         <img class="pizzas" th:src="${pizza.imageURL}" width="300" height="300">
                     </td>
                     <td th:text="${pizza.price}">10€</td>
@@ -60,7 +60,7 @@
                 </tr>
                 <tr th:each="drink : ${drinks}">
                     <td>
-                        <p th:text="${drink.name}">Salami Pizza</p>
+                        <p th:text="${drink.displayName}">Salami Pizza</p>
                         <img th:src="${drink.imageURL}" width="300" height="300">
                     </td>
                     <td th:text="${drink.price}">10€</td>
@@ -78,6 +78,35 @@
                             <button type="submit" th:text="#{catalog.submitprice}"></button>
                         </form>
                     </td>
+                </tr>
+                <tr>
+                  <td colspan="5" th:text="#{catalog.set}">Garnitur</td>
+                </tr>
+                <tr>
+                  <th th:text="#{catalog.meal}">Meal</th>
+                  <th th:text="#{catalog.price}">Price</th>
+                  <th></th>
+                  <th sec:authorize="hasRole('BOSS')">New Price</th>
+                </tr>
+                <tr th:each="set : ${set}">
+                  <td>
+                    <p th:text="${set.displayName}">Besteck-Set</p>
+                    <img th:src="${set.imageURL}" width="300" height="300">
+                  </td>
+                  <td th:text="${set.price}">10€</td>
+                  <td>
+                    <form method="post" th:action="@{/add}" >
+                      <input type="hidden" name="item" th:value="${set.id}"/>
+                      <button type="submit" th:text="#{catalog.add}"></button>
+                    </form>
+                  </td>
+                  <td sec:authorize="hasRole('BOSS')">
+                    <form method="post" th:action="@{/changeprice}" >
+                      <input type="hidden" th:name="item" th:value="${set.id}"/>
+                      <input type="number" step="0.01" th:value = "${set.price.getNumber()}" th:name="newPrice">
+                      <button type="submit" th:text="#{catalog.submitprice}"></button>
+                    </form>
+                  </td>
                 </tr>
                 </tbody>
             </table>

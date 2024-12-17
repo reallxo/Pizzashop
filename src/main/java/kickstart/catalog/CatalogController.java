@@ -32,8 +32,10 @@ public class CatalogController {
     }
 
     private DisplayItem customPizzaTemplate() {
-        DisplayItem customPizza = new DisplayItem("PLACEHOLDER", Metric.UNIT, "/resources/assets/image.png");
-        customPizza.addOrUpdateIngredient(catalog.findItemByName("Teig"), 1);
+        DisplayItem customPizza = new DisplayItem("Custom Pizza", "PLACEHOLDER", Metric.UNIT,
+                "/resources/assets/image.png");
+        customPizza.addOrUpdateIngredient(
+                catalog.findItemByName(customerManagement.getCurrentSession().getLocation().toString() + "Teig"), 1);
         customPizza.setBias(Money.of(5, EURO));
         customPizza.addCategory("customPizza");
         customPizza.setName("Pizza " + customPizza.getId().toString().substring(0, 5));
@@ -58,9 +60,29 @@ public class CatalogController {
 
     @GetMapping("/catalog")
     String catalog(Model model) {
-        model.addAttribute("pizza", catalog.findByCategory("Pizza"));
-        model.addAttribute("drinks", catalog.findByCategory("Drinks"));
-
+        if (customerManagement.getCurrentSession().getLocation() == null) {
+            return "welcome";
+        }
+        if (customerManagement.getCurrentSession().getLocation() != null) {
+            model.addAttribute("branch", customerManagement.getCurrentSession().getLocation().toString());
+            switch (customerManagement.getCurrentSession().getLocation().toString()) {
+                case "Suedvorstadt":
+                    model.addAttribute("pizza", catalog.findByCategory("SuedvorstadtPizza"));
+                    model.addAttribute("drinks", catalog.findByCategory("SuedvorstadtDrinks"));
+                    model.addAttribute("set", catalog.findByCategory("SuedvorstadtSet"));
+                    break;
+                case "Altstadt":
+                    model.addAttribute("pizza", catalog.findByCategory("AltstadtPizza"));
+                    model.addAttribute("drinks", catalog.findByCategory("AltstadtDrinks"));
+                    model.addAttribute("set", catalog.findByCategory("AltstadtSet"));
+                    break;
+                case "Neustadt":
+                    model.addAttribute("pizza", catalog.findByCategory("NeustadtPizza"));
+                    model.addAttribute("drinks", catalog.findByCategory("NeustadtDrinks"));
+                    model.addAttribute("set", catalog.findByCategory("NeustadtSet"));
+                    break;
+            }
+        }
         return "catalog";
     }
 
@@ -74,11 +96,15 @@ public class CatalogController {
 
     @GetMapping("/custompizza")
     String customPizzaInit(Model model) {
+        if (customerManagement.getCurrentSession().getLocation() == null) {
+            return "redirect:";
+        }
         if (customerManagement.getCurrentSession().getCustomPizza() == null) {
             customerManagement.getCurrentSession().setCustomPizza(customPizzaTemplate());
         }
 
-        model.addAttribute("ingredients", catalog.findByCategory("pizzaIngredient"));
+        model.addAttribute("ingredients", catalog.findByAllCategories("pizzaIngredient",
+                customerManagement.getCurrentSession().getLocation().toString() + "Ingredient"));
         model.addAttribute("customPizza", customerManagement.getCurrentSession().getCustomPizza());
 
         return "custompizza";
@@ -94,6 +120,10 @@ public class CatalogController {
 
     @PostMapping("/custompizza_addtocart")
     String addToCart(@ModelAttribute Cart cart) {
+        if (customerManagement.getCurrentSession().getCustomer() == null) {
+            return "redirect:login";
+        }
+
         cart.addOrUpdateItem(customerManagement.getCurrentSession().getCustomPizza(), 1);
         customerManagement.getCurrentSession().setCustomPizza(customPizzaTemplate());
 

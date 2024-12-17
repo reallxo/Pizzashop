@@ -40,13 +40,34 @@ public class CartController {
 
 	public CartController(OrderManagement<OrderEntity> orderManagement,
 						  UniqueInventory<UniqueInventoryItem> inventory, OrderService orderService, CustomerManagement customerManagement) {
+
 		this.orderManagement = orderManagement;
 		this.inventory = inventory;
 		this.orderService = orderService;
 		this.customerManagement = customerManagement;
 	}
 
-	/**
+	@PostMapping("/addSet")
+	public String addSet(Model model, @ModelAttribute Cart cart) {
+		if(customerManagement.getCurrentSession().getLocation() != null) {
+			switch(customerManagement.getCurrentSession().getLocation().toString()) {
+				case ("Suedvorstadt"):
+					catalog.findByCategory("SuedvorstadtSet").forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
+					break;
+				case ("Altstadt"):
+					catalog.findByCategory("AltstadtSet").forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
+					break;
+				case ("Neustadt"):
+					catalog.findByCategory("NeustadtSet").forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
+					System.out.println(catalog.findByName("NeustadtSet").toSet());
+					break;
+			}
+		}
+		model.addAttribute("cart", cart);
+		return "redirect:/cart";
+	}
+
+  	/**
 	 * This method takes a {@link CatalogItem]} and adds it to the user's {@link Cart} with a quantity of 1
 
 	 * @param item The {@link CatalogItem]} to be added to the cart
@@ -118,15 +139,23 @@ public class CartController {
 				inventory.findByProduct(ingredient).get().decreaseQuantity(ingredientAmount);
 			});
 		});
+
+		Customer.Location location = customerManagement.getCurrentSession().getLocation();
+		if(location == null) {
+			return "welcome";
+		}
 		boolean isPickup = "pickup".equals(deliveryOption); // Abholen oder Liefern
-		OrderEntity order = new OrderEntity(userAccount.getId(), Cash.CASH, orderCount, isPickup);
-		orderCount++;
+
+		OrderEntity order = new OrderEntity(userAccount.getId(), Cash.CASH, orderCount, isPickup, location);
+
 		cart.addItemsTo(order);
 		orderManagement.payOrder(order);
 		order.pay();
 		cart.clear();
 		orderService.addOrder(order);
-		return  ("redirect:/checkout");
+
+		orderCount++;
+		return "redirect:/checkout";
 	}
 
 	/**

@@ -9,6 +9,7 @@ import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,6 +35,7 @@ public class OvenController {
 	}
 
 	@GetMapping("/ovens")
+	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	public String ovens(Model model) {
 		model.addAttribute("ovens", ovenManager.getOvens());
 		return "ovens";
@@ -44,7 +46,7 @@ public class OvenController {
 		OrderLineEntity orderLine = orderService.getNextPizza();
 		if(ovenManager.isOvenAvailable(id) && orderLine != null){
 			ovenManager.occupyOven(id, orderLine);
-			orderService.checkForEmptiness(orderLine);
+			orderService.updateIncomingOrders(orderLine);
 		}
 		return "redirect:/ovens";
 	}
@@ -55,7 +57,7 @@ public class OvenController {
 		OrderLineEntity orderLine = orderService.findOrderLine(pizzaId);
 		if(ovenManager.isOvenAvailable() && orderLine != null){
 			ovenManager.occupyOven(orderLine);
-			orderService.checkForEmptiness(orderLine);
+			orderService.updateIncomingOrders(orderLine);
 		}
 		return "redirect:/incoming_orders";
 	}

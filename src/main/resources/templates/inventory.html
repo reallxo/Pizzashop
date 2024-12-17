@@ -7,7 +7,7 @@
 </head>
 <body>
     <section layout:fragment="content">
-        <h1 th:text="#{inventory.text}"></h1>
+        <h1 th:text="#{inventory.text} + ' ' + ${branch} + ':'"></h1>
         <br>
             <table class="ui celled table">
                 <thead>
@@ -20,7 +20,7 @@
                 </thead>
                 <tbody>
                 <tr th:each="item : ${inventory}">
-                    <td th:text="${item.product.name}">Salami</td>
+                    <td th:text="${item.product.displayName}">Salami</td>
                     <td th:text="${item.product.price}">1€</td>
                     <td th:text="${{item.quantity}}">10</td>
                     <td>

@@ -21,7 +21,7 @@
             </thead>
             <tbody>
             <tr th:each="item : ${ingredients}">
-                <td th:text="${item.name}">Salami</td>
+                <td th:text="${item.displayName}">Salami</td>
                 <td th:text="${item.price}">1€</td>
                 <td th:text="${customPizza.getIngredientQuantity(item)}">10</td>
                 <td>

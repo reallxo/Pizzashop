@@ -27,7 +27,7 @@
             <tbody>
             <tr th:each="item : ${cart}">
                 <td>
-                    <p th:text="${item.productName}"></p>
+                    <p th:text="${item.getProduct().displayName}"></p>
                 </td>
                 <td>
                     <p th:text="${item.price}"></p>
@@ -45,6 +45,9 @@
             </tbody>
         </table>
         <br>
+        <form method="post" th:action="@{/addSet}">
+            <button type="submit" th:text="#{cart.addSet}">Garnitur hinzufügen</button>
+        </form>
         <h2 th:text="${cart.price}"></h2>
         <form action="/processbeforecheckout" method="post">
           <p th:text="#{cart.question}"> Möchten Sie die Bestellung abholen oder liefern lassen?</p>

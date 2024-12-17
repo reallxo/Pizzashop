@@ -15,18 +15,20 @@
             <th th:text="#{orders.name}">Name</th>
             <th th:text="#{orders.address}">Adresse</th>
             <th th:text="#{orders.telephonenumber}">Telefonnummer</th>
+            <th th:text="Email">Email</th>
             <!-- <th th:text="#{orders.order}">Bestellung</th> --->
             <th th:text="#{orders.payed}">Bestellpreis</th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="order : ${orderhistory} ">
-            <td th:text="${#temporals.format(order.value.dateCreated, 'dd.MM.yyyy HH:mm')}"></td>
-            <td th:text="${order.key.userAccount}"></td>
-            <td th:text="${order.key.address}"></td>
-            <td th:text="${order.key.phone}"></td>
+        <tr th:each="orderInformation : ${orders} ">
+            <td th:text="${#temporals.format(orderInformation.order.dateCreated, 'dd.MM.yyyy HH:mm')}"></td>
+            <td th:text="${orderInformation.customerAccount.userAccount.firstname} + ' ' + ${orderInformation.customerAccount.userAccount.lastname}"></td>
+            <td th:text="${orderInformation.customerAccount.address}"></td>
+            <td th:text="${orderInformation.customerAccount.phone}"></td>
+            <td th:text="${orderInformation.customerAccount.userAccount.username}"></td>
             <!-- <td th:text="${order.value.getOrderLines().toString()}"></td> --->
-            <td th:text="${order.value.total}"></td>
+            <td th:text="${orderInformation.order.total}"></td>
 
 
         </tr>

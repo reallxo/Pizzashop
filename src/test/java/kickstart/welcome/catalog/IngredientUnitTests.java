@@ -25,7 +25,7 @@ public class IngredientUnitTests {
         assertTrue(ingredient.getCategories().get().anyMatch(category -> category.equals("ingredient")));
 
         // Then an Ingredient with values
-        ingredient = new Ingredient("Test", Money.of(5, EURO), Metric.KILOGRAM);
+        ingredient = new Ingredient("Test", "Test", Money.of(5, EURO), Metric.KILOGRAM);
         assertEquals(ingredient.getName(), "Test");
         assertEquals(ingredient.getPrice(), Money.of(5, EURO));
         assertEquals(ingredient.getMetric(), Metric.KILOGRAM);
@@ -39,14 +39,14 @@ public class IngredientUnitTests {
         assertEquals(ingredient.printIngredients(), null);
 
         // Then an Ingredient with values
-        ingredient = new Ingredient("Test", Money.of(5, EURO), Metric.KILOGRAM);
+        ingredient = new Ingredient("Test", "Test", Money.of(5, EURO), Metric.KILOGRAM);
         assertEquals(ingredient.printIngredients(), "Test");
     }
 
     @Test
     void getIngredients() {
         // This should always throw
-        ingredient = new Ingredient("Test", Money.of(5, EURO), Metric.KILOGRAM);
+        ingredient = new Ingredient("Test", "Test", Money.of(5, EURO), Metric.KILOGRAM);
         assertThrows(NullPointerException.class, () -> {
             ingredient.getIngredients();
         });
