@@ -140,7 +140,7 @@ public class OrderController {
 	 * orders
 	 */
 	@GetMapping("/orderhistory")
-	@PreAuthorize("hasRole('BOSS')")
+	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	String orders(Model model) {
 		List<OrderInformation> orders = new ArrayList<>();
 		orderService.completedOrders.forEach(order -> {
