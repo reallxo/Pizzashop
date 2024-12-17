@@ -49,7 +49,7 @@
             <button type="submit" th:text="#{cart.addSet}">Garnitur hinzufügen</button>
         </form>
         <h2 th:text="${cart.price}"></h2>
-        <form action="/stepbeforecheckout" method="post">
+        <form action="/processbeforecheckout" method="post">
           <p th:text="#{cart.question}"> Möchten Sie die Bestellung abholen oder liefern lassen?</p>
           <input type="radio" id="pickup" name="deliveryOption" value="pickup" required>
           <label for="pickup" th:text="#{cart.pickup}">Abholen</label><br>

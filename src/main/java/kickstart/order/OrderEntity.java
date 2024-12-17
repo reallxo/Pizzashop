@@ -151,6 +151,17 @@ public class OrderEntity extends Order {
 	public boolean isWillBePickedUp() {
 		return willBePickedUp;
 	}
+	public void setPickup(){
+		orderStatus = OrderStatus.COMPLETED;
+	}
+
+	public void setCanceled(){
+		orderStatus = OrderStatus.CANCELLED;
+	}
+
+	public void setDelivery(){
+		orderStatus = OrderStatus.IN_DELIVERY;
+	}
 
 	public Customer.Location getLocation() {
 		return location;

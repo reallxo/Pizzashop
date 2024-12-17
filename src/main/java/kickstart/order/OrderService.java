@@ -175,6 +175,16 @@ public class OrderService {
 				!order.getReadyOrderLines().isEmpty()).toList();
 	}
 
+
+	public OrderEntity findOrder(String id){
+		for (OrderEntity order : orders){
+			if(order.getUserAccountIdentifier().toString().equals(id)){
+				return order;
+			}
+		}
+		return null;
+	}
+
 	/**
 	 * Searches for an OrderLineEntity inside orders.
 	 * <p>Potential null value has to be handled when calling this function.</p>
@@ -192,6 +202,19 @@ public class OrderService {
 		}
 		return null;
 	}
+
+
+	public OrderEntity findCompletedOrder(String id){
+		for (OrderEntity order : completedOrders){
+			if(order.getUserAccountIdentifier().toString().equals(id)){
+				return order;
+			}
+		}
+		return null;
+	}
+
+	public void checkForEmptiness(OrderLineEntity orderLine) {
+		for(OrderEntity order : orders) {
 
 	/**
 	 * Decrements the quantity of entity.
@@ -211,24 +234,28 @@ public class OrderService {
 		});
 	}
 
-	/**
+   /**
 	 * Moves the matching order from orders to completedOrders,
 	 * as it was either picked up or delivered.
 	 * @param orderNumber of completed order.
 	 */
-	public void moveAndFinalize(int orderNumber){
-		ArrayList<OrderEntity> readyOrders = getOrders();
+	public void moveAndFinalize(int orderNumber, String orderType){
 		OrderEntity movingOrder = null;
-		for (OrderEntity order : readyOrders) {
+		for (OrderEntity order : orders) {
 			if (order.getOrderNumber() == orderNumber) {
 				movingOrder = order;
 				break;
 			}
 		}
-		if (movingOrder != null) {
-			completedOrders.add(movingOrder);
-			readyOrders.remove(movingOrder);
+		System.out.println(orderType);
+		if (orderType.equals("pickUp")){
+			movingOrder.setPickup();
 		}
+		if (orderType.equals("delivery")){
+			movingOrder.setDelivery();
+		}
+		completedOrders.add(movingOrder);
+		orders.remove(movingOrder);
 	}
 
 	/**
@@ -245,6 +272,7 @@ public class OrderService {
 			if(order.getOrderNumber() == orderLine.getNumberOrder()) {
 				order.addToReadyOrderLines(orderLine);
 				order.checkIfReady();
+
 				return;
 			}
 		}
