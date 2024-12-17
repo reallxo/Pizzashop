@@ -54,12 +54,29 @@ public class OrderService {
 		return pickUpOrders;
 	}
 
+	public OrderEntity findOrder(String id){
+		for (OrderEntity order : orders){
+			if(order.getUserAccountIdentifier().toString().equals(id)){
+				return order;
+			}
+		}
+		return null;
+	}
 	public OrderLineEntity findOrderLine(String iD) {
 		for (OrderEntity order : orders) {
 			for(OrderLineEntity orderLine : order.getIncomingOrderLines()) {
 				if(orderLine.getiD().equals(iD)) {
 					return orderLine;
 				}
+			}
+		}
+		return null;
+	}
+
+	public OrderEntity findCompletedOrder(String id){
+		for (OrderEntity order : completedOrders){
+			if(order.getUserAccountIdentifier().toString().equals(id)){
+				return order;
 			}
 		}
 		return null;
@@ -73,17 +90,23 @@ public class OrderService {
 		}
 	}
 
-	public void moveAndFinalize(int orderNumber){
-		ArrayList<OrderEntity> readyOrders = getOrders();
+	public void moveAndFinalize(int orderNumber, String orderType){
 		OrderEntity movingOrder = null;
-		for (OrderEntity order : readyOrders) {
+		for (OrderEntity order : orders) {
 			if (order.getOrderNumber() == orderNumber) {
 				movingOrder = order;
 				break;
 			}
 		}
+		System.out.println(orderType);
+		if (orderType.equals("pickUp")){
+			movingOrder.setPickup();
+		}
+		if (orderType.equals("delivery")){
+			movingOrder.setDelivery();
+		}
 		completedOrders.add(movingOrder);
-		readyOrders.remove(movingOrder);
+		orders.remove(movingOrder);
 	}
 
 	public void addToReadyOrderLines(OrderLineEntity orderLine) {
@@ -91,6 +114,7 @@ public class OrderService {
 			if(order.getOrderNumber() == orderLine.getNumberOrder()) {
 				order.addOrderLineEntity(orderLine);
 				order.checkIfReady();
+
 				return;
 			}
 		}
