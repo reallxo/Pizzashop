@@ -63,12 +63,23 @@
     </tr>
   </table>
 
-
   <h1>Umsätze</h1>
   <div>
     <p>Aktuelle Kalenderwoche: <span th:text="${currentWeek}"></span></p>
     <p>Umsatz der aktuellen Kalenderwoche: <span th:text="${revenueThisWeek}"></span></p>
     <p>Umsatz der letzten Kalenderwoche: <span th:text="${revenueLastWeek}"></span></p>
+  </div>
+
+
+  <h1>Öfen-Verwaltung</h1>
+  <div>
+    <p>Aktuelle Anzahl der Öfen: <span th:text="${ovens.size()}"></span></p>
+    <form action="#" th:action="@{/management/addOven}" method="post">
+      <button type="submit">Ofen hinzufügen</button>
+    </form>
+    <form action="#" th:action="@{/management/removeOven}" method="post">
+      <button type="submit">Ofen löschen</button>
+    </form>
   </div>
 </section>
 </body>
