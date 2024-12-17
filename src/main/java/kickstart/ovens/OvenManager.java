@@ -61,8 +61,6 @@ public class OvenManager {
 
 		if (ovens.size() > 1) {
 			ovens.remove(ovens.size() - 1);
-		} else {
-			throw new IllegalStateException("Ovens in " + location + " would be empty!");
 		}
 	}
 
