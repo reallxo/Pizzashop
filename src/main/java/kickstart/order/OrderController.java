@@ -20,7 +20,8 @@ public class OrderController {
 	private final CustomerManagement customerManagement;
 	private final OrderService orderService;
 
-	public OrderController(OrderManagement<Order> orderManagement, CustomerManagement customerManagement, OrderService orderService) {
+	public OrderController(OrderManagement<Order> orderManagement, CustomerManagement customerManagement,
+			OrderService orderService) {
 		this.orderManagement = orderManagement;
 		this.customerManagement = customerManagement;
 		this.orderService = orderService;
@@ -30,7 +31,7 @@ public class OrderController {
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	public String showIncomingOrders(Model model) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
-		if(location == null) {
+		if (location == null) {
 			return "welcome";
 		}
 		List<OrderEntity> orders = orderService.getDisplayIncomingOrders(location);
@@ -40,14 +41,15 @@ public class OrderController {
 
 	@PostMapping("/process")
 	public String processOrderLine(@RequestParam String item, HttpServletRequest request) {
-		if(orderService.processOrderLine(item)) {
+		if (orderService.processOrderLine(item)) {
 			request.setAttribute("pizzaId", item);
 			return "forward:/ovens/process";
 		}
 		return "redirect:/incoming_orders";
 	}
+
 	@PostMapping("/finalize_order")
-	public String finalizeOrder(@RequestParam("id") int orderNumber ){
+	public String finalizeOrder(@RequestParam("id") int orderNumber) {
 
 		orderService.moveAndFinalize(orderNumber);
 		return "redirect:/ready_orders";
@@ -57,7 +59,7 @@ public class OrderController {
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	public String readyOrders(Model model) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
-		if(location == null) {
+		if (location == null) {
 			return "welcome";
 		}
 		List<OrderEntity> deliveryOrders = orderService.filterDelivery(location);
@@ -71,18 +73,27 @@ public class OrderController {
 	@GetMapping("/orderhistory")
 	@PreAuthorize("hasRole('BOSS')")
 	String orders(Model model) {
-		Map<Customer, Order> customers = new HashMap<>();
+		List<OrderInformation> orders = new ArrayList<>();
 		orderService.completedOrders.forEach(order -> {
-			var x = order.getUserAccountIdentifier();
 			customerManagement.findAll().forEach(customer -> {
-				var y = customer.getUserAccount().getId();
-				if (x.equals(y)) {
-					customers.put(customer, order);
+				if (order.getUserAccountIdentifier().equals(customer.getUserAccount().getId())) {
+					orders.add(new OrderInformation(customer, order));
 				}
 			});
 		});
-		model.addAttribute("orderhistory", customers);
+		model.addAttribute("orders", orders);
 		return "orderhistory";
+	}
+
+	private class OrderInformation {
+		public Customer customerAccount;
+		public Order order;
+
+		public OrderInformation(Customer customerAccount, Order order) {
+			this.customerAccount = customerAccount;
+			this.order = order;
+		}
+
 	}
 
 }
