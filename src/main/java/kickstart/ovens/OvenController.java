@@ -60,6 +60,7 @@ public class OvenController {
 		if(ovenManager.isOvenAvailable(location.toString(), id) && orderLine != null){
 			ovenManager.occupyOven(location.toString(), id, orderLine);
 			orderService.updateIncomingOrders(orderLine);
+			ovenManager.isOvenAvailable(location.toString());
 		}
 		return "redirect:/ovens";
 	}
@@ -75,6 +76,7 @@ public class OvenController {
 		if(ovenManager.isOvenAvailable(location.toString()) && orderLine != null){
 			ovenManager.occupyOven(location.toString(), orderLine);
 			orderService.updateIncomingOrders(orderLine);
+			ovenManager.checkOverload(location.toString());
 		}
 		return "redirect:/incoming_orders";
 	}
