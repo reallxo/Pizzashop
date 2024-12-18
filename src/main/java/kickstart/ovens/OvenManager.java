@@ -9,9 +9,11 @@ import java.util.HashMap;
 @Component
 public class OvenManager {
 	private HashMap<String, ArrayList<Oven>> ovensByLocation;
+	private HashMap<String,Integer> ovensOverload;
 
 	public OvenManager() {
 		this.ovensByLocation = new HashMap<>();
+		this.ovensOverload = new HashMap<String, Integer>();
 		/**
 		 * initialize oven hashmap by location, every location starts with 4 ovens
 		 */
@@ -24,8 +26,20 @@ public class OvenManager {
 				ovensByLocation.get(location).add(new Oven (i));
 			}
 		}
+
+		/**
+		 * initialize oven overload with 0.
+		 */
+		ovensOverload.put("Suedvorstadt",0);
+		ovensOverload.put("Altstadt",0);
+		ovensOverload.put("Neustadt",0);
+
+
 	}
 
+	public int getOverloadCount(String location) {
+		return ovensOverload.get(location);
+	}
 	/**
 	 * helper method to get oven list for a location
 	 * @param location
@@ -38,6 +52,7 @@ public class OvenManager {
 		return ovensByLocation.get(location);
 	}
 
+
 	/**
 	 *
 	 * adds new Oven to given location, if location does not exist
@@ -46,6 +61,8 @@ public class OvenManager {
 		if (ovensByLocation.containsKey(location)) {
 			ArrayList<Oven> ovens = ovensByLocation.get(location);
 			ovens.add(new Oven(ovens.size() + 1));
+
+			ovensOverload.put(location,0);
 		} else throw new IllegalArgumentException("Location " + location + " does not exist!");
 	}
 
@@ -59,8 +76,9 @@ public class OvenManager {
 		}
 		ArrayList<Oven> ovens = ovensByLocation.get(location);
 
-		if (ovens.size() > 1) {
+		if (ovens.size() > 1 && isOvenRemovable(location)) {
 			ovens.remove(ovens.size() - 1);
+			ovensOverload.put(location,0);
 		}
 	}
 
@@ -88,6 +106,14 @@ public class OvenManager {
 		return null;
 	}
 
+	public boolean isOvenRemovable(String location) {
+		ArrayList<Oven> ovens = getOvenListForLocation(location);
+		Oven oven = ovens.get(ovens.size() - 1 );
+		if (oven.isEmpty()) {
+			return true;
+		}
+		return false;
+	}
 	public boolean isOvenAvailable(String location) {
 		ArrayList<Oven> ovens = getOvenListForLocation(location);
 
@@ -97,6 +123,13 @@ public class OvenManager {
 			}
 		}
 		return false;
+	}
+
+	public void checkOverload(String location) {
+		ArrayList<Oven> ovens = getOvenListForLocation(location);
+		if(!isOvenRemovable(location)) {
+			ovensOverload.put(location, ovensOverload.get(location) + 1);
+		}
 	}
 
 	public boolean isOvenAvailable(String location, int id) {
