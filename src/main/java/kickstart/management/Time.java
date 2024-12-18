@@ -1,44 +1,14 @@
 package kickstart.management;
 
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 import java.util.Locale;
 
 public class Time {
 	private LocalDate currentTime;
-	private Duration offset;
+
 
 	public Time() {
-		this.currentTime = LocalDate.now();
-		this.offset = Duration.ZERO;
-	}
-
-	public LocalDate getTime() {
-		return currentTime;
-	}
-
-	/**
-	 *
-	 * forward time by a set duration
-	 */
-	public void forward(Duration duration) {
-		if (duration.isNegative()) {
-			throw new IllegalArgumentException("Duration cannot be negative!");
-		}
-		this.offset = this.offset.plus(duration);
-		this.currentTime = this.currentTime.plus(duration);
-	}
-
-	public Duration getOffset() {
-		return offset;
-	}
-
-	/**
-	 * return forwarded time to current time
-	 */
-	public void reset() {
-		this.offset = Duration.ZERO;
 		this.currentTime = LocalDate.now();
 	}
 
@@ -49,7 +19,6 @@ public class Time {
 	public int[] getLastCalendarWeek() {
 
 		WeekFields weekFields = WeekFields.of(Locale.getDefault());
-
 
 		int currentWeek = currentTime.get(weekFields.weekOfWeekBasedYear());
 		int currentYear = currentTime.getYear();
@@ -87,7 +56,6 @@ public class Time {
 			week = WeekDate.get(weekFields.weekOfWeekBasedYear());
 			weekYear = WeekDate.getYear();
 		}
-
 		return new int[]{week, weekYear};
 	}
 }
