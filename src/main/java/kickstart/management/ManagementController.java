@@ -44,7 +44,7 @@ public class ManagementController {
 
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if(location == null) {
-			return "redirect:/welcome";
+			return "redirect:/";
 		}
 		// Umsatz der letzten Woche berechnen
 		model.addAttribute("customers", customerManagement.findAll());
