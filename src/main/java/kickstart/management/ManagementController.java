@@ -52,6 +52,7 @@ public class ManagementController {
 		model.addAttribute("currentWeek", currentWeek);
 		model.addAttribute("revenueLastWeek", orderService.getRevenueLastWeek());
 		model.addAttribute("revenueThisWeek", orderService.getRevenueThisWeek());
+		model.addAttribute("overloadCount", ovenManager.getOverloadCount(location.toString()));
 		return "management";
 	}
 
