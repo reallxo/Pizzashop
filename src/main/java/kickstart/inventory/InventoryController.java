@@ -55,24 +55,11 @@ class InventoryController {
 		return "inventory";
 	}
 
-	@Transactional
 	protected List<UniqueInventoryItem> getBranchInventory() {
 		List<UniqueInventoryItem> branchInventoryItems = new ArrayList<>();
 		if (customerManagement.getCurrentSession().getLocation() != null) {
-			switch (customerManagement.getCurrentSession().getLocation().toString()) {
-				case "Suedvorstadt":
-					catalog.findByCategory("SuedvorstadtIngredient")
-							.forEach(item -> inventory.findByProduct(item).ifPresent(branchInventoryItems::add));
-					break;
-				case "Altstadt":
-					catalog.findByCategory("AltstadtIngredient")
-							.forEach(item -> inventory.findByProduct(item).ifPresent(branchInventoryItems::add));
-					break;
-				case "Neustadt":
-					catalog.findByCategory("NeustadtIngredient")
-							.forEach(item -> inventory.findByProduct(item).ifPresent(branchInventoryItems::add));
-					break;
-			}
+			catalog.findByCategory(customerManagement.getCurrentSession().getLocation().toString() + "Ingredient")
+				.forEach(item -> inventory.findByProduct(item).ifPresent(branchInventoryItems::add));
 		}
 		return branchInventoryItems;
 	}

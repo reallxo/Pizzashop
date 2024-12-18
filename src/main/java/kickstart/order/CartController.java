@@ -1,6 +1,7 @@
 package kickstart.order;
 
 import kickstart.catalog.CatalogItem;
+import kickstart.catalog.ProductCatalog;
 import kickstart.customer.Customer;
 import kickstart.customer.CustomerManagement;
 import org.javamoney.moneta.Money;
@@ -31,7 +32,7 @@ public class CartController {
 	private final OrderManagement<OrderEntity> orderManagement;
 	private static int orderCount = 0;
 
-	private final Catalog catalog;
+	private final ProductCatalog catalog;
 	UniqueInventory<UniqueInventoryItem> inventory;
 	private final OrderService orderService;
 	private final CustomerManagement customerManagement;
@@ -42,8 +43,8 @@ public class CartController {
 	}
 
 	public CartController(OrderManagement<OrderEntity> orderManagement,
-			UniqueInventory<UniqueInventoryItem> inventory, @Qualifier Catalog catalog, OrderService orderService,
-			CustomerManagement customerManagement) {
+						  UniqueInventory<UniqueInventoryItem> inventory,  ProductCatalog catalog, OrderService orderService,
+						  CustomerManagement customerManagement) {
 
 		this.orderManagement = orderManagement;
 		this.inventory = inventory;
@@ -52,24 +53,18 @@ public class CartController {
 		this.customerManagement = customerManagement;
 	}
 
+	/**
+	 * This method takes the corresponding set and adds it to the user's
+	 * {@link Cart} with a quantity of 1
+	 * The cart showed in the model is also refreshed
+	 *
+	 * @param cart The {@link Cart} object to which the item should be added or
+	 *             updated
+	 */
 	@PostMapping("/addSet")
 	public String addSet(Model model, @ModelAttribute Cart cart) {
 		if (customerManagement.getCurrentSession().getLocation() != null) {
-			switch (customerManagement.getCurrentSession().getLocation().toString()) {
-				case ("Suedvorstadt"):
-					catalog.findByCategory("SuedvorstadtSet")
-							.forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
-					break;
-				case ("Altstadt"):
-					catalog.findByCategory("AltstadtSet")
-							.forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
-					break;
-				case ("Neustadt"):
-					catalog.findByCategory("NeustadtSet")
-							.forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
-					System.out.println(catalog.findByName("NeustadtSet").toSet());
-					break;
-			}
+			catalog.findByCategory(customerManagement.getCurrentSession().getLocation().toString() + "Set").forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
 		}
 		model.addAttribute("cart", cart);
 		return "redirect:/cart";
