@@ -16,11 +16,14 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
+a {
+  text-decoration: none; /* Entfernt den Unterstrich */
+  color: inherit; /* Übernimmt die Textfarbe des Eltern-Elements */
+}
+
 * {
   margin: 0;
   padding: 0;
-  cursor: url(https://cdn.custom-cursor.com/db/6826/32/material-pizza-cursor.png),
-    default !important;
   box-sizing: border-box;
 }
 a,
@@ -31,7 +34,6 @@ img,
 [onclick],
 input[type="button"],
 input[type="submit"] {
-  cursor: url(https://cdn.custom-cursor.com/db/6825/32/material-pizza-pointer.png),
     pointer !important;
 }
 input {
@@ -94,41 +96,47 @@ main {
   padding: min(20px, 7%);
 }
 main p {
-  color: var(--secondary-text-clr);
+  color: #000000;
   margin-top: 6px;
   margin-bottom: 20px;
 }
 #Intro {
   text-align: center;
-  margin: 1em 2em;
+  width: 43%;
+  line-height: 1.8;
+  margin: 0 auto;
+  position: relative;
+  top: -8vh;
 }
 .flex-container {
   display: flex;
   gap: 50px; /* space between the images */
   max-width: 2400px;
-  margin: 2em;
+  margin: 0px;
   flex-wrap: wrap;
   justify-content: center;
+  position: relative;
+  top: -6vh;
 }
 .flex-item img {
-  width: 340px; /* you can use % */
+  width: 240px; /* you can use % */
   height: auto;
-  border-radius: 15px;
-  border: 1px solid var(--base-clr);
+  border-radius: 0px;
+  border: 0px solid var(--base-clr);
 }
 .flex-item h3 {
   text-align: center;
   font-size: 30px;
-  margin: 10px;
+  margin: 15px;
   color: black;
 }
 .flex-item {
   border: 5px solid black;
-  border-radius: 20px;
+  border-radius: 0px;
 }
 
 .flex-item:hover {
-  background-color: var(--hover-clr);
+  background-color: #499f75;
 }
 .cart-table {
   padding: 10px;
@@ -162,10 +170,9 @@ main p {
   place-items: center;
 
   position: relative;
-  top: -8vh;
+  top: -20vh;
   left: 5vh;
 
-  box-shadow: 2px 2px 20px rgba(255, 255, 255, 0.5);
 }
 .socials a svg {
   height: 2vw;
@@ -175,38 +182,37 @@ main p {
 .socials a:hover {
   background-color: var(--accent);
   fill: white;
-  transform: scale(115%);
-  transition: 0.2s;
+  transform: scale(100%);
+  transition: 0s;
   border: white;
 }
 .socials a:hover svg {
-  transform: scale(140%);
-  transition: 0.2s;
+  transform: scale(100%);
+  transition: 0s;
 }
 #logout-button form {
   margin: 0 0;
   border: none;
   position: absolute;
 }
-form#logout-button {
-  border: none;
-  position: absolute;
-}
 
 #logout-button button {
-  padding: 1em 2em;
+  padding: 20px;
   border: none;
-  border-radius: 1000px;
+  border-radius: 0px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
-  right: -85vw;
-  top: calc(0vh - 110px);
-  font-size: 30px;
+  top: -20vh;
+  right: -187vh;
+  font-size: 20px;
   font-weight: 700;
-  box-shadow: 2px 2px 50px rgba(213, 14, 14, 1);
+  background-color: black;
+  border: white 5px solid;
+  color: white;
 }
+
 #logout-button button::before {
   content: "";
   height: 100%;
@@ -215,50 +221,52 @@ form#logout-button {
   border-radius: 1000px;
   z-index: -1;
 }
+
 #logout-button button:hover::before {
   z-index: 1;
-  color: var(--text-clr);
-  box-shadow:
-    20px 0 30px rgba(243, 139, 168, 0.5),
-    0 0 30px #c30913,
-    -20px 0 30px rgba(243, 139, 168, 0.5);
+  color: #000000;
   transition: 0.2s;
 }
+
 #logout-button button:hover {
-  scale: 120%;
-  font-weight: 800;
-  transition: 0.2s;
+  color: white;
+  background-color: #cc4c56;
 }
 #topbar ul {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 30px;
+  font-size: 25px;
 }
 #topbar a.item {
-  padding: 10px;
-  border: rgba(94, 3, 150, 0.2) 5px solid;
+  padding: 15px;
+  border: #000000 5px solid;
 
-  border-radius: 10px;
-  background-color: skyblue;
+  border-radius: 0px;
+  background-color: #aaaaaa;
+  position: relative;
+  top: -6.5vh;
 }
 .flex-item:hover h3 {
   color: var(--base-clr);
   gap: 2rem;
-  font-size: 20px;
+  font-size: 30px;
 }
 #topbar {
   background: none;
 }
 #topbar a:hover {
-  scale: 120%;
-  transition: 0.15s;
-  text-decoration: underline;
+  scale: 100%;
+  transition: 0s;
+  text-decoration: none;
+  background-color: #499f75;
+  color: white;
 }
 table,
 td,
 th {
-  border: 1px solid black;
+  border: 3px solid black;
   padding: 10px;
 }
 table {
@@ -266,7 +274,7 @@ table {
   margin-right: auto;
   border: solid;
   font-size: 15px;
-  width: 30%;
+  width: 20%;
 }
 .flex-item:hover h3 {
   color: var(--base-clr);
@@ -317,11 +325,12 @@ div.login-wrapper {
   color: var(--text-clr);
   translate: 50vw 10vh;
   transform: translateX(-50%);
-  border-radius: 15px;
-  border: 2px solid rgba(143, 118, 175, 0.29);
+  border-radius: 0px;
+  border: 5px solid black;
   backdrop-filter: blur(20px);
   padding: 30px 50px 50px 50px;
   position: relative;
+  top: -15vh;
 }
 
 .login-wrapper h1 {
@@ -342,7 +351,7 @@ div.login-wrapper {
   height: 100%;
   border: 2px solid rgba(255, 255, 255, 0.2);
   outline: none;
-  border-radius: 1000px;
+  border-radius: 0px;
   font-size: 17px;
   color: black;
   padding: 20px 40px 20px 20px;
