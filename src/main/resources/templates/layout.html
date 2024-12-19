@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html
   lang="de"
   xmlns:th="http://www.thymeleaf.org"
@@ -21,7 +21,6 @@
       rel="stylesheet"
       href="../static/resources/css/style.css"
       type="text/css"
-
     />
     <link
       rel="icon"
@@ -40,8 +39,8 @@
         <a th:href="@{/}" href="welcome.html">
           <img
             alt="Logo"
-            src="../static/resources/assets/image.png"
-            th:src="@{/resources/assets/image.png}"
+            src="../static/resources/assets/banner.png"
+            th:src="@{/resources/assets/banner.png}"
           />
         </a>
       </header>
@@ -98,7 +97,6 @@
       </div>
       <form
         id="logout-button"
-
         sec:authorize="isAuthenticated()"
         th:action="@{/logout}"
         method="post"
@@ -108,8 +106,7 @@
         </button>
       </form>
       <nav th:insert="~{navigation :: navigation}"></nav>
-      <section layout:fragment="content">
-      </section>
+      <section layout:fragment="content"></section>
     </div>
   </body>
 </html>
