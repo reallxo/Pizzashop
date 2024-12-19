@@ -3,6 +3,7 @@ package kickstart.order;
 import kickstart.customer.Customer;
 import kickstart.management.Time;
 import org.javamoney.moneta.Money;
+import org.salespointframework.order.Order;
 import org.springframework.stereotype.Service;
 import javax.money.MonetaryAmount;
 import java.time.LocalDate;
@@ -95,9 +96,9 @@ public class OrderService {
 		return completedOrders;
 	}
 
-	public MonetaryAmount getRevenueLastWeek() {
+	public MonetaryAmount getRevenueLastWeek(Customer.Location location) {
 		MonetaryAmount total = Money.of(0, "EUR");
-		for (OrderEntity order : getCompletedOrdersFromLastWeek()) {
+		for (OrderEntity order : getCompletedOrdersFromLastWeek(location)) {
 			total = total.add(order.getTotal());
 		}
 		return total;
@@ -107,7 +108,7 @@ public class OrderService {
 	 *
 	 * @return list of all completed orders from last calendar week
 	 */
-	public List<OrderEntity> getCompletedOrdersFromLastWeek() {
+	public List<OrderEntity> getCompletedOrdersFromLastWeek(Customer.Location location) {
 		Time time = new Time();
 
 		int[] lastWeekArray = time.getLastCalendarWeek();
@@ -119,7 +120,7 @@ public class OrderService {
 					LocalDate completionDate = order.getDateCreated().toLocalDate();
 					int orderWeek = completionDate.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
 					int orderYear = completionDate.getYear();
-					return orderWeek == lastWeek && orderYear == lastWeekYear;
+					return orderWeek == lastWeek && orderYear == lastWeekYear && order.getCurrentOrderStatus() == OrderStatus.COMPLETED && order.getLocation() == location;
 				})
 				.collect(Collectors.toList());
 	}
@@ -128,9 +129,9 @@ public class OrderService {
 	 *
 	 * @return revenue of current calendar week
 	 */
-	public MonetaryAmount getRevenueThisWeek() {
+	public MonetaryAmount getRevenueThisWeek(Customer.Location location) {
 		MonetaryAmount total = Money.of(0, "EUR");
-		for (OrderEntity order : getCompletedOrdersFromThisWeek()) {
+		for (OrderEntity order : getCompletedOrdersFromThisWeek(location)) {
 			total = total.add(order.getTotal());
 		}
 		return total;
@@ -140,7 +141,7 @@ public class OrderService {
 	 *
 	 * @return completed orders from last calendar week
 	 */
-	public List<OrderEntity> getCompletedOrdersFromThisWeek() {
+	public List<OrderEntity> getCompletedOrdersFromThisWeek(Customer.Location location) {
 		Time time = new Time();
 
 		int[] WeekArray = time.getCalendarWeek();
@@ -152,7 +153,7 @@ public class OrderService {
 					LocalDate completionDate = order.getDateCreated().toLocalDate();
 					int orderWeek = completionDate.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
 					int orderYear = completionDate.getYear();
-					return orderWeek == week && orderYear == weekYear;
+					return orderWeek == week && orderYear == weekYear && order.getCurrentOrderStatus() == OrderStatus.COMPLETED && order.getLocation() == location;
 				})
 				.collect(Collectors.toList());
 	}
