@@ -30,12 +30,12 @@
       <h4 th:text="#{myaccount.phone}">Telefon</h4>
       <span th:text="${customer_phone}"></span>
 
-      <h4>Offene Garnituren</h4>
+      <h4 th:text="#{myaccount.opensets}">Offene Garnituren</h4>
       <table>
         <thead>
           <tr>
-            <th>Anzahl</th>
-            <th>Deadline</th>
+            <th th:text="#{myaccount.amount}">Anzahl</th>
+            <th th:text="#{myaccount.deadline}">Deadline</th>
           </tr>
         </thead>
         <tbody>

@@ -51,9 +51,9 @@
                     <th th:text="#{orders.address}">Adresse</th>
                     <th th:text="#{orders.telephonenumber}">Telefonnummer</th>
                     <th th:text="#{orders.payed}">Bestellpreis</th>
-                    <th>Offene Garnituren</th>
-                    <th>Deadline</th>
-                    <th>Zurückgegeben</th>
+                    <th th:text="#{orders.opensets}">Offene Garnituren</th>
+                    <th th:text="#{orders.deadline}">Deadline</th>
+                    <th th:text="#{orders.setreturned}">Zurückgegeben</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -68,7 +68,7 @@
                     <td>
                         <form method="post" th:action="@{/returnborrowedset}">
                             <input type="hidden" th:name="order" th:value="${orderInformation.order.id}"/>
-                            <button type="submit" th:text="xxx"></button>
+                            <button type="submit" th:text="#{orders.setreturned}"></button>
                         </form>
                     </td>
                 </tr>
