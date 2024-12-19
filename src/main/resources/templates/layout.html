@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html
   lang="de"
   xmlns:th="http://www.thymeleaf.org"
@@ -21,7 +21,6 @@
       rel="stylesheet"
       href="../static/resources/css/style.css"
       type="text/css"
-
     />
     <link
       rel="icon"
@@ -40,8 +39,8 @@
         <a th:href="@{/}" href="welcome.html">
           <img
             alt="Logo"
-            src="../static/resources/assets/image.png"
-            th:src="@{/resources/assets/image.png}"
+            src="../static/resources/assets/banner.png"
+            th:src="@{/resources/assets/banner.png}"
           />
         </a>
       </header>
@@ -49,7 +48,7 @@
         <a
           data-social="Twitter"
           style="--accent: black"
-          href="https://www.x.com/papapizza"
+          href="https://www.x.com/papapizza_dd"
           target="_blank"
         >
           <svg
@@ -66,7 +65,7 @@
         <a
           data-social="Instagram"
           style="--accent: #fe107c"
-          href="https://www.instagram.com/papapizzas/"
+          href="https://www.instagram.com/papapizza_dd/"
         >
           <svg
             role="img"
@@ -82,7 +81,7 @@
         <a
           data-social="Facebook"
           style="--accent: #106bff"
-          href="https://www.facebook.com/papaspizza"
+          href="https://www.facebook.com/papapizza_dd"
         >
           <svg
             role="img"
@@ -98,7 +97,6 @@
       </div>
       <form
         id="logout-button"
-
         sec:authorize="isAuthenticated()"
         th:action="@{/logout}"
         method="post"
@@ -108,8 +106,7 @@
         </button>
       </form>
       <nav th:insert="~{navigation :: navigation}"></nav>
-      <section layout:fragment="content">
-      </section>
+      <section layout:fragment="content"></section>
     </div>
   </body>
 </html>
