@@ -106,7 +106,7 @@ main p {
   line-height: 1.8;
   margin: 0 auto;
   position: relative;
-  top: -8vh;
+  top: -4vh;
 }
 .flex-container {
   display: flex;
@@ -116,7 +116,7 @@ main p {
   flex-wrap: wrap;
   justify-content: center;
   position: relative;
-  top: -6vh;
+  top: -3vh;
 }
 .flex-item img {
   width: 240px; /* you can use % */
@@ -160,7 +160,7 @@ main p {
 }
 .socials a {
   background-color: white;
-  padding: 1em;
+  padding: 10px;
   border-radius: 50%;
   height: 100%;
   width: auto;
@@ -170,12 +170,12 @@ main p {
   place-items: center;
 
   position: relative;
-  top: -20vh;
+  top: -11vh;
   left: 5vh;
 
 }
 .socials a svg {
-  height: 2vw;
+  height: 30px;
   min-height: 16px;
 }
 
@@ -204,7 +204,7 @@ main p {
   justify-content: center;
   align-items: center;
   position: relative;
-  top: -20vh;
+  top: -12vh;
   right: -187vh;
   font-size: 20px;
   font-weight: 700;
@@ -255,6 +255,8 @@ main p {
 }
 #topbar {
   background: none;
+  position: relative;
+  top: 50px;
 }
 #topbar a:hover {
   scale: 100%;
