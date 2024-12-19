@@ -27,8 +27,8 @@ public class CatalogController {
     private DisplayItem customPizzaTemplate() {
         DisplayItem customPizza = new DisplayItem("Custom Pizza", "PLACEHOLDER", Metric.UNIT,
                 "/resources/assets/image.png");
-        customPizza.addOrUpdateIngredient(
-                catalog.findItemByName(customerManagement.getCurrentSession().getLocation().toString() + "Teig"), 1);
+        customPizza.addOrUpdateIngredient(catalog.findItemByName(String.format("Ingredient:%sTeig",
+                customerManagement.getCurrentSession().getLocation().toString())), 1);
         customPizza.setBias(Money.of(5, EURO));
         customPizza.addCategory("customPizza");
         customPizza.setName("Pizza " + customPizza.getId().toString().substring(0, 5));

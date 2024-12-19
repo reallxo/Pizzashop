@@ -154,15 +154,17 @@ public class OrderController {
 		List<OrderInformation> ordersWithOpenSets = new ArrayList<>();
 
 		orderService.completedOrders.forEach(order -> {
-			customerManagement.findAll().forEach(customer -> {
-				if (order.getUserAccountIdentifier().equals(customer.getUserAccount().getId())) {
-					if (order.getBorrowedSet() == null) {
-						ordersWithoutOpenSets.add(new OrderInformation(customer, order));
-					} else {
-						ordersWithOpenSets.add(new OrderInformation(customer, order));
+			if (order.getCurrentOrderStatus() == OrderStatus.COMPLETED) {
+				customerManagement.findAll().forEach(customer -> {
+					if (order.getUserAccountIdentifier().equals(customer.getUserAccount().getId())) {
+						if (order.getBorrowedSet() == null) {
+							ordersWithoutOpenSets.add(new OrderInformation(customer, order));
+						} else {
+							ordersWithOpenSets.add(new OrderInformation(customer, order));
+						}
 					}
-				}
-			});
+				});
+			}
 		});
 
 		model.addAttribute("ordersWithoutOpenSets", ordersWithoutOpenSets);
