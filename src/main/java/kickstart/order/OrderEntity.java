@@ -8,9 +8,15 @@ import org.salespointframework.payment.PaymentMethod;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.cglib.core.Local;
 
+import com.mysema.commons.lang.Assert;
+
+import static org.salespointframework.core.Currencies.ZERO_EURO;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.money.MonetaryAmount;
 
 /**
  * Extends Salespoint's {@link Order} class with new functions.
@@ -57,8 +63,19 @@ public class OrderEntity extends Order {
 	 */
 	int sumProducts = 0;
 
-	// Staging
+	/**
+	 * Saves how many borrowed cutlery sets are associated with this
+	 * {@link OrderEntity}.
+	 */
 	private SetWithTimestamp borrowedSet = null;
+
+	/**
+	 * This is an offeset that gets added to getTotal(). This should only be
+	 * non zero in orders with borrowed sets of cutlery. When these sets are
+	 * retruned, the bias gets set to the negative total of the prices of the
+	 * sets, since the money goes back to the customer.
+	 */
+	private MonetaryAmount bias = ZERO_EURO;
 
 	/**
 	 * @param userAccountIdentifier Attribute of {@link Order}
@@ -196,11 +213,11 @@ public class OrderEntity extends Order {
 		if (orderLineEntity == null) {
 			throw new NullPointerException("OrderLineEntity cannot be null");
 		}
+
 		for (OrderLineEntity e : readyOrderLines) {
 			if (e.equals(orderLineEntity)) {
 				e.incrementQuantity();
 
-				// Staging
 				if (orderLineEntity.getProductName() == "SuedvorstadtSet"
 						|| orderLineEntity.getProductName() == "AltstadtSet"
 						|| orderLineEntity.getProductName() == "NeustadtSet") {
@@ -210,11 +227,11 @@ public class OrderEntity extends Order {
 				return;
 			}
 		}
+
 		if (orderLineEntity.getNumberOrder() != orderNumber) {
 			throw new IllegalArgumentException("Order number does not match.");
 		}
 
-		// Staging
 		if (orderLineEntity.getProductName() == "SuedvorstadtSet" || orderLineEntity.getProductName() == "AltstadtSet"
 				|| orderLineEntity.getProductName() == "NeustadtSet") {
 			borrowedSet = new SetWithTimestamp(1);
@@ -223,36 +240,92 @@ public class OrderEntity extends Order {
 		readyOrderLines.add(new OrderLineEntity(orderLineEntity, this.orderNumber));
 	}
 
-	// Staging
+	/**
+	 * Sets the bias of this {@link OrderEntity}.
+	 * 
+	 * @param bias must not be null!
+	 */
+	public void setBias(MonetaryAmount bias) {
+		Assert.notNull(bias, "Bias must not be null!");
+
+		this.bias = bias;
+	}
+
+	@Override
+	public MonetaryAmount getTotal() {
+		return super.getTotal().add(bias);
+	}
+
+	/**
+	 * Returns the {@link SetWithTimestamp} borrowed set of
+	 * cutlery associated with this order if present, otherwise null.
+	 * 
+	 * @return {@link SetWithTimestamp} or null!
+	 */
 	public SetWithTimestamp getBorrowedSet() {
 		return borrowedSet;
 	}
 
-	// Staging
+	/**
+	 * Sets the borrowed set of cutlery of this {@link OrderEntity}.
+	 * 
+	 * @param set {@link SetWithTimestamp} or null if set is returned.
+	 */
 	public void setBorrowedSet(SetWithTimestamp set) {
 		borrowedSet = set;
 	}
 
-	// Staging
+	/**
+	 * This class encapsulates an {@link Integer} amount and a automatically
+	 * generated {@link LocalDate} deadline. It is used to modell the borrowing
+	 * of cutlery sets in Papa Pizza.
+	 */
 	@Embeddable
 	public class SetWithTimestamp {
 
+		/**
+		 * The amount of borrowed sets.
+		 */
 		private Integer amount;
+		/**
+		 * The date until which the sets are to be returned.
+		 */
 		private LocalDate deadline;
 
+		/**
+		 * Creates a new instance of {@link SetWithTimestamp} with the given
+		 * amount. The deadline ist automatically set to be in two weeks.
+		 * 
+		 * @param amount must not be null!
+		 */
 		public SetWithTimestamp(Integer amount) {
+			Assert.notNull(amount, "Amount must not be null!");
+
 			deadline = LocalDate.now().plusDays(14);
 			this.amount = amount;
 		}
 
+		/**
+		 * Increments the amount of borrowed sets of this {@link SetWithTimestamp}.
+		 */
 		public void incrementAmount() {
 			amount++;
 		}
 
+		/**
+		 * Returns the date until which the borrowed sets are to be returned!
+		 * 
+		 * @return {@link LocalDate} deadline.
+		 */
 		public LocalDate getDeadline() {
 			return deadline;
 		}
 
+		/**
+		 * Returns the amount of cutlery sets borrowed.
+		 * 
+		 * @return {@link Integer} deadline.
+		 */
 		public Integer getAmount() {
 			return amount;
 		}

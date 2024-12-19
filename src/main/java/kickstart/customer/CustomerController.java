@@ -84,9 +84,8 @@ public class CustomerController {
 
 	/**
 	 * Redirects user to "My Account" view that displays personal information (first
-	 * name, last
-	 * name, mail, address, phone) of the user
-	 * 
+	 * name, last name, mail, address, phone, open borrowed sets of cutlery) of the
+	 * user.
 	 */
 	@GetMapping("/account")
 	@PreAuthorize("hasRole('BOSS') || hasRole('CUSTOMER') || hasRole('STAFF')")

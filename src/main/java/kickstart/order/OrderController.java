@@ -99,20 +99,24 @@ public class OrderController {
 		return "orderhistory";
 	}
 
-	// Staging
 	@PostMapping("/returnborrowedset")
 	public String returnBorrowedSet(@RequestParam("order") OrderEntity order) {
 		orderService.completedOrders.forEach(foundOrder -> {
 			if (foundOrder.equals(order)) {
-				// Put returned sets back into inventory
+				// Put returned sets back into inventory and set money offset in the order class
+				// so that the revenue calculation is right
 				inventory.findAll().forEach(item -> {
 					if (item.getProduct().getName().equals(foundOrder.getLocation().toString() + "Set")) {
 						item.increaseQuantity(
 								Quantity.of(foundOrder.getBorrowedSet().getAmount(), item.getQuantity().getMetric()));
 						inventory.save(item);
+
+						foundOrder.setBias(item.getProduct().getPrice()
+								.multiply(foundOrder.getBorrowedSet().getAmount()).negate());
 					}
 				});
 
+				// And mark the order as having no open sets
 				foundOrder.setBorrowedSet(null);
 			}
 		});
@@ -120,9 +124,14 @@ public class OrderController {
 		return "redirect:orderhistory";
 	}
 
-	// Staging
+	/**
+	 * Simple Information class to easily access properties of orders
+	 * in the frontend.
+	 */
 	private class OrderInformation {
+		@SuppressWarnings("unused")
 		public Customer customerAccount;
+		@SuppressWarnings("unused")
 		public Order order;
 
 		public OrderInformation(Customer customerAccount, Order order) {

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Answers;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -16,6 +17,7 @@ import kickstart.customer.Customer;
 import kickstart.customer.CustomerController;
 import kickstart.customer.CustomerManagement;
 import kickstart.customer.RegistrationForm;
+import kickstart.order.OrderService;
 
 import org.springframework.data.util.Streamable;
 import org.springframework.security.core.Authentication;
@@ -24,8 +26,11 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 class CustomerControllerUnitTest {
 
-    @Mock
+    @Mock(answer = Answers.RETURNS_DEEP_STUBS)
     private CustomerManagement customerManagement;
+
+    @Mock
+    private OrderService orderService;
 
     @Mock
     private Model model;
@@ -87,13 +92,6 @@ class CustomerControllerUnitTest {
 
     @Test
     void testToAccount() {
-        SecurityContext securityContext = mock(SecurityContext.class);
-        Authentication authentication = mock(Authentication.class);
-        when(securityContext.getAuthentication()).thenReturn(authentication);
-        SecurityContextHolder.setContext(securityContext);
-
-        when(authentication.getName()).thenReturn("test@example.com");
-
         Customer mockCustomer = mock(Customer.class);
         UserAccount mockUserAccount = mock(UserAccount.class);
         when(mockUserAccount.getUsername()).thenReturn("test@example.com");
@@ -103,7 +101,7 @@ class CustomerControllerUnitTest {
         when(mockCustomer.getAddress()).thenReturn("Address");
         when(mockCustomer.getPhone()).thenReturn("1234567890");
 
-        when(customerManagement.findAll()).thenReturn(Streamable.of(mockCustomer));
+        when(customerManagement.getCurrentSession().getCustomer()).thenReturn(mockCustomer);
 
         String view = customerController.toAccount(model);
 
