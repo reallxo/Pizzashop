@@ -1,7 +1,6 @@
 package kickstart.ovens;
 
 import kickstart.order.OrderLineEntity;
-import org.salespointframework.order.Order;
 
 public class Oven {
 	private int id;
@@ -16,7 +15,7 @@ public class Oven {
 	}
 
 	public String getProductName() {
-		if(orderLine == null) {
+		if (orderLine == null) {
 			return "";
 		}
 		return this.orderLine.getProductName();
@@ -48,7 +47,6 @@ public class Oven {
 		return false;
 	}
 
-
 	public OrderLineEntity free() {
 		status = Status.EMPTY;
 		return this.orderLine;
@@ -57,7 +55,7 @@ public class Oven {
 	public void decreaseRemainingTime() {
 		if (remainingTime > 0) {
 			remainingTime--;
-		}else {
+		} else {
 			status = Status.FINISHED;
 		}
 	}

@@ -1,16 +1,12 @@
 package kickstart.inventory;
 
-import static org.salespointframework.core.Currencies.*;
-import org.javamoney.moneta.Money;
 import org.salespointframework.inventory.UniqueInventoryItem;
-import org.salespointframework.quantity.Metric;
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import kickstart.catalog.DisplayItem;
 import kickstart.catalog.ProductCatalog;
 
 @Component
@@ -28,7 +24,7 @@ class InventoryInitializer implements DataInitializer {
 	@Override
 	public void initialize() {
 		// Iterate over ProductCatalog and save the items to the inventory
-		catalog.findByCategory("ingredient").forEach(ingredient -> inventory.save(new UniqueInventoryItem(ingredient, Quantity.of(10, ingredient.getMetric())))
-		);
+		catalog.findByCategory("ingredient").forEach(ingredient -> inventory
+				.save(new UniqueInventoryItem(ingredient, Quantity.of(10, ingredient.getMetric()))));
 	}
 }

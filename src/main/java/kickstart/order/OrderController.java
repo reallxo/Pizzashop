@@ -1,13 +1,14 @@
 package kickstart.order;
 
 import jakarta.servlet.http.HttpServletRequest;
+import kickstart.catalog.CatalogItem;
+import kickstart.catalog.ProductCatalog;
 import kickstart.customer.Customer;
 import kickstart.customer.CustomerManagement;
 
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.order.Order;
-import org.salespointframework.order.OrderManagement;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
@@ -24,12 +25,14 @@ public class OrderController {
 
 	private final CustomerManagement customerManagement;
 	private final OrderService orderService;
+	private final ProductCatalog catalog;
 	private final UniqueInventory<UniqueInventoryItem> inventory;
 
 	public OrderController(CustomerManagement customerManagement,
-			OrderService orderService, UniqueInventory<UniqueInventoryItem> inventory) {
+			OrderService orderService, ProductCatalog catalog, UniqueInventory<UniqueInventoryItem> inventory) {
 		this.customerManagement = customerManagement;
 		this.orderService = orderService;
+		this.catalog = catalog;
 		this.inventory = inventory;
 	}
 
@@ -57,6 +60,7 @@ public class OrderController {
 	 * @param userAccount The logged-in user's account information
 	 */
 	@GetMapping("/canceled")
+	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String canceled(Model model, @LoggedIn UserAccount userAccount) {
 		String id = userAccount.getId().toString();
 		OrderEntity order = orderService.findCompletedOrder(id);
@@ -172,16 +176,16 @@ public class OrderController {
 			if (foundOrder.equals(order)) {
 				// Put returned sets back into inventory and set money offset in the order class
 				// so that the revenue calculation is right
-				inventory.findAll().forEach(item -> {
-					if (item.getProduct().getName().equals(foundOrder.getLocation().toString() + "Set")) {
-						item.increaseQuantity(
-								Quantity.of(foundOrder.getBorrowedSet().getAmount(), item.getQuantity().getMetric()));
-						inventory.save(item);
+				CatalogItem product = catalog
+						.findItemByName(String.format("Ingredient:%sSet", foundOrder.getLocation().toString()));
+				UniqueInventoryItem inventoryItem = inventory.findByProduct(product).get();
 
-						foundOrder.setBias(item.getProduct().getPrice()
-								.multiply(foundOrder.getBorrowedSet().getAmount()).negate());
-					}
-				});
+				inventoryItem.increaseQuantity(
+						Quantity.of(foundOrder.getBorrowedSet().getAmount(), inventoryItem.getQuantity().getMetric()));
+				inventory.save(inventoryItem);
+
+				foundOrder.setBias(inventoryItem.getProduct().getPrice()
+						.multiply(foundOrder.getBorrowedSet().getAmount()).negate());
 
 				// And mark the order as having no open sets
 				foundOrder.setBorrowedSet(null);

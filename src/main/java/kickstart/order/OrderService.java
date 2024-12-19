@@ -3,13 +3,9 @@ package kickstart.order;
 import kickstart.customer.Customer;
 import kickstart.management.Time;
 import org.javamoney.moneta.Money;
-import org.salespointframework.time.BusinessTime;
 import org.springframework.stereotype.Service;
-
 import javax.money.MonetaryAmount;
-import java.time.Duration;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.List;

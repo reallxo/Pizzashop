@@ -56,26 +56,13 @@ public class CatalogController {
         if (customerManagement.getCurrentSession().getLocation() == null) {
             return "welcome";
         }
-        if (customerManagement.getCurrentSession().getLocation() != null) {
-            model.addAttribute("branch", customerManagement.getCurrentSession().getLocation().toString());
-            switch (customerManagement.getCurrentSession().getLocation().toString()) {
-                case "Suedvorstadt":
-                    model.addAttribute("pizza", catalog.findByCategory("SuedvorstadtPizza"));
-                    model.addAttribute("drinks", catalog.findByCategory("SuedvorstadtDrinks"));
-                    model.addAttribute("set", catalog.findByCategory("SuedvorstadtSet"));
-                    break;
-                case "Altstadt":
-                    model.addAttribute("pizza", catalog.findByCategory("AltstadtPizza"));
-                    model.addAttribute("drinks", catalog.findByCategory("AltstadtDrinks"));
-                    model.addAttribute("set", catalog.findByCategory("AltstadtSet"));
-                    break;
-                case "Neustadt":
-                    model.addAttribute("pizza", catalog.findByCategory("NeustadtPizza"));
-                    model.addAttribute("drinks", catalog.findByCategory("NeustadtDrinks"));
-                    model.addAttribute("set", catalog.findByCategory("NeustadtSet"));
-                    break;
-            }
-        }
+
+        String location = customerManagement.getCurrentSession().getLocation().toString();
+        model.addAttribute("branch", customerManagement.getCurrentSession().getLocation().toString());
+        model.addAttribute("pizza", catalog.findByCategory(String.format("%sPizza", location)));
+        model.addAttribute("drinks", catalog.findByCategory(String.format("%sDrinks", location)));
+        model.addAttribute("set", catalog.findByCategory(String.format("%sSet", location)));
+
         return "catalog";
     }
 

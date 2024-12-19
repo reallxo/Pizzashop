@@ -1,14 +1,10 @@
 package kickstart.ovens;
 
-
 import jakarta.servlet.http.HttpServletRequest;
 import kickstart.customer.Customer;
 import kickstart.customer.CustomerManagement;
 import kickstart.order.OrderLineEntity;
 import kickstart.order.OrderService;
-import org.salespointframework.catalog.Catalog;
-import org.salespointframework.order.Order;
-import org.salespointframework.order.OrderManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -18,23 +14,17 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-
 //To-Do: nur Mitarbeiter / BOSS darf die seite sehen
 
 @Controller
 public class OvenController {
 	private final OvenManager ovenManager;
-	private final OrderManagement<Order> orderManagement;
-	private final Catalog catalog;
 	private final OrderService orderService;
 	private final CustomerManagement customerManagement;
 
-
 	@Autowired
-	public OvenController(OvenManager ovenManager, OrderManagement<Order> orderManagement, Catalog catalog, OrderService orderService, CustomerManagement customerManagement) {
+	public OvenController(OvenManager ovenManager, OrderService orderService, CustomerManagement customerManagement) {
 		this.ovenManager = ovenManager;
-		this.orderManagement = orderManagement;
-		this.catalog = catalog;
 		this.orderService = orderService;
 		this.customerManagement = customerManagement;
 	}
@@ -43,7 +33,7 @@ public class OvenController {
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	public String ovens(Model model) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
-		if(location == null) {
+		if (location == null) {
 			return "redirect:/";
 		}
 		model.addAttribute("ovens", ovenManager.getOvens(location.toString()));
@@ -54,10 +44,10 @@ public class OvenController {
 	public String occupyOven(@RequestParam("id") int id) {
 		OrderLineEntity orderLine = orderService.getNextPizza();
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
-		if(location == null) {
+		if (location == null) {
 			return "redirect:/";
 		}
-		if(ovenManager.isOvenAvailable(location.toString(), id) && orderLine != null){
+		if (ovenManager.isOvenAvailable(location.toString(), id) && orderLine != null) {
 			ovenManager.occupyOven(location.toString(), id, orderLine);
 			orderService.updateIncomingOrders(orderLine);
 			ovenManager.isOvenAvailable(location.toString());
@@ -70,10 +60,10 @@ public class OvenController {
 		String pizzaId = (String) request.getAttribute("pizzaId");
 		OrderLineEntity orderLine = orderService.findOrderLine(pizzaId);
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
-		if(location == null) {
+		if (location == null) {
 			return "redirect:/";
 		}
-		if(ovenManager.isOvenAvailable(location.toString()) && orderLine != null){
+		if (ovenManager.isOvenAvailable(location.toString()) && orderLine != null) {
 			ovenManager.occupyOven(location.toString(), orderLine);
 			orderService.updateIncomingOrders(orderLine);
 			ovenManager.checkOverload(location.toString());
@@ -84,7 +74,7 @@ public class OvenController {
 	@PostMapping("/ovens/free")
 	public String freeOven(@RequestParam("id") int id) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
-		if(location == null) {
+		if (location == null) {
 			return "redirect:/";
 		}
 		OrderLineEntity orderLine = ovenManager.freeOven(location.toString(), id);

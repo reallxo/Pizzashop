@@ -5,7 +5,6 @@ import kickstart.catalog.ProductCatalog;
 import kickstart.customer.Customer;
 import kickstart.customer.CustomerManagement;
 import org.javamoney.moneta.Money;
-import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
@@ -16,7 +15,6 @@ import org.salespointframework.order.CartItem;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,6 +22,8 @@ import org.springframework.web.bind.annotation.*;
 import javax.money.MonetaryAmount;
 
 import static org.salespointframework.core.Currencies.EURO;
+
+import java.util.Iterator;
 
 @Controller
 @SessionAttributes("cart")
@@ -33,7 +33,7 @@ public class CartController {
 	private static int orderCount = 0;
 
 	private final ProductCatalog catalog;
-	UniqueInventory<UniqueInventoryItem> inventory;
+	private final UniqueInventory<UniqueInventoryItem> inventory;
 	private final OrderService orderService;
 	private final CustomerManagement customerManagement;
 
@@ -43,8 +43,8 @@ public class CartController {
 	}
 
 	public CartController(OrderManagement<OrderEntity> orderManagement,
-						  UniqueInventory<UniqueInventoryItem> inventory,  ProductCatalog catalog, OrderService orderService,
-						  CustomerManagement customerManagement) {
+			UniqueInventory<UniqueInventoryItem> inventory, ProductCatalog catalog, OrderService orderService,
+			CustomerManagement customerManagement) {
 
 		this.orderManagement = orderManagement;
 		this.inventory = inventory;
@@ -63,10 +63,15 @@ public class CartController {
 	 */
 	@PostMapping("/addSet")
 	public String addSet(Model model, @ModelAttribute Cart cart) {
-		if (customerManagement.getCurrentSession().getLocation() != null) {
-			catalog.findByCategory(customerManagement.getCurrentSession().getLocation().toString() + "Set").forEach(item -> cart.addOrUpdateItem((Product) item, Quantity.of(1)));
+		// Idk how somemight might get here, but just in case
+		if (customerManagement.getCurrentSession().getLocation() == null) {
+			return "redirect:";
 		}
+		Product set = catalog.findItemByName(
+				String.format("%sSet", customerManagement.getCurrentSession().getLocation().toString()));
+		cart.addOrUpdateItem(set, Quantity.of(1));
 		model.addAttribute("cart", cart);
+
 		return "redirect:/cart";
 	}
 
@@ -93,7 +98,6 @@ public class CartController {
 	 */
 	@PostMapping("/cart")
 	public String removeFromCart(@RequestParam("item") String cartItemId, @ModelAttribute Cart cart) {
-
 		Product product = cart.getItem(cartItemId).get().getProduct();
 		cart.addOrUpdateItem(product, -1);
 
@@ -108,6 +112,7 @@ public class CartController {
 	 * {@link OrderStatus}
 	 */
 	@GetMapping("/checkout")
+	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String buy(Model model) {
 		OrderStatus orderstatus = null;
 		var x = customerManagement.getCurrentSession().getCustomer().getUserAccount().getId().toString();
@@ -141,17 +146,24 @@ public class CartController {
 	@PostMapping("/processbeforecheckout")
 	public String processCheckout(@ModelAttribute Cart cart, @LoggedIn UserAccount userAccount,
 			@RequestParam("deliveryOption") String deliveryOption) {
-		cart.forEach(cartItem -> {
+		// Check if inventory has enough ingredients
+		for (Iterator<CartItem> cartIter = cart.iterator(); cartIter.hasNext();) {
+			CartItem cartItem = cartIter.next();
 			CatalogItem catalogItem = (CatalogItem) cartItem.getProduct();
-			catalogItem.getIngredients().keySet().forEach(ingredient -> {
+			for (CatalogItem ingredient : catalogItem.getIngredients().keySet()) {
 				Quantity ingredientAmount = catalogItem.getIngredients().get(ingredient)
 						.times(cartItem.getQuantity().getAmount().intValue());
-				if (!inventory.findByProduct(ingredient).get().getQuantity().isGreaterThanOrEqualTo(ingredientAmount)) {
-					return;
+				if (!inventory.findByProduct(ingredient).get().getQuantity()
+						.isGreaterThanOrEqualTo(ingredientAmount)) {
+					// not enough ingredients
+					// does nothing silently
+					return "redirect:cart";
 				}
+				// this might cause the ingredients to be partially decreased when
+				// there are not enough items in the inventory, but hasnt happend yet
 				inventory.findByProduct(ingredient).get().decreaseQuantity(ingredientAmount);
-			});
-		});
+			}
+		}
 
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {

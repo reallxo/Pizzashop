@@ -1,19 +1,16 @@
 package kickstart.inventory;
 
-import org.salespointframework.inventory.InventoryItem;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import kickstart.customer.CustomerManagement;
-import kickstart.customer.Customer.Location;
 import kickstart.catalog.ProductCatalog;
 
 import java.util.ArrayList;
@@ -59,7 +56,7 @@ class InventoryController {
 		List<UniqueInventoryItem> branchInventoryItems = new ArrayList<>();
 		if (customerManagement.getCurrentSession().getLocation() != null) {
 			catalog.findByCategory(customerManagement.getCurrentSession().getLocation().toString() + "Ingredient")
-				.forEach(item -> inventory.findByProduct(item).ifPresent(branchInventoryItems::add));
+					.forEach(item -> inventory.findByProduct(item).ifPresent(branchInventoryItems::add));
 		}
 		return branchInventoryItems;
 	}

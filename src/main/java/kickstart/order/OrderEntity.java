@@ -6,7 +6,6 @@ import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderLine;
 import org.salespointframework.payment.PaymentMethod;
 import org.salespointframework.useraccount.UserAccount;
-import org.springframework.cglib.core.Local;
 
 import com.mysema.commons.lang.Assert;
 

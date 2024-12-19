@@ -110,7 +110,7 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 			return "STAFF";
 		return "CUSTOMER";
 	}
-  
+
 	public UserAccount getUserAccount() {
 		return userAccount;
 	}
@@ -148,15 +148,13 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 		 */
 		@Override
 		public String toString() {
-			switch (this) {
-				case NEUTSTADT:
-					return "Neustadt";
-				case ALTSTADT:
-					return "Altstadt";
-				case SUEDVORSTADT:
-					return "Suedvorstadt";
+			if (this == NEUTSTADT) {
+				return "Neustadt";
+			} else if (this == ALTSTADT) {
+				return "Altstadt";
+			} else {
+				return "Suedvorstadt";
 			}
-			return null; // This should never happen
 		}
 
 		/**
@@ -168,18 +166,16 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 		 */
 		public static Location of(String name) {
 			if (!name.equals("Neustadt") & !name.equals("Altstadt") & !name.equals("Suedvorstadt")) {
-				throw new IllegalArgumentException("Name must either be Neustadt, Altstadt or Suedvorstadt");
+				throw new IllegalArgumentException("Name must either be Neustadt, Altstadt or Suedvorstadt!");
 			}
 
-			switch (name) {
-				case "Neustadt":
-					return NEUTSTADT;
-				case "Altstadt":
-					return ALTSTADT;
-				case "Suedvorstadt":
-					return SUEDVORSTADT;
+			if (name == "Neustadt") {
+				return NEUTSTADT;
+			} else if (name == "Altstadt") {
+				return ALTSTADT;
+			} else {
+				return SUEDVORSTADT;
 			}
-			return null; // This should never happen
 		}
 	}
 

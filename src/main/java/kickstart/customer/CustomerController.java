@@ -8,8 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
@@ -91,6 +89,11 @@ public class CustomerController {
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF', 'CUSTOMER')")
 	public String toAccount(Model model) {
 		Customer customer = customerManagement.getCurrentSession().getCustomer();
+
+		// Account wurde gelöscht
+		if (customer == null) {
+			return "redirect:logout";
+		}
 
 		List<SetWithTimestamp> setWithTimestamps = new ArrayList<>();
 		orderService.getCompletedOrders().forEach(order -> {
