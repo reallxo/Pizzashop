@@ -11,13 +11,13 @@ import kickstart.order.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.*;
 import kickstart.customer.CustomerManagement;
 import kickstart.customer.Customer.CustomerIdentifier;
 import org.springframework.ui.Model;
 import kickstart.ovens.OvenManager;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+
+
 
 @Controller
 public class ManagementController {
@@ -33,6 +33,8 @@ public class ManagementController {
 		this.orderService = orderService;
 	}
 
+
+
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	@GetMapping("/management")
 	public String management(Model model) {
@@ -40,12 +42,17 @@ public class ManagementController {
 		LocalDate today = LocalDate.now();
 		int currentWeek = today.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
 
+		Customer.Location location = customerManagement.getCurrentSession().getLocation();
+		if(location == null) {
+			return "redirect:/";
+		}
 		// Umsatz der letzten Woche berechnen
 		model.addAttribute("customers", customerManagement.findAll());
-		model.addAttribute("ovens", ovenManager.getOvens());
+		model.addAttribute("ovens", ovenManager.getOvens(location.toString()));
 		model.addAttribute("currentWeek", currentWeek);
 		model.addAttribute("revenueLastWeek", orderService.getRevenueLastWeek());
 		model.addAttribute("revenueThisWeek", orderService.getRevenueThisWeek());
+		model.addAttribute("overloadCount", ovenManager.getOverloadCount(location.toString()));
 		return "management";
 	}
 
@@ -78,4 +85,25 @@ public class ManagementController {
 		customerManagement.deleteUser(_id);
 		return "redirect:/management";
 	}
+
+	@PostMapping("/management/addOven")
+	public String addOven() {
+		Customer.Location location = customerManagement.getCurrentSession().getLocation();
+		if(location == null) {
+			return "redirect:/";
+		}
+		ovenManager.addOven(location.toString());
+		return "redirect:/management";
+	}
+
+	@PostMapping("/management/removeOven")
+	public String removeOven() {
+		Customer.Location location = customerManagement.getCurrentSession().getLocation();
+		if(location == null) {
+			return "redirect:/";
+		}
+		ovenManager.removeOven(location.toString());
+		return "redirect:/management";
+	}
+
 }

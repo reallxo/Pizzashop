@@ -88,7 +88,7 @@ public class CustomerController {
 	 * user.
 	 */
 	@GetMapping("/account")
-	@PreAuthorize("hasRole('BOSS') || hasRole('CUSTOMER') || hasRole('STAFF')")
+	@PreAuthorize("hasAnyRole('BOSS', 'STAFF', 'CUSTOMER')")
 	public String toAccount(Model model) {
 		Customer customer = customerManagement.getCurrentSession().getCustomer();
 

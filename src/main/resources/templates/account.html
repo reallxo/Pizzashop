@@ -9,7 +9,10 @@
     <title>Account Details</title>
   </head>
   <body>
-    <section layout:fragment="content">
+
+
+  <section layout:fragment="content">
+    <div class="login-wrapper">
       <h1 th:text="#{myaccount.title}">Account Details</h1>
 
       <h4 th:text="#{myaccount.firstname}">Vorname</h4>
@@ -36,7 +39,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr th:each="set :  ${setWithTimestamps}">
+          <tr th:each="set : ${setWithTimestamps}">
             <td th:text="${set.amount}"></td>
             <td th:text="${set.deadline}"></td>
           </tr>

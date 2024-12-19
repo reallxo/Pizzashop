@@ -1,4 +1,4 @@
-package kickstart.welcome.catalog;
+package kickstart.catalog;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

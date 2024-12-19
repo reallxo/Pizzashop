@@ -42,6 +42,7 @@
           <td class="incoming-order-cell">
             <form th:action="@{/finalize_order}" method="post">
               <input type="hidden" name="id" th:value="${order.orderNumber}"/>
+              <input type="hidden" name="orderType" value="delivery" />
               <button type="submit" class="ui button"
                       th:if="${T(kickstart.order.OrderStatus).READY == order.currentOrderStatus}"
                       th:text="#{orders.delivered}">Geliefert>></button>
@@ -76,6 +77,7 @@
           <td class="incoming-order-cell">
             <form th:action="@{/finalize_order}" method="post">
               <input type="hidden" name="id" th:value="${order.orderNumber}"/>
+              <input type="hidden" name="orderType" value="pickUp" />
               <button type="submit" class="ui button"
                       th:if="${T(kickstart.order.OrderStatus).READY == order.currentOrderStatus}"
                       th:text="#{orders.pickup}">Abgeholt></button>

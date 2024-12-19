@@ -63,12 +63,33 @@
     </tr>
   </table>
 
-
   <h1>Umsätze</h1>
   <div>
     <p>Aktuelle Kalenderwoche: <span th:text="${currentWeek}"></span></p>
     <p>Umsatz der aktuellen Kalenderwoche: <span th:text="${revenueThisWeek}"></span></p>
     <p>Umsatz der letzten Kalenderwoche: <span th:text="${revenueLastWeek}"></span></p>
+  </div>
+
+
+  <h1>Öfen-Verwaltung</h1>
+  <div th:if="${overloadCount == 0}">
+    <p>Seit der letzten Anpassung waren die Öfen an diesem Standort bisher <span th:text="${overloadCount}"></span> Mal überlastet.</p>
+    <p></p>
+  </div>
+
+  <div th:if="${overloadCount > 0}" style="color: red; font-weight: bold;">
+    <p>Seit der letzten Anpassung waren die Öfen an diesem Standort bisher <span th:text="${overloadCount}"></span> Mal überlastet.</p>
+    <p>Eventuell neue Öfen hinzufügen!.</p>
+  </div>
+
+  <div>
+    <p>Aktuelle Anzahl der Öfen: <span th:text="${ovens.size()}"></span></p>
+    <form action="#" th:action="@{/management/addOven}" method="post">
+      <button type="submit">Ofen hinzufügen</button>
+    </form>
+    <form action="#" th:action="@{/management/removeOven}" method="post">
+      <button type="submit">Ofen löschen</button>
+    </form>
   </div>
 </section>
 </body>
