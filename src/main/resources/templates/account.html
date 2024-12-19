@@ -29,7 +29,22 @@
 
       <h4 th:text="#{myaccount.phone}">Telefon</h4>
       <span th:text="${customer_phone}"></span>
-    </div>
+
+      <h4>Offene Garnituren</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Anzahl</th>
+            <th>Deadline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="set : ${setWithTimestamps}">
+            <td th:text="${set.amount}"></td>
+            <td th:text="${set.deadline}"></td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </body>
 </html>
