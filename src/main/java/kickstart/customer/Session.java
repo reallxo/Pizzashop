@@ -95,8 +95,14 @@ public class Session {
         if (customer == null) {
             return false;
         }
+        // this is a rare crash that happens when an account gets deleted
+        var filteredUserAccounts = customerManagement.findAll().filter(user -> user.equals(customer));
+        if (filteredUserAccounts.isEmpty()) {
+            return false;
+        }
+
         // cannot write to customer directly since it isn't persistent that way
-        customerManagement.findAll().filter(user -> user.equals(customer)).iterator().next().setLocation(location);
+        filteredUserAccounts.iterator().next().setLocation(location);
         return true;
     }
 

@@ -169,9 +169,9 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 				throw new IllegalArgumentException("Name must either be Neustadt, Altstadt or Suedvorstadt!");
 			}
 
-			if (name == "Neustadt") {
+			if (name.equals("Neustadt")) {
 				return NEUTSTADT;
-			} else if (name == "Altstadt") {
+			} else if (name.equals("Altstadt")) {
 				return ALTSTADT;
 			} else {
 				return SUEDVORSTADT;

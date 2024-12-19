@@ -49,7 +49,7 @@ class InventoryController {
 			inventory.save(value);
 		});
 		model.addAttribute("inventory", getBranchInventory());
-		return "inventory";
+		return "redirect:inventory";
 	}
 
 	protected List<UniqueInventoryItem> getBranchInventory() {

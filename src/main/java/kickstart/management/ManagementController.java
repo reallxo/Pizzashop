@@ -17,23 +17,19 @@ import kickstart.customer.Customer.CustomerIdentifier;
 import org.springframework.ui.Model;
 import kickstart.ovens.OvenManager;
 
-
-
 @Controller
 public class ManagementController {
 	private CustomerManagement customerManagement;
 	private OvenManager ovenManager;
 	private OrderService orderService;
 
-
 	@Autowired
-	public ManagementController(CustomerManagement customerManagement, OvenManager ovenManager, OrderService orderService) {
+	public ManagementController(CustomerManagement customerManagement, OvenManager ovenManager,
+			OrderService orderService) {
 		this.customerManagement = customerManagement;
 		this.ovenManager = ovenManager;
 		this.orderService = orderService;
 	}
-
-
 
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	@GetMapping("/management")
@@ -43,7 +39,7 @@ public class ManagementController {
 		int currentWeek = today.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
 
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
-		if(location == null) {
+		if (location == null) {
 			return "redirect:/";
 		}
 		// Umsatz der letzten Woche berechnen
@@ -81,7 +77,7 @@ public class ManagementController {
 	@PostMapping("/management/deleteUser")
 	String deleteAccount(Model model, @RequestParam("id") String id) {
 		CustomerIdentifier _id = customerManagement.findAll().filter(customer -> customer.getId().toString().equals(id))
-			.iterator().next().getId();
+				.iterator().next().getId();
 		customerManagement.deleteUser(_id);
 		return "redirect:/management";
 	}
@@ -89,7 +85,7 @@ public class ManagementController {
 	@PostMapping("/management/addOven")
 	public String addOven() {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
-		if(location == null) {
+		if (location == null) {
 			return "redirect:/";
 		}
 		ovenManager.addOven(location.toString());
@@ -99,7 +95,7 @@ public class ManagementController {
 	@PostMapping("/management/removeOven")
 	public String removeOven() {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
-		if(location == null) {
+		if (location == null) {
 			return "redirect:/";
 		}
 		ovenManager.removeOven(location.toString());

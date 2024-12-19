@@ -58,7 +58,8 @@ public class CatalogController {
         }
 
         String location = customerManagement.getCurrentSession().getLocation().toString();
-        model.addAttribute("branch", customerManagement.getCurrentSession().getLocation().toString());
+
+        model.addAttribute("branch", location);
         model.addAttribute("pizza", catalog.findByCategory(String.format("%sPizza", location)));
         model.addAttribute("drinks", catalog.findByCategory(String.format("%sDrinks", location)));
         model.addAttribute("set", catalog.findByCategory(String.format("%sSet", location)));
