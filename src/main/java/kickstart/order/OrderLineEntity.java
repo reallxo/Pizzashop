@@ -34,7 +34,15 @@ public class OrderLineEntity {
 
 	OrderLineEntity(OrderLine orderLine, int numberOrder) {
 		iD = UUID.randomUUID().toString();
-		productName = orderLine.getProductName();
+		String displayName = orderLine.getProductName();
+		if(orderLine.getProductName().contains("Neustadt")) {
+			displayName = displayName.substring("Neustadt".length());
+		}else if(orderLine.getProductName().contains("Altstadt")) {
+			displayName = displayName.substring("Altstadt".length());
+		}else if(orderLine.getProductName().contains("Suedvorstadt")) {
+			displayName = displayName.substring("Suedvorstadt".length());
+		}
+		this.productName = displayName;
 		productId = orderLine.getProductIdentifier();
 		quantity = orderLine.getQuantity().getAmount().intValue();
 		this.numberOrder = numberOrder;
@@ -62,15 +70,15 @@ public class OrderLineEntity {
 	 * Constructor is not supposed to be used, but is relevant for existing tests
 	 *
 	 * @param productId product id
-	 * @param productName product name
+	 * @param displayName product name
 	 * @param quantity product quantity
 	 * @param numberOrder number of order the entity belongs to
 	 */
 	@Deprecated
-	public OrderLineEntity(Product.ProductIdentifier productId, String productName, int quantity, int numberOrder) {
+	public OrderLineEntity(Product.ProductIdentifier productId, String displayName, int quantity, int numberOrder) {
 		iD = UUID.randomUUID().toString();
 		this.productId = productId;
-		this.productName = productName;
+		this.productName = displayName;
 		this.quantity = quantity;
 		this.numberOrder = numberOrder;
 	}
