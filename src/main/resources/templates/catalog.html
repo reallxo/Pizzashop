@@ -9,9 +9,17 @@
     <section layout:fragment="content">
         <h1 th:text="#{catalog.text} + ' ' + ${branch} + ':'"></h1>
             <br>
-            <h3 class="customPizzaLink" th:inline="text">
-              [[#{catalog.createcustompizza}]] <a th:href="@{/custompizza}">Custom Pizza</a>
-            </h3>
+            <div style="text-align: center;">
+              <h2>Nicht zufrieden mit unserer Auswahl? Ganz einfach eine eigene Pizza erstellen!</h2>
+              <div style="margin-top: 20px;">
+              <a
+          style="font-size: 20px;"
+          class="small-button"
+          href="custompizza.html"
+          th:href="@{/custompizza}"
+          >Eigene Pizza erstellen</a
+        ></div>
+            </div>>
             <table class="styled-table-3">
                 <thead>
                 <tr>
