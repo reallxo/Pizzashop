@@ -1,64 +1,90 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout.html(title=#{cart.title})}">
-<head>
-</head>
-<body>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout.html(title=#{cart.title})}"
+>
+  <head> </head>
+  <body>
     <section layout:fragment="content">
-        <h1 th:text="#{cart.title}"></h1>
-        <table class="ui celled table">
-            <thead>
-            <tr>
-                <th>
-                    <p th:text="#{cart.table.name}"></p>
+      <h1 th:text="#{cart.title}"></h1>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>
+              <p th:text="#{cart.table.name}"></p>
+            </th>
+            <th>
+              <p th:text="#{cart.table.price}"></p>
+            </th>
+            <th>
+              <p th:text="#{cart.table.quantity}"></p>
+            </th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="item : ${cart}">
+            <td>
+              <p th:text="${item.getProduct().displayName}"></p>
+            </td>
+            <td>
+              <p th:text="${item.price}"></p>
+            </td>
+            <td>
+              <p th:text="${item.quantity}"></p>
+            </td>
+            <td>
+              <form method="post" th:action="@{/cart}">
+                <input type="hidden" name="item" th:value="${item.id}" />
+                <button class="small-button" type="submit" th:text="#{cart.remove}">
+                  Entfernen
+                </button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <br />
+      <form method="post" th:action="@{/addSet}">
+        <div style="text-align: center">
+          <button class="small-button" type="submit" th:text="#{cart.addSet}">
+            Garnitur hinzufügen
+          </button>
+          <div style="margin-top: 15px;">
+            <h2 th:text="${cart.price}"></h2>
+          </div>
+      </form>
+      <form action="/processbeforecheckout" method="post">
+        <p th:text="#{cart.question}">
+          Möchten Sie die Bestellung abholen oder liefern lassen?
+        </p>
+        <input
+          type="radio"
+          id="pickup"
+          name="deliveryOption"
+          value="pickup"
+          required
+        />
+        <label for="pickup" th:text="#{cart.pickup}">Abholen</label><br />
 
-                </th>
-                <th>
-                    <p th:text="#{cart.table.price}"></p>
-                </th>
-                <th>
-                    <p th:text="#{cart.table.quantity}"></p>
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="item : ${cart}">
-                <td>
-                    <p th:text="${item.getProduct().displayName}"></p>
-                </td>
-                <td>
-                    <p th:text="${item.price}"></p>
-                </td>
-                <td>
-                    <p th:text="${item.quantity}"></p>
-                </td>
-                <td>
-                    <form method="post" th:action="@{/cart}">
-                        <input type="hidden" name="item" th:value="${item.id}">
-                        <button type="submit" th:text="#{cart.remove}">Entfernen</button>
-                    </form>
-                </td>
-            </tr>
-            </tbody>
-        </table>
-        <br>
-        <form method="post" th:action="@{/addSet}">
-            <button type="submit" th:text="#{cart.addSet}">Garnitur hinzufügen</button>
-        </form>
-        <h2 th:text="${cart.price}"></h2>
-        <form action="/processbeforecheckout" method="post">
-          <p th:text="#{cart.question}"> Möchten Sie die Bestellung abholen oder liefern lassen?</p>
-          <input type="radio" id="pickup" name="deliveryOption" value="pickup" required>
-          <label for="pickup" th:text="#{cart.pickup}">Abholen</label><br>
+        <input
+          type="radio"
+          id="delivery"
+          name="deliveryOption"
+          value="delivery"
+          required
+        />
+        <label for="delivery" th:text="#{cart.deliver}">Liefern lassen</label
+        ><br /><br />
+        <button type="submit" class="small-button" th:text="#{cart.buy}">
+          Kaufen
+        </button>
+    </div>
 
-          <input type="radio" id="delivery" name="deliveryOption" value="delivery" required>
-          <label for="delivery" th:text="#{cart.deliver}">Liefern lassen</label><br><br>
-          <button type="submit" class="ui button" th:text="#{cart.buy}">Kaufen</button>
-        </form>
-        <br>
+      </form>
+      <br />
     </section>
-</body>
+  </body>
 </html>
