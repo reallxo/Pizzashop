@@ -154,7 +154,7 @@ public class OrderController {
 		List<OrderInformation> ordersWithOpenSets = new ArrayList<>();
 
 		orderService.completedOrders.forEach(order -> {
-			if (order.getCurrentOrderStatus() == OrderStatus.COMPLETED) {
+			if (order.getCurrentOrderStatus() != OrderStatus.CANCELLED) {
 				customerManagement.findAll().forEach(customer -> {
 					if (order.getUserAccountIdentifier().equals(customer.getUserAccount().getId())) {
 						if (order.getBorrowedSet() == null) {

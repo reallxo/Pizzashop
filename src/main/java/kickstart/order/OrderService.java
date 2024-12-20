@@ -120,7 +120,9 @@ public class OrderService {
 					LocalDate completionDate = order.getDateCreated().toLocalDate();
 					int orderWeek = completionDate.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
 					int orderYear = completionDate.getYear();
-					return orderWeek == lastWeek && orderYear == lastWeekYear && order.getCurrentOrderStatus() == OrderStatus.COMPLETED && order.getLocation() == location;
+					return orderWeek == lastWeek && orderYear == lastWeekYear
+							&& order.getCurrentOrderStatus() != OrderStatus.CANCELLED
+							&& order.getLocation() == location;
 				})
 				.collect(Collectors.toList());
 	}
@@ -153,7 +155,9 @@ public class OrderService {
 					LocalDate completionDate = order.getDateCreated().toLocalDate();
 					int orderWeek = completionDate.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
 					int orderYear = completionDate.getYear();
-					return orderWeek == week && orderYear == weekYear && order.getCurrentOrderStatus() == OrderStatus.COMPLETED && order.getLocation() == location;
+					return orderWeek == week && orderYear == weekYear
+							&& order.getCurrentOrderStatus() != OrderStatus.CANCELLED
+							&& order.getLocation() == location;
 				})
 				.collect(Collectors.toList());
 	}
