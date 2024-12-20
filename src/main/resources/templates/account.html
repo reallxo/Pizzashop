@@ -12,26 +12,28 @@
 
 
   <section layout:fragment="content">
-    <div class="login-wrapper">
+    <div style="text-align: center;" class="login-wrapper">
       <h1 th:text="#{myaccount.title}">Account Details</h1>
 
-      <h4 th:text="#{myaccount.firstname}">Vorname</h4>
+      <h3 th:text="#{myaccount.firstname}">Vorname</h3>
       <span th:text="${customer_firstname}"></span>
 
-      <h4 th:text="#{myaccount.lastname}">Vorname</h4>
+      <h3 th:text="#{myaccount.lastname}">Vorname</h3>
       <span th:text="${customer_lastname}"></span>
 
-      <h4 th:text="#{myaccount.mail}">EMail Adresse</h4>
+      <h3 th:text="#{myaccount.mail}">EMail Adresse</h3>
       <span th:text="${customer_mail}"></span>
 
-      <h4 th:text="#{myaccount.address}">Adresse</h4>
+      <h3 th:text="#{myaccount.address}">Adresse</h3>
       <span th:text="${customer_address}"></span>
 
-      <h4 th:text="#{myaccount.phone}">Telefon</h4>
+      <h3 th:text="#{myaccount.phone}">Telefon</h3>
       <span th:text="${customer_phone}"></span>
-
-      <h4 th:text="#{myaccount.opensets}">Offene Garnituren</h4>
-      <table>
+      <div>
+        <br>
+      </div>
+      <h3 th:text="#{myaccount.opensets}">Offene Garnituren</h3>
+      <table class="styled-table">
         <thead>
           <tr>
             <th th:text="#{myaccount.amount}">Anzahl</th>

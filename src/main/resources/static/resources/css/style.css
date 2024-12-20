@@ -82,6 +82,7 @@ h1 {
   padding: 1em;
   text-align: center;
   font-size: 30px;
+  margin-top: -1vh;
 }
 
 #topbar ul {
@@ -138,13 +139,7 @@ main p {
 .flex-item:hover {
   background-color: #499f75;
 }
-.cart-table {
-  padding: 10px;
-  background: lightgray;
-  border: solid;
-  font-size: 15px;
-  width: 50%;
-}
+
 .flex-item:hover h3 {
   color: var(--base-clr);
 }
@@ -205,7 +200,7 @@ main p {
   align-items: center;
   position: relative;
   top: -12vh;
-  right: -187vh;
+  right: -180vh;
   font-size: 20px;
   font-weight: 700;
   background-color: black;
@@ -282,36 +277,6 @@ table {
   color: var(--base-clr);
 }
 
-/* Tabelle Styling */
-.incoming-order-table {
-  width: 80%;
-  margin: 20px auto;
-  border-collapse: collapse;
-  text-align: left;
-  font-family: Arial, sans-serif;
-}
-
-.incoming-order-table th,
-.incoming-order-table td {
-  border: 1px solid #ddd;
-  padding: 10px;
-}
-
-.incoming-order-table th {
-  background-color: #f4f4f4;
-  font-weight: bold;
-}
-
-.incoming-order-table tbody tr:nth-child(even) {
-  background-color: #f9f9f9;
-}
-
-.incoming-order-table tbody tr:hover {
-  background-color: #eef;
-}
-
-/* Styling für den Link "Öfen" */
-
 th {
   height: 50px;
   text-align: left;
@@ -332,12 +297,12 @@ div.login-wrapper {
   backdrop-filter: blur(20px);
   padding: 30px 50px 50px 50px;
   position: relative;
-  top: -15vh;
+  top: -10vh;
 }
 
 .login-wrapper h1 {
   text-align: center;
-  color: white;
+  color: black;
   font-size: 36px;
   line-height: 50px;
 }
@@ -357,7 +322,7 @@ div.login-wrapper {
   font-size: 17px;
   color: black;
   padding: 20px 40px 20px 20px;
-  background-color: rgba(90, 76, 108, 0.25);
+  background-color: rgba(122, 118, 127, 0.25);
 }
 
 .login-group input::placeholder {
@@ -382,9 +347,9 @@ div.login-wrapper {
   height: 50px;
   border-radius: 1000px;
   font-size: 20px;
-  border: none;
+  border: 1;
   font-weight: bold;
-  box-shadow: 0 0 40px rgba(51, 211, 10, 0.2);
+  cursor: pointer;
 }
 .login-wrapper .register {
   text-align: center;
@@ -395,21 +360,84 @@ div.login-wrapper {
   text-decoration: underline;
 }
 
-.catalog-table {
-  justify-content: center;
+.styled-table {
+  border-collapse: collapse;
   align-items: center;
-  translate: 35vw;
+  font-size: 25px;
+  min-width: 600px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  margin-bottom: 25px;
+  margin-top: 15px;
 }
-/*
-.error-message {
-  color:red;
-  margin-right: 50px;
-
-  transform: translate(-30vw, -3vh);
-
-  z-index: 10000;
+.styled-table th {
+  background-color: #AAAAAA;
+  text-align: center;
+  min-width: 200px;
 }
- */
+.styled-table td {
+  background-color: #efefef;
+  font-size: 20px;
+}
+
+.styled-table-2 {
+  border-collapse: collapse;
+  align-items: center;
+  font-size: 25px;
+  min-width: 600px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  margin-bottom: 25px;
+  margin-top: 15px;
+}
+.styled-table-2 th {
+  background-color: #AAAAAA;
+  text-align: center;
+  min-width: 200px;
+}
+.styled-table-2 th:nth-child(even) {
+  background-color: #AAAAAA;
+  text-align: center;
+  min-width: 555px;
+
+}
+.styled-table-2 td {
+  background-color: #efefef;
+  font-size: 20px;
+}
+
+.styled-table-3 {
+  border-collapse: collapse;
+  align-items: center;
+  font-size: 25px;
+  min-width: 600px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  margin-bottom: 25px;
+  margin-top: 15px;
+}
+.styled-table-3 th {
+  background-color: #AAAAAA;
+  text-align: center;
+  min-width: 200px;
+}
+.styled-table-3 td {
+  background-color: #ffffff;
+  font-size: 20px;
+}
+
+.small-button {
+  font-size: 16px;
+  background-color: #d8d8d8;
+  padding: 12px 28px;
+}
+.small-button-2 {
+  font-size: 16px;
+  background-color: #d8d8d8;
+  padding: 6px 28px;
+  margin-top: 10px;
+}
+
 input:invalid {
   border-color: #e53524;
 }

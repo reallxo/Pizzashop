@@ -1,44 +1,55 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout.html(title=#{incomingorders.title})}">
-<head>
-</head>
-<body>
-<section layout:fragment="content">
-    <h1 th:text="#{incomingorders.title}"></h1>
-    <table class="incoming-order-table">
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout.html(title=#{incomingorders.title})}"
+>
+  <head> </head>
+  <body>
+    <section layout:fragment="content">
+      <h1 th:text="#{incomingorders.title}"></h1>
+      <table class="styled-table-2">
         <thead>
-        <tr>
-            <th class="incoming-order-cell" th:text="#{orders.number}">Datum</th>
-            <th class="incoming-order-cell" th:text="#{orders.products}">Name</th>
-        </tr>
+          <tr>
+            <th class="incoming-order-cell" th:text="#{orders.number}">
+              Datum
+            </th>
+            <th class="incoming-order-cell" th:text="#{orders.products}">
+              Name
+            </th>
+          </tr>
         </thead>
         <tbody>
-        <tr th:each="order, orderNumber : ${orders} ">
-            <td class="incoming-order-cell" th:text="${orderNumber.index + 1}">
-            </td>
+          <tr th:each="order, orderNumber : ${orders} ">
+            <td th:text="${orderNumber.index + 1}"></td>
             <td class="incoming-order-cell">
-                <ul>
-                    <li th:each="product : ${order.incomingOrderLines}">
-                      <p th:text="${product.productName}"></p>
-                            <form method="post" th:action="@{/process}">
-                                <input type="hidden" name="item" th:value="${product.iD}"/>
-                                <button type="submit" th:text="#{orders.process}"></button>
-                            </form>
-                        <p th:text="${product.quantity}"></p>
-                    </li>
-                </ul>
+              <ul>
+                <li th:each="product : ${order.incomingOrderLines}">
+                  <p th:text="${product.productName}"></p>
+                  <form method="post" th:action="@{/process}">
+                    <input type="hidden" name="item" th:value="${product.iD}" />
+                    <button
+                      class="small-button"
+                      type="submit"
+                      th:text="#{orders.process}"
+                    ></button>
+                  </form>
+                  <p th:text="${product.quantity}"></p>
+                </li>
+              </ul>
             </td>
-        </tr>
+          </tr>
         </tbody>
-    </table>
-    <a
-      class="item"
-      href="ovens.html"
-      th:href="@{/ovens}"
-      th:text="#{orders.ovens}"
-    >Ovens</a>
-</section>
-</body>
+      </table>
+      <div style="text-align: center">
+        <a
+          class="small-button"
+          href="ovens.html"
+          th:href="@{/ovens}"
+          th:text="#{orders.ovens}"
+          >Ovens</a
+        >
+      </div>
+    </section>
+  </body>
 </html>
