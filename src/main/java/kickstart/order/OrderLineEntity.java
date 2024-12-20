@@ -28,6 +28,7 @@ public class OrderLineEntity {
 	private final int numberOrder;
 
 	/**
+	 * Removes location's name from productName
 	 * @param orderLine Salespoint's OrderLine whose values are copied
 	 * @param numberOrder number of order the orderLineEntity belongs to
 	 */
