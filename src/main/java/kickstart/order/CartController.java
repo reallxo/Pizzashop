@@ -20,6 +20,9 @@ import org.springframework.security.access.prepost.PreFilter;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import com.querydsl.core.types.Order;
+
 import javax.money.MonetaryAmount;
 
 import static org.salespointframework.core.Currencies.EURO;
@@ -125,6 +128,7 @@ public class CartController {
 			orderstatus = order.getCurrentOrderStatus();
 		}
 		model.addAttribute("orderStatus", orderstatus);
+		model.addAttribute("orderStatusIsPaid", orderstatus == OrderStatus.PAID);
 		return "checkout";
 	}
 

@@ -19,7 +19,7 @@
             <button
               type="submit"
               class="small-button"
-              th:if="${T(kickstart.order.OrderStatus).PAID == orderStatus}"
+              th:if="${orderStatusIsPaid}"
               th:text="#{orders.cancel}"
             >
               Bestellung Stornieren>
