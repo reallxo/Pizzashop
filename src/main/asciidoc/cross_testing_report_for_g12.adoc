@@ -1,10 +1,13 @@
 = Cross-Testing Feedback
 
-__Durchführende Gruppe:__
-__Anwendung von Gruppe:__
+__Durchführende Gruppe:__ 30
+
+__Anwendung von Gruppe:__ 12
 
 == Getestetes System
 Welche Aufgabe/Problemstellung löst die Anwendung.
+
+TODO
 
 == Fehler-Report
 // See http://asciidoctor.org/docs/user-manual/#tables
