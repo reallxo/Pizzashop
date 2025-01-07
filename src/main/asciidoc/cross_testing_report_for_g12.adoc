@@ -27,6 +27,11 @@ Passwort ändern funktioniert
 | [UC2.02] | Custom Pizza fehlerfrei.
 | [UC2.03] | Preise und Texte verändern funktioniert an sich, aber die Seite crashed wenn mehr als ein Feld leer ist beim bearbeiten.
 | [UC2.04] | Pizzen als ausverkauft markieren fehlerfrei.
+| [UC3.01] | Produkte zum Warenkorb hinzufügen funktioniert.
+| [UC3.02] | Warenkorbverwaltung funktioniert. (Etwas irreführend ein Produkt rauszunehmen, da man die Produktanzahl auf 0 setzen muss)
+| [UC3.03] | Produkte aus Warenkorb kaufen funktioniert. Man kann jedoch einen leeren Warenkorb kaufen.
+| [UC3.04] | Getränk wird Teil der Bestellung, ein Getränk ist auswählbar.
+| [UC3.05] | Preis verringert sich, man kann Selbstabholungen auf "Auslieferung setzen", wenn der Preis bei Selbstabholung unter 30 fällt bleibt das Gratisgetränk.
 | [UC4.01] | Kann Mitarbeiter und Nutzer löschen und dann auch nicht mehr anmelden. Kann Boss nicht löschen. Kann Mitarbeiter nicht promoten. Aber Website crashed wenn man Mitarbeiter erstellt dessen E-Mail Addresse schon existiert. Kann keine Customer promoten und Mitarbeiter demoten.
 | [UC5.01] | Filliale ist auf der Startpage richtig auswählbar, allerdings wird kein Möglichkeit geboten die Filliale nochmal zu ändern (außer die Startpage manuell wieder aufzurufen)
 | [UC5.02] | Auch als Boss kann man im Nav-Element "Läden" leider noch nichts bearbeiten, sobald man dort die Anzahl der Öfen anpassen kann ist der Use-Case voll erfüllt.
@@ -55,7 +60,8 @@ http://localhost:8080/* | eng Browser | Kein englischer Text vorhanden | ??navba
 ** gibt keine Error Page
 ** Website crashed wenn man Mitarbeiter erstellt dessen email addresse schon exisiter
 ** "E-Mail" bei Registrierung ist "Username" bei Login, nicht verständlich für User
-
+** Produkte entfernen aus dem Warenkorb etwas irreführend bzw. nicht intuitiv
+** nicht eingeloggte Nutzer haben im Katalog keinerlei Hinweise darauf, dass sie sich zum Kauf einloggen/registrieren müssen
 
 == Verbesserungsvorschläge
 Was kann noch weiter verbessert werden?
