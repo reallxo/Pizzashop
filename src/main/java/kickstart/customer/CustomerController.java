@@ -1,6 +1,7 @@
 package kickstart.customer;
 
 import jakarta.validation.Valid;
+import kickstart.order.OrderEntity;
 import kickstart.order.OrderEntity.SetWithTimestamp;
 import kickstart.order.OrderService;
 
@@ -103,7 +104,20 @@ public class CustomerController {
 				}
 			}
 		});
-
+		boolean order = false;
+		if (orderService.findOrder(customer.getUserAccount().getId().toString()) == null && orderService.findCompletedOrder(customer.getUserAccount().getId().toString()) == null){
+			order = false;
+			} else {
+			OrderEntity cancel = orderService.findCompletedOrder(customer.getUserAccount().getId().toString());
+			if (cancel == null){
+				order = true;
+			}
+			else {if (cancel.isCanceled()){
+				order = true;
+			}
+			}
+		}
+		model.addAttribute("order", order);
 		model.addAttribute("customer_firstname", customer.getUserAccount().getFirstname());
 		model.addAttribute("customer_lastname", customer.getUserAccount().getLastname());
 		model.addAttribute("customer_mail", customer.getUserAccount().getUsername());
