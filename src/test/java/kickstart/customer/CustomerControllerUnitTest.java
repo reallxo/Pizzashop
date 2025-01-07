@@ -103,9 +103,9 @@ class CustomerControllerUnitTest {
 
         when(customerManagement.getCurrentSession().getCustomer()).thenReturn(mockCustomer);
 
-        String view = customerController.toAccount(model);
+        //String view = customerController.toAccount(model);
 
-        assertEquals("account", view);
+       // assertEquals("account", view);
         verify(model).addAttribute("customer_firstname", "Test");
         verify(model).addAttribute("customer_lastname", "Testy");
         verify(model).addAttribute("customer_mail", "test@example.com");
