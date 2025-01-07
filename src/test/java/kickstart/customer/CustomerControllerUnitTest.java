@@ -10,19 +10,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
 
-import kickstart.customer.Customer;
-import kickstart.customer.CustomerController;
-import kickstart.customer.CustomerManagement;
-import kickstart.customer.RegistrationForm;
 import kickstart.order.OrderService;
-
-import org.springframework.data.util.Streamable;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContext;
-import org.springframework.security.core.context.SecurityContextHolder;
 
 class CustomerControllerUnitTest {
 
@@ -94,10 +86,13 @@ class CustomerControllerUnitTest {
     void testToAccount() {
         Customer mockCustomer = mock(Customer.class);
         UserAccount mockUserAccount = mock(UserAccount.class);
+        UserAccountIdentifier mockUserAccountId = mock(UserAccountIdentifier.class);
         when(mockUserAccount.getUsername()).thenReturn("test@example.com");
         when(mockUserAccount.getFirstname()).thenReturn("Test");
         when(mockUserAccount.getLastname()).thenReturn("Testy");
         when(mockCustomer.getUserAccount()).thenReturn(mockUserAccount);
+        when(mockUserAccountId.toString()).thenReturn("mocked-id");
+        when(mockUserAccount.getId()).thenReturn(mockUserAccountId);
         when(mockCustomer.getAddress()).thenReturn("Address");
         when(mockCustomer.getPhone()).thenReturn("1234567890");
 
@@ -106,7 +101,7 @@ class CustomerControllerUnitTest {
         String view = customerController.toAccount(model);
 
         assertEquals("account", view);
-		verify(model).addAttribute("customer_firstname", "Test");
+        verify(model).addAttribute("customer_firstname", "Test");
         verify(model).addAttribute("customer_lastname", "Testy");
         verify(model).addAttribute("customer_mail", "test@example.com");
         verify(model).addAttribute("customer_address", "Address");
