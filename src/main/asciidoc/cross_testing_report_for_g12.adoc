@@ -29,12 +29,31 @@ Passwort ändern funktioniert
 | [UC2.02] | Custom Pizza fehlerfrei.
 | [UC2.03] | Preise und Texte verändern funktioniert an sich, aber die Seite crashed wenn mehr als ein Feld leer ist beim bearbeiten.
 | [UC2.04] | Pizzen als ausverkauft markieren fehlerfrei.
-|===
+| [UC4.01] | Kann Mitarbeiter und Nutzer löschen und dann auch nicht mehr anmelden. Kann Boss nicht löschen. Kann Mitarbeiter nicht promoten. Aber Website crashed wenn man Mitarbeiter erstellt dessen E-Mail Addresse schon existiert. Kann keine Customer promoten und Mitarbeiter demoten. Schwach!
 
+|===
+== Fehler-Report
+// See http://asciidoctor.org/docs/user-manual/#tables
+[options="header"]
+|===
+|Pfad |Parameter |Beschreibung |Rückgabe
+| http://localhost:8080/cart | eng Browser | Kein englischer Text vorhanden | ??cart.total_en_US?? ??item.product.name_en_US??    ??item.quantity_en_US??    ??item.product.price_en_US??
+|http://localhost:8080/error | nicht existierende Seite aufrufen |  Fehlende Error Page|  Whitelabel Error
+| http://localhost:8080/ | Account registrieren | Standortauswahl ist nicht persistent| |
+http://localhost:8080/statistik-T?threshold=10 | eng Browser | Kein englischer Text vorhanden | ??statistik.queue_en_US?? |
+http://localhost:8080/* | eng Browser | Kein englischer Text vorhanden | ??navbar.statistik_en_US??
+===|
 == Sonstiges
 * Optik der Anwendung
 * Fehlende Features
 * Interaktion mit der Anwendung (Usability)
+* Stores in navbar linkt zu nichts
+* gibt keine Error Page
+* Website crashed wenn man Mitarbeiter erstellt dessen email addresse schon exisiter
+* Komplette Website weirder Mix aus Deutsch und Englisch
+* +49 bei der Telefonnummer unnötig und unintuitiv
+* "E-Mail" bei Registrierung ist "Username" bei Login, nicht verständlich für User
+
 
 == Verbesserungsvorschläge
-* Was kann noch weiter verbessert werden?
+Was kann noch weiter verbessert werden?
