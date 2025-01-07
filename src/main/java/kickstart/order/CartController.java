@@ -119,14 +119,19 @@ public class CartController {
 	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String buy(Model model) {
 		OrderStatus orderstatus = null;
+		OrderEntity order = null;
 		var x = customerManagement.getCurrentSession().getCustomer().getUserAccount().getId().toString();
 		if (orderService.findOrder(x) == null) {
-			OrderEntity order = orderService.findCompletedOrder(x);
+			order = orderService.findCompletedOrder(x);
 			orderstatus = order.getCurrentOrderStatus();
 		} else {
-			OrderEntity order = orderService.findOrder(x);
+			order = orderService.findOrder(x);
 			orderstatus = order.getCurrentOrderStatus();
 		}
+
+		model.addAttribute("order", order);
+		model.addAttribute("customer", customerManagement.getCurrentSession().getCustomer());
+		model.addAttribute("useraccount", customerManagement.getCurrentSession().getCustomer().getUserAccount());
 		model.addAttribute("orderStatus", orderstatus);
 		model.addAttribute("orderStatusIsPaid", orderstatus == OrderStatus.PAID);
 		return "checkout";

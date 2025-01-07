@@ -120,6 +120,21 @@ public class OrderController {
 		return "redirect:/ready_orders";
 	}
 
+	@PostMapping("/different_action")
+	public String differentAction(Model model, @RequestParam("id") int orderNumber){
+		OrderEntity movingOrder = null;
+		for (OrderEntity order : orderService.orders) {
+			if (order.getOrderNumber() == orderNumber) {
+				movingOrder = order;
+
+				   break;
+			}
+		}
+		movingOrder.setDelivery();
+		return "redirect:/ready_orders";
+	}
+
+
 	/**
 	 * Displays ready orders, separated into pickup and delivery categories
 	 * Retrieves the list of orders that are ready for pickup and delivery using

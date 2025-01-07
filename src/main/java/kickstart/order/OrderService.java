@@ -1,5 +1,6 @@
 package kickstart.order;
 
+import ch.qos.logback.core.net.SyslogOutputStream;
 import kickstart.customer.Customer;
 import kickstart.management.Time;
 import org.javamoney.moneta.Money;
@@ -248,13 +249,7 @@ public class OrderService {
 				break;
 			}
 		}
-		System.out.println(orderType);
-		if (orderType.equals("pickUp")) {
-			movingOrder.setPickup();
-		}
-		if (orderType.equals("delivery")) {
-			movingOrder.setDelivery();
-		}
+		movingOrder.setPickup();
 		completedOrders.add(movingOrder);
 		orders.remove(movingOrder);
 	}

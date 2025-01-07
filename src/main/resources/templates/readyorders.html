@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html
   xmlns:th="http://www.thymeleaf.org"
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
@@ -39,7 +39,30 @@
                   </ul>
                 </td>
                 <td class="incoming-order-cell">
-                  <form th:action="@{/finalize_order}" method="post">
+                  <form
+                    th:if="${order.currentOrderStatus == T(kickstart.order.OrderStatus).READY}"
+                    th:action="@{/different_action}"
+                    method="post"
+                  >
+                    <input
+                      type="hidden"
+                      name="id"
+                      th:value="${order.orderNumber}"
+                    />
+                    <button
+                      type="submit"
+                      class="ui button"
+                      th:text="#{orders.deliver}"
+                    >
+                      Liefern
+                    </button>
+                  </form>
+
+                  <form
+                    th:if="${order.currentOrderStatus == T(kickstart.order.OrderStatus).IN_DELIVERY}"
+                    th:action="@{/finalize_order}"
+                    method="post"
+                  >
                     <input
                       type="hidden"
                       name="id"
@@ -48,11 +71,10 @@
                     <input type="hidden" name="orderType" value="delivery" />
                     <button
                       type="submit"
-                      class="small-button"
-                      th:if="${T(kickstart.order.OrderStatus).READY == order.currentOrderStatus}"
+                      class="ui button"
                       th:text="#{orders.delivered}"
                     >
-                      Geliefert>>
+                      Geliefert
                     </button>
                   </form>
                 </td>
