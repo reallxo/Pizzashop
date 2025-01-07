@@ -55,6 +55,11 @@
           </tr>
         </tbody>
       </table>
+
+      <form th:action="@{/delete_account}" th:if="${!customer_useraccount.hasRole('BOSS')}">
+        <button class="delete-button" th:text="#{myaccount.delete}"></button>
+      </form>
+
     </section>
   </body>
 </html>

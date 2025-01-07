@@ -438,6 +438,14 @@ div.login-wrapper {
   margin-top: 10px;
 }
 
+.delete-button {
+  font-size: 16px;
+  font-weight: bold;
+  background-color: rgb(255, 104, 104);
+  padding: 12px 28px;
+  cursor: pointer;
+}
+
 input:invalid {
   border-color: #e53524;
 }

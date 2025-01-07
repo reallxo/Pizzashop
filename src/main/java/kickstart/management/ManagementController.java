@@ -5,7 +5,6 @@ import kickstart.customer.Customer;
 import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 import java.util.Locale;
-import java.util.UUID;
 
 import kickstart.order.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;

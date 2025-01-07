@@ -27,7 +27,7 @@ Passwort ändern funktioniert
 | [UC2.02] | Custom Pizza fehlerfrei.
 | [UC2.03] | Preise und Texte verändern funktioniert an sich, aber die Seite crashed wenn mehr als ein Feld leer ist beim bearbeiten.
 | [UC2.04] | Pizzen als ausverkauft markieren fehlerfrei.
-| [UC3.01] | Produkte zum Warenkorb hinzufügen funktioniert.
+| [UC3.01] | [UC3.01] Beim “forcen” eines Standortwechsels über den URL-Pfad wird der Warenkorb nicht geleert. Problem: Pizzen und Getränke von unterschiedlichen Standorten lassen sich hinzufügen.
 | [UC3.02] | Warenkorbverwaltung funktioniert. (Etwas irreführend ein Produkt rauszunehmen, da man die Produktanzahl auf 0 setzen muss)
 | [UC3.03] | Produkte aus Warenkorb kaufen funktioniert. Man kann jedoch einen leeren Warenkorb kaufen.
 | [UC3.04] | Getränk wird Teil der Bestellung, ein Getränk ist auswählbar.
@@ -35,7 +35,19 @@ Passwort ändern funktioniert
 | [UC4.01] | Kann Mitarbeiter und Nutzer löschen und dann auch nicht mehr anmelden. Kann Boss nicht löschen. Kann Mitarbeiter nicht promoten. Aber Website crashed wenn man Mitarbeiter erstellt dessen E-Mail Addresse schon existiert. Kann keine Customer promoten und Mitarbeiter demoten.
 | [UC5.01] | Filliale ist auf der Startpage richtig auswählbar, allerdings wird kein Möglichkeit geboten die Filliale nochmal zu ändern (außer die Startpage manuell wieder aufzurufen)
 | [UC5.02] | Auch als Boss kann man im Nav-Element "Läden" leider noch nichts bearbeiten, sobald man dort die Anzahl der Öfen anpassen kann ist der Use-Case voll erfüllt.
-| [UC5.03] | Statistiken der Ofenbelegung werden korrekt ermittelt. Die Auswahl ob nun ein Tag, eine Woche, ein Monat oder ein Jahr angezeigt werden soll, kann denke noch besser gelöst werden. Vielleicht als Auswahlbox sowie ein einzelnes Eingabefeld für die gewünschte Überlastungsgrenze. Zusätzlich wird bei der Auswahl Jahr weiterhin in der Tabelle ganz links Uhrzeit anstatt Monate angezeigt.
+| [UC5.03] | Statistiken der Ofenbelegung werden korrekt ermittelt. Die Auswahl ob nun ein Tag, eine Woche, ein Monat oder ein Jahr angezeigt werden soll, kann denke noch besser gelöst werden. 
+Vielleicht als Auswahlbox sowie ein einzelnes Eingabefeld für die gewünschte Überlastungsgrenze. Zusätzlich wird bei der Auswahl Jahr weiterhin in der Tabelle ganz links Uhrzeit anstatt Monate angezeigt.
+| [UC6.01] | Bestellung kann gebacken werden, keine einzelne Pizzen oder wenn die Bestellung nur Getränke enthält.
+Bestellung kann, ohne gebacken zu werden abgeschlossen werden.
+Bestellung kann storniert werden, obwohl sie gerade in Auslieferung ist.
+Standorte werden nicht berücksichtigt, also alle Bestellungen werden im gleichen Tab angezeigt.
+Bestellungsübersicht wird nicht für Lieferanten und Bäcker unterschieden.
+Bestellungen können nicht direkt von der Filiale abgeholt werden. Vermutlich ist der Status “Geliefert” ein Ersatz dazu, was aber zu dem Problem führt, dass Bestellungen, die geliefert werden sollen, abgeholt werden können und Bestellungen, die der Kunde sich abholen will, geliefert werden können.
+Es gehen aus der ID keine Informationen über die Bestellung hervor.
+In Bestellung enthaltene Produkte werden nicht angezeigt.
+Keine Ofenübersicht vorhanden.
+| [UC6.02] | Soweit wie im Use-Case beschrieben. Standorte könnten unterschieden werden, sowie ggf. Bestellwert angezeigt.
+| [UC6.03] | Probleme übergreifend zu [UC6.01]
 |===
 == Fehler-Report
 // See http://asciidoctor.org/docs/user-manual/#tables
