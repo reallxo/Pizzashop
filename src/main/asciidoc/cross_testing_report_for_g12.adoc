@@ -5,11 +5,9 @@ __Durchführende Gruppe:__ 30
 __Anwendung von Gruppe:__ 12
 
 == Getestetes System
-Welche Aufgabe/Problemstellung löst die Anwendung.
+Die Anwendung ist eine Website für das Restaurant Papa Pizza. Kunden haben die Möglichkeit, über die Website Pizzen sowie weitere Speisen und Getränke zu bestellen. Mitarbeitende können die eingehenden Bestellungen verwalten, und der Geschäftsführer der Pizzeria hat Zugriff auf Management-Funktionen.
 
-TODO
-
-== Fehler-Report
+== Use-Case-Abdeckung
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 |===
@@ -29,8 +27,10 @@ Passwort ändern funktioniert
 | [UC2.02] | Custom Pizza fehlerfrei.
 | [UC2.03] | Preise und Texte verändern funktioniert an sich, aber die Seite crashed wenn mehr als ein Feld leer ist beim bearbeiten.
 | [UC2.04] | Pizzen als ausverkauft markieren fehlerfrei.
-| [UC4.01] | Kann Mitarbeiter und Nutzer löschen und dann auch nicht mehr anmelden. Kann Boss nicht löschen. Kann Mitarbeiter nicht promoten. Aber Website crashed wenn man Mitarbeiter erstellt dessen E-Mail Addresse schon existiert. Kann keine Customer promoten und Mitarbeiter demoten. Schwach!
-
+| [UC4.01] | Kann Mitarbeiter und Nutzer löschen und dann auch nicht mehr anmelden. Kann Boss nicht löschen. Kann Mitarbeiter nicht promoten. Aber Website crashed wenn man Mitarbeiter erstellt dessen E-Mail Addresse schon existiert. Kann keine Customer promoten und Mitarbeiter demoten.
+| [UC5.01] | Filliale ist auf der Startpage richtig auswählbar, allerdings wird kein Möglichkeit geboten die Filliale nochmal zu ändern (außer die Startpage manuell wieder aufzurufen)
+| [UC5.02] | Auch als Boss kann man im Nav-Element "Läden" leider noch nichts bearbeiten, sobald man dort die Anzahl der Öfen anpassen kann ist der Use-Case voll erfüllt.
+| [UC5.03] | Statistiken der Ofenbelegung werden korrekt ermittelt. Die Auswahl ob nun ein Tag, eine Woche, ein Monat oder ein Jahr angezeigt werden soll, kann denke noch besser gelöst werden. Vielleicht als Auswahlbox sowie ein einzelnes Eingabefeld für die gewünschte Überlastungsgrenze. Zusätzlich wird bei der Auswahl Jahr weiterhin in der Tabelle ganz links Uhrzeit anstatt Monate angezeigt.
 |===
 == Fehler-Report
 // See http://asciidoctor.org/docs/user-manual/#tables
@@ -42,17 +42,19 @@ Passwort ändern funktioniert
 | http://localhost:8080/ | Account registrieren | Standortauswahl ist nicht persistent| |
 http://localhost:8080/statistik-T?threshold=10 | eng Browser | Kein englischer Text vorhanden | ??statistik.queue_en_US?? |
 http://localhost:8080/* | eng Browser | Kein englischer Text vorhanden | ??navbar.statistik_en_US??
-===|
+|===
+
 == Sonstiges
 * Optik der Anwendung
+** Komplette Website weirder Mix aus Deutsch und Englisch
+** +49 bei der Telefonnummer unnötig und unintuitiv
 * Fehlende Features
+** Hinzufügen von Öfen durch den Boss
 * Interaktion mit der Anwendung (Usability)
-* Stores in navbar linkt zu nichts
-* gibt keine Error Page
-* Website crashed wenn man Mitarbeiter erstellt dessen email addresse schon exisiter
-* Komplette Website weirder Mix aus Deutsch und Englisch
-* +49 bei der Telefonnummer unnötig und unintuitiv
-* "E-Mail" bei Registrierung ist "Username" bei Login, nicht verständlich für User
+** Stores in navbar linkt zu nichts
+** gibt keine Error Page
+** Website crashed wenn man Mitarbeiter erstellt dessen email addresse schon exisiter
+** "E-Mail" bei Registrierung ist "Username" bei Login, nicht verständlich für User
 
 
 == Verbesserungsvorschläge
