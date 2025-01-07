@@ -19,16 +19,16 @@ TODO
 | [UC1.03] | Registrieren funktioniert (vergebene Mails werden auch erkannt) 
 | [UC1.04] | Kundenliste verwalten funktioniert (Accounts können gelöscht & hinzugefügt werden) 
 | [UC1.05] | Account verwalten funktioniert, doch sorgt für einen Crash wenn man fehlerhafte Sachen angibt.
-| [UC2.01] | Warenkorb einsehen fehlerfrei.
-| [UC2.02] | Custom Pizza fehlerfrei.
-| [UC2.03] | Preise und Texte verändern funktioniert an sich, aber die Seite crashed wenn mehr als ein Feld leer ist beim bearbeiten.
-| [UC2.04] | Pizzen als ausverkauft markieren fehlerfrei.
 Beispiel:
 
 (Name, Nachname, Mail, Straße, Hausnummer, PLZ, Telefon) = (Max, Mustermann, boss@mail.com, Mustermannstraße, 123, 123123, 123) 
 
 Passwort ändern funktioniert
 | [UC1.06] | Bestellungen anzeigen funktioniert problemlos
+| [UC2.01] | Warenkorb einsehen fehlerfrei.
+| [UC2.02] | Custom Pizza fehlerfrei.
+| [UC2.03] | Preise und Texte verändern funktioniert an sich, aber die Seite crashed wenn mehr als ein Feld leer ist beim bearbeiten.
+| [UC2.04] | Pizzen als ausverkauft markieren fehlerfrei.
 |===
 
 == Sonstiges
