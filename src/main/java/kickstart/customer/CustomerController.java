@@ -2,6 +2,7 @@ package kickstart.customer;
 
 import jakarta.validation.Valid;
 import kickstart.order.OrderEntity.SetWithTimestamp;
+import kickstart.customer.Customer.CustomerIdentifier;
 import kickstart.order.OrderService;
 
 import java.util.ArrayList;
@@ -109,8 +110,19 @@ public class CustomerController {
 		model.addAttribute("customer_mail", customer.getUserAccount().getUsername());
 		model.addAttribute("customer_address", customer.getAddress());
 		model.addAttribute("customer_phone", customer.getPhone());
-		model.addAttribute("setWithTimestamps", setWithTimestamps);
+		model.addAttribute("customer_useraccount", customer.getUserAccount());
 
 		return "account";
+	}
+
+	/**
+	 * Deletes the user's account and redirects the user to /logout
+	 */
+	@GetMapping("/delete_account")
+	@PreAuthorize("hasAnyRole('STAFF', 'CUSTOMER')")
+	public String deleteAccount(Model model) {
+		CustomerIdentifier customerID = customerManagement.getCurrentSession().getCustomer().getId();
+		customerManagement.deleteUser(customerID);
+		return "redirect:/logout";
 	}
 }
