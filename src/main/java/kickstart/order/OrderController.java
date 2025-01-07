@@ -121,19 +121,18 @@ public class OrderController {
 	}
 
 	@PostMapping("/different_action")
-	public String differentAction(Model model, @RequestParam("id") int orderNumber){
+	public String differentAction(Model model, @RequestParam("id") int orderNumber) {
 		OrderEntity movingOrder = null;
 		for (OrderEntity order : orderService.orders) {
 			if (order.getOrderNumber() == orderNumber) {
 				movingOrder = order;
 
-				   break;
+				break;
 			}
 		}
 		movingOrder.setDelivery();
 		return "redirect:/ready_orders";
 	}
-
 
 	/**
 	 * Displays ready orders, separated into pickup and delivery categories
@@ -152,6 +151,7 @@ public class OrderController {
 
 		model.addAttribute("pickUpOrders", pickUpOrders);
 		model.addAttribute("deliveryOrders", deliveryOrders);
+		model.addAttribute("READY", OrderStatus.READY);
 		return "readyorders";
 	}
 
