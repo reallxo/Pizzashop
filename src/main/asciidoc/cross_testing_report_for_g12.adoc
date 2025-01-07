@@ -74,6 +74,3 @@ http://localhost:8080/* | eng Browser | Kein englischer Text vorhanden | ??navba
 ** "E-Mail" bei Registrierung ist "Username" bei Login, nicht verständlich für User
 ** Produkte entfernen aus dem Warenkorb etwas irreführend bzw. nicht intuitiv
 ** nicht eingeloggte Nutzer haben im Katalog keinerlei Hinweise darauf, dass sie sich zum Kauf einloggen/registrieren müssen
-
-== Verbesserungsvorschläge
-Was kann noch weiter verbessert werden?
