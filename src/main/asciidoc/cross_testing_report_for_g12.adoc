@@ -10,8 +10,18 @@ Welche Aufgabe/Problemstellung löst die Anwendung.
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 |===
-|Pfad |Parameter |Beschreibung |Rückgabe
-| … | … | … | … |
+|Use Case |Ergebnis
+| [UC1.01] | Einloggen funktioniert, doch "username" ist irreführend, da eigentlich die Mail gefragt ist. 
+| [UC1.02] | Ausloggen funktioniert 
+| [UC1.03] | Registrieren funktioniert (vergebene Mails werden auch erkannt) 
+| [UC1.04] | Kundenliste verwalten funktioniert (Accounts können gelöscht & hinzugefügt werden) 
+| [UC1.05] | Account verwalten funktioniert, doch sorgt für einen Crash wenn man fehlerhafte Sachen angibt.
+Beispiel:
+
+(Name, Nachname, Mail, Straße, Hausnummer, PLZ, Telefon) = (Max, Mustermann, boss@mail.com, Mustermannstraße, 123, 123123, 123) 
+
+Passwort ändern funktioniert
+| [UC1.06] | Bestellungen anzeigen funktioniert problemlos
 |===
 
 == Sonstiges
