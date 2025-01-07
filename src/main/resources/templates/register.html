@@ -36,6 +36,7 @@
               th:field="*{name}"
               th:placeholder="#{register.name}"
               placeholder="Name (NOT FROM MESSAGE.PROPERTIES)"
+              maxlength="100"
             />
             <i class="bx bx-user"></i>
             <br />
@@ -56,6 +57,7 @@
               th:field="*{lastName}"
               th:placeholder="#{register.lastname}"
               placeholder="Last Name (NOT FROM MESSAGE.PROPERTIES)"
+              maxlength="100"
             />
             <i class="bx bxs-user"></i>
             <br />
@@ -76,6 +78,7 @@
               th:field="*{mail}"
               th:placeholder="#{register.mail}"
               placeholder="Mail (NOT FROM MESSAGE.PROPERTIES)"
+              maxlength="100"
             />
             <i class="bx bx-envelope"></i>
             <br />
@@ -96,6 +99,7 @@
               th:field="*{phone}"
               th:placeholder="#{register.phone}"
               placeholder="Phone Number (NOT FROM MESSAGE.PROPERTIES)"
+              th:maxlength="100"
             />
             <i class="bx bx-phone"></i>
             <br />
@@ -115,6 +119,7 @@
               th:field="*{address}"
               th:placeholder="#{register.address}"
               placeholder="Address (NOT FROM MESSAGE.PROPERTIES)"
+              maxlength="100"
             />
             <i class="bx bx-location-plus"></i>
             <br />
@@ -130,6 +135,7 @@
               th:field="*{password}"
               th:placeholder="#{register.password}"
               placeholder="Password (NOT FROM MESSAGE.PROPERTIES)"
+              maxlength="100"
             />
             <i class="bx bx-lock-alt"></i>
             <br />
@@ -150,6 +156,7 @@
               th:errorclass="fieldError"
               th:placeholder="#{register.confirm_password}"
               placeholder="Confirm Password (NOT FROM MESSAGE.PROPERTIES)"
+              maxlength="100"
             />
             <i id="confirm-password-icon" class="bx bxs-lock"></i>
             <br />

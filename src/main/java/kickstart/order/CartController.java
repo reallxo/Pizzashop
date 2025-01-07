@@ -119,13 +119,16 @@ public class CartController {
 	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String buy(Model model) {
 		OrderStatus orderstatus = null;
-		OrderEntity order = null;
 		var x = customerManagement.getCurrentSession().getCustomer().getUserAccount().getId().toString();
-		if (orderService.findOrder(x) == null) {
+
+		var order = orderService.findOrder(x);
+		if (order == null) {
 			order = orderService.findCompletedOrder(x);
+			if (order == null) {
+				return "redirect:";
+			}
 			orderstatus = order.getCurrentOrderStatus();
 		} else {
-			order = orderService.findOrder(x);
 			orderstatus = order.getCurrentOrderStatus();
 		}
 

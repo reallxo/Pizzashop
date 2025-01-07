@@ -31,6 +31,8 @@
                   value="0"
                   th:name="addedQuantity"
                   required
+                  max="2147483647"
+                  min="-2147483648"
                 />
                 <input type="hidden" th:name="id" th:value="${item.id}" />
                 <button
