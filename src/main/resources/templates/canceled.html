@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html
   xmlns:th="http://www.thymeleaf.org"
   xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
@@ -10,9 +10,11 @@
   </head>
   <body>
     <section layout:fragment="content">
-      <p th:text="#{cart.canceled}">
-        Ihre Bestellung wurde erfolgreich storniert!
-      </p>
+      <div style="text-align: center">
+        <h1 th:text="#{cart.canceled}">
+          Ihre Bestellung wurde erfolgreich storniert!
+        </h1>
+      </div>
     </section>
   </body>
 </html>

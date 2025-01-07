@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html
   xmlns:th="http://www.thymeleaf.org"
   xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
@@ -12,105 +12,98 @@
   </head>
   <body>
     <div layout:fragment="content">
-      <header>
-        <img
-          src="../static/resources/assets/faviconFULL.ico"
-          th:src="@{/resources/assets/faviconFULL.ico}"
-          alt="Papa Pizza Atze"
-          style="width: 100px; height: auto"
-        />
-      </header>
+      <header></header>
       <main>
         <h1 th:text="#{cart.thanks}">Vielen Dank für Ihre Bestellung!</h1>
-        <p>
-          <strong th:text="#{cart.ordernumber} +  (${order.orderNumber + 1})"
-            >Bestellnummer nicht gefunden</strong
-          >
-        </p>
-        <p>Wir haben Ihnen eine Bestellbestätigung per E-Mail geschickt.</p>
-        <br />
-        <div th:switch="${orderStatus}">
-          <p
-            th:case="${T(kickstart.order.OrderStatus).PAID}"
-            th:text="#{orders.paidMessage}"
-          >
-            Bestellung wurde bezahlt.
-          </p>
-          <p
-            th:case="${T(kickstart.order.OrderStatus).IN_PROCESS}"
-            th:text="#{orders.inprocessMessage}"
-          >
-            Bestellung wird bearbeitet.
-          </p>
-          <p th:case="${T(kickstart.order.OrderStatus).READY}">
-            <span
-              th:if="${order.isWillBePickedUp()}"
-              th:text="#{orders.readypickupMessage}"
-            >
-              Bestellung ist bereit zur Abholung.
-            </span>
-            <span
-              th:if="${!order.isWillBePickedUp()}"
-              th:text="#{orders.readydeliveryMessage}"
-            >
-              Bestellung ist bereit zur Auslieferung.
-            </span>
-          </p>
-          <p
-            th:case="${T(kickstart.order.OrderStatus).IN_DELIVERY}"
-            th:text="#{orders.indeliveryMessage}"
-          >
-            Bestellung wird geliefert.
-          </p>
-          <p
-            th:case="${T(kickstart.order.OrderStatus).COMPLETED}"
-            th:text="#{orders.completedMessage}"
-          >
-            Bestellung wurde abgeschlossen.
-          </p>
-          <p th:case="*">Unbekannter Status.</p>
-        </div>
-        <a
-          class="item"
-          href="welcome.html"
-          th:href="@{/}"
-          th:text="#{nav.welcome}"
-          >Startseite</a
-        >
-        <form th:action="@{/cancel}" method="post">
-          <button
-            type="submit"
-            class="small-button"
-            th:if="${orderStatusIsPaid}"
-            th:text="#{orders.cancel}"
-          >
-            Bestellung Stornieren
-          </button>
-        </form>
-        <section>
-          <div class="addresses">
-            <div>
-              <h2 th:text="#{cart.billingaddress}">Rechnungsadresse</h2>
-              <span
-                th:text="${useraccount.getFirstname() + ' ' + useraccount.getLastname()}"
-                >Max Mustermann</span
-              ><br />
-              <span th:text="${customer.getAddress()}">Musterstraße</span><br />
-              <span>Deutschland</span>
-            </div>
-            <div th:if="${!order.isWillBePickedUp()}">
-              <h2 th:text="#{cart.address}">Lieferadresse</h2>
-              <span
-                th:text="${useraccount.getFirstname() + ' ' + useraccount.getLastname()}"
-                >Max Mustermann</span
-              ><br />
-              <span th:text="${customer.getAddress()}">Musterstraße</span><br />
-              <span>Deutschland</span>
-            </div>
-          </div>
+        <div style="text-align: center">
+          <h2 th:text="#{cart.ordernumber} + ' ' + (${order.orderNumber + 1})">
+            Bestellnummer nicht gefunden
+          </h2>
+          <br />
+          <h3 th:text="#{orders.confirmMessage}">
+            Wir haben Ihnen eine Bestellbestätigung per E-Mail geschickt.
+          </h3>
 
-          <h2 th:text="#{cart.orderdetails}">Bestellübersicht</h2>
-          <table class="ui celled table">
+          <div th:switch="${orderStatus}">
+            <p
+              th:case="${T(kickstart.order.OrderStatus).PAID}"
+              th:text="#{orders.paidMessage}"
+            >
+              Bestellung wurde bezahlt.
+            </p>
+            <p
+              th:case="${T(kickstart.order.OrderStatus).IN_PROCESS}"
+              th:text="#{orders.inprocessMessage}"
+            >
+              Bestellung wird bearbeitet.
+            </p>
+            <p th:case="${T(kickstart.order.OrderStatus).READY}">
+              <span
+                th:if="${order.isWillBePickedUp()}"
+                th:text="#{orders.readypickupMessage}"
+              >
+                Bestellung ist bereit zur Abholung.
+              </span>
+              <span
+                th:if="${!order.isWillBePickedUp()}"
+                th:text="#{orders.readydeliveryMessage}"
+              >
+                Bestellung ist bereit zur Auslieferung.
+              </span>
+            </p>
+            <p
+              th:case="${T(kickstart.order.OrderStatus).IN_DELIVERY}"
+              th:text="#{orders.indeliveryMessage}"
+            >
+              Bestellung wird geliefert.
+            </p>
+            <p
+              th:case="${T(kickstart.order.OrderStatus).COMPLETED}"
+              th:text="#{orders.completedMessage}"
+            >
+              Bestellung wurde abgeschlossen.
+            </p>
+            <p th:case="*" th:text="#{orders.unknownStatus}">
+              Unbekannter Status.
+            </p>
+          </div>
+          <form th:action="@{/cancel}" method="post">
+            <button  
+              type="submit"
+              class="delete-button"
+              th:if="${orderStatusIsPaid}"
+              th:text="#{orders.cancel}"
+              style="margin-bottom: 15px;"
+            >
+              Bestellung Stornieren
+            </button>
+          </form>
+          <section>
+            <div class="addresses">
+              <div>
+                <h2 th:text="#{cart.billingaddress}">Rechnungsadresse</h2>
+                <span
+                  th:text="${useraccount.getFirstname() + ' ' + useraccount.getLastname()}"
+                  >Max Mustermann</span
+                ><br />
+                <span th:text="${customer.getAddress()}">Musterstraße</span><br />
+              </div>
+              <div th:if="${!order.isWillBePickedUp()}">
+                <h2 style="margin-top: 25px;" th:text="#{cart.address}">Lieferadresse</h2>
+                <span
+                  th:text="${useraccount.getFirstname() + ' ' + useraccount.getLastname()}"
+                  >Max Mustermann</span
+                ><br />
+                <span th:text="${customer.getAddress()}">Musterstraße</span><br />
+              </div>
+            </div>
+            <h2 style="margin-top: 25px; margin-bottom: 15px;" th:text="#{cart.orderdetails}">Bestellübersicht</h2>
+        </div>
+
+        
+
+          
+          <table class="styled-table">
             <thead>
               <tr>
                 <th>
@@ -140,19 +133,19 @@
           </table>
         </section>
 
+        <div style="text-align: center;">
         <section class="summary">
           <h2 th:text="#{cart.summary}">Zusammenfassung</h2>
 
-          <p th:if="${!order.isWillBePickedUp()}" th:text="#{cart.fees}">
+          <p th:if="${!order.isWillBePickedUp()}" th:text="#{cart.fees} + ' ' + '0,00€'">
             Versandkosten: <span>0,00 €</span>
           </p>
 
-          <p>
-            <strong>
+          <h2>
               <span th:text="#{cart.total}">Gesamtsumme:</span>
               <span th:text="${order.getTotal()}"></span>
-            </strong>
-          </p>
+          </h2>
+          <div>
         </section>
       </main>
     </div>
