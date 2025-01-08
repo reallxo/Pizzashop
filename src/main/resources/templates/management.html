@@ -45,7 +45,7 @@
           <th sec:authorize="hasRole('BOSS')">Delete User</th>
           <th sec:authorize="hasRole('BOSS')">
             <a
-              th:text="ROLLE"
+              th:text="#{management.role}"
               th:href="@{/management/sorted(sortBy='role')}"
             ></a
             ><a th:if="${sortBy == 'role'}">▲</a>
