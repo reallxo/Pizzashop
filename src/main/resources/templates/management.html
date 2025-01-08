@@ -9,17 +9,85 @@
   <body>
     <section layout:fragment="content">
       <h1 th:text="#{management.title}">Kundenübersicht</h1>
+
+      <form
+        method="get"
+        th:action="@{/management(sortBy=${sortBy}, filterType=${filterType})}"
+      >
+        <input type="hidden" name="sortBy" th:value="${sortBy}" />
+        <div style="text-align: center">
+          <h2 th:text="#{management.filterText}">Typ Auswählen</h2>
+          <select
+            name="filterType"
+            class="filterType"
+            onchange="this.form.submit()"
+          >
+            <option
+              th:text="#{management.filter1}"
+              value="none"
+              th:selected="${filterType == 'none'}"
+            >
+              Alle
+            </option>
+            <option
+              th:text="#{management.filter2}"
+              value="staff"
+              th:selected="${filterType == 'staff'}"
+            >
+              Mitarbeiter
+            </option>
+            <option
+              th:text="#{management.filter3}"
+              value="customer"
+              th:selected="${filterType == 'customer'}"
+            >
+              Kunde
+            </option>
+          </select>
+        </div>
+      </form>
+
       <table class="styled-table">
         <tr>
-          <th th:text="#{register.name}">First Name</th>
-          <th th:text="#{register.lastname}">Last Name</th>
-          <th th:text="#{register.mail}">Mail Address</th>
-          <th th:text="#{register.address}">Adresse</th>
+          <th>
+            <a
+              th:text="#{register.name}"
+              th:href="@{/management(sortBy='name', filterType=${filterType})}"
+              >First Name</a
+            ><a th:if="${sortBy == 'name'}">▲</a>
+          </th>
+          <th>
+            <a
+              th:text="#{register.lastname}"
+              th:href="@{/management(sortBy='lastname', filterType=${filterType})}"
+              >Last Name</a
+            ><a th:if="${sortBy == 'lastname'}">▲</a>
+          </th>
+          <th>
+            <a
+              th:text="#{register.mail}"
+              th:href="@{/management(sortBy='mail', filterType=${filterType})}"
+            ></a
+            ><a th:if="${sortBy == 'mail'}">▲</a>
+          </th>
+          <th>
+            <a
+              th:text="#{register.address}"
+              th:href="@{/management(sortBy='address', filterType=${filterType})}"
+            ></a
+            ><a th:if="${sortBy == 'address'}">▲</a>
+          </th>
           <th th:text="#{register.phone}">Telefon</th>
           <th sec:authorize="hasRole('BOSS')">Promote</th>
           <th sec:authorize="hasRole('BOSS')">Demote</th>
           <th sec:authorize="hasRole('BOSS')">Delete User</th>
-          <th sec:authorize="hasRole('BOSS')">Role</th>
+          <th sec:authorize="hasRole('BOSS')">
+            <a
+              th:text="#{management.role}"
+              th:href="@{/management(sortBy='role', filterType=${filterType})}"
+            ></a
+            ><a th:if="${sortBy == 'role'}">▲</a>
+          </th>
         </tr>
         <tr
           th:each="customer : ${customers}"
@@ -33,7 +101,7 @@
           <td sec:authorize="hasRole('BOSS')">
             <form
               th:if="${!customer.getUserAccount().hasRole('STAFF') and !customer.getUserAccount().hasRole('BOSS')}"
-              th:action="@{/management/promote}"
+              th:action="@{/management/promote(sortBy=${sortBy}, filterType=${filterType})}"
               method="post"
             >
               <input type="hidden" name="id" th:value="${customer.id}" />
@@ -43,7 +111,7 @@
           <td sec:authorize="hasRole('BOSS')">
             <form
               th:if="${customer.getUserAccount().hasRole('STAFF') && !customer.getUserAccount().hasRole('BOSS')}"
-              th:action="@{/management/demote}"
+              th:action="@{/management/demote(sortBy=${sortBy}, filterType=${filterType})}"
               method="post"
             >
               <input type="hidden" name="id" th:value="${customer.id}" />
@@ -53,7 +121,7 @@
           <td sec:authorize="hasRole('BOSS')">
             <form
               th:if="${!customer.getUserAccount().hasRole('BOSS')}"
-              th:action="@{/management/deleteUser}"
+              th:action="@{/management/deleteUser(sortBy=${sortBy}, filterType=${filterType})}"
               method="post"
             >
               <input type="hidden" name="id" th:value="${customer.id}" />
@@ -105,7 +173,11 @@
               th:text="#{management.currentOvens} + ' ' + ${ovens.size()}"
             ></h2>
           </div>
-          <form action="#" th:action="@{/management/addOven}" method="post">
+          <form
+            action="#"
+            th:action="@{/management/addOven(sortBy=${sortBy}, filterType=${filterType})}"
+            method="post"
+          >
             <div style="margin-bottom: 15px">
               <button
                 th:text="#{management.addOven}"
@@ -116,7 +188,11 @@
               </button>
             </div>
           </form>
-          <form action="#" th:action="@{/management/removeOven}" method="post">
+          <form
+            action="#"
+            th:action="@{/management/removeOven(sortBy=${sortBy}, filterType=${filterType})}"
+            method="post"
+          >
             <button
               th:text="#{management.deleteOven}"
               class="small-button"
