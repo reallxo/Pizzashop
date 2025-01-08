@@ -6,7 +6,6 @@ import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 import java.util.List;
 import java.util.Locale;
-import java.util.stream.Collectors;
 
 import kickstart.order.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
