@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 import kickstart.order.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +35,8 @@ public class ManagementController {
 
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	@GetMapping("/management")
-	public String management(@RequestParam(defaultValue = "name") String sortBy, Model model) {
+	public String management(@RequestParam(defaultValue = "name") String sortBy,
+			@RequestParam(defaultValue = "none") String filterType, Model model) {
 		// Aktuelle Kalenderwoche berechnen
 		LocalDate today = LocalDate.now();
 		int currentWeek = today.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
@@ -44,9 +46,14 @@ public class ManagementController {
 			return "redirect:/";
 		}
 
-		List<Customer> customers = customerManagement.getAllCustomersSortedBy(sortBy);
-		model.addAttribute("customers", customers);
+		List<Customer> customers_sorted = customerManagement.getAllCustomersSortedBy(sortBy);
+		List<Customer> customers_filtered_sorted = customerManagement.filterCustomers(filterType, customers_sorted);
+
+		System.out.println("filtertyp im controller: " + filterType);
+
+		model.addAttribute("customers", customers_filtered_sorted);
 		model.addAttribute("sortBy", sortBy);
+		model.addAttribute("filterType", filterType);
 
 		model.addAttribute("ovens", ovenManager.getOvens(location.toString()));
 		model.addAttribute("currentWeek", currentWeek);
@@ -57,54 +64,63 @@ public class ManagementController {
 	}
 
 	@PostMapping("/management/promote")
-	String promote(Model model, @RequestParam("id") String id, @RequestParam(defaultValue = "name") String sortBy) {
+	String promote(Model model, @RequestParam("id") String id, @RequestParam(defaultValue = "name") String sortBy,
+			@RequestParam(defaultValue = "none") String filterType) {
 
 		CustomerIdentifier _id = customerManagement.findAll().filter(customer -> customer.getId().toString().equals(id))
 				.iterator().next().getId();
 
 		customerManagement.promoteToStaff(_id);
 
-		return "redirect:/management?sortBy=" + sortBy;
+		return "redirect:/management?sortBy=" + sortBy + "&filterType=" + filterType;
+
 	}
 
 	@PostMapping("/management/demote")
-	String demote(Model model, @RequestParam("id") String id, @RequestParam(defaultValue = "name") String sortBy) {
+	String demote(Model model, @RequestParam("id") String id, @RequestParam(defaultValue = "name") String sortBy,
+			@RequestParam(defaultValue = "none") String filterType) {
 
 		CustomerIdentifier _id = customerManagement.findAll().filter(customer -> customer.getId().toString().equals(id))
 				.iterator().next().getId();
 
 		customerManagement.demoteToCustomer(_id);
 
-		return "redirect:/management?sortBy=" + sortBy;
+		return "redirect:/management?sortBy=" + sortBy + "&filterType=" + filterType;
+
 	}
 
 	@PostMapping("/management/deleteUser")
 	String deleteAccount(Model model, @RequestParam("id") String id,
-			@RequestParam(defaultValue = "name") String sortBy) {
+			@RequestParam(defaultValue = "name") String sortBy,
+			@RequestParam(defaultValue = "none") String filterType) {
 		CustomerIdentifier _id = customerManagement.findAll().filter(customer -> customer.getId().toString().equals(id))
 				.iterator().next().getId();
 		customerManagement.deleteUser(_id);
-		return "redirect:/management?sortBy=" + sortBy;
+		return "redirect:/management?sortBy=" + sortBy + "&filterType=" + filterType;
+
 	}
 
 	@PostMapping("/management/addOven")
-	public String addOven() {
+	public String addOven(@RequestParam(defaultValue = "name") String sortBy,
+			@RequestParam(defaultValue = "none") String filterType) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			return "redirect:/";
 		}
 		ovenManager.addOven(location.toString());
-		return "redirect:/management";
+		return "redirect:/management?sortBy=" + sortBy + "&filterType=" + filterType;
 	}
 
 	@PostMapping("/management/removeOven")
-	public String removeOven() {
+	public String removeOven(@RequestParam(defaultValue = "name") String sortBy,
+			@RequestParam(defaultValue = "none") String filterType) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			return "redirect:/";
 		}
 		ovenManager.removeOven(location.toString());
-		return "redirect:/management";
+		return "redirect:/management?sortBy=" + sortBy + "&filterType=" + filterType;
+
 	}
 
 }

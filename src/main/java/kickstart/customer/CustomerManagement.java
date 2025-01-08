@@ -198,6 +198,13 @@ public class CustomerManagement {
         return customers.findAll();
     }
 
+    /**
+     * Returns a List of {@link Customer} based on sorting criteria. These could be:
+     * firstname, lastname, mail, address, {@link Role}
+     * 
+     * @param sortBy
+     * @return List<Customer>
+     */
     public List<Customer> getAllCustomersSortedBy(String sortBy) {
 
         Streamable<Customer> customers = findAll();
@@ -240,6 +247,26 @@ public class CustomerManagement {
                 break;
         }
 
+        return result;
+    }
+
+    public List<Customer> filterCustomers(String filterType, List<Customer> customers) {
+        List<Customer> result;
+        switch (filterType) {
+            case "customer":
+                result = customers.stream()
+                        .filter(customer -> customer.getHighestRole().equals(CUSTOMER_ROLE.toString()))
+                        .collect(Collectors.toList());
+                break;
+            case "staff":
+                result = customers.stream()
+                        .filter(customer -> customer.getHighestRole().equals(STAFF_ROLE.toString()))
+                        .collect(Collectors.toList());
+                break;
+            default:
+                result = customers.stream().collect(Collectors.toList());
+                break;
+        }
         return result;
     }
 
