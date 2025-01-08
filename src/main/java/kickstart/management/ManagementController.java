@@ -34,29 +34,7 @@ public class ManagementController {
 
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	@GetMapping("/management")
-	public String management(Model model) {
-		// Aktuelle Kalenderwoche berechnen
-		LocalDate today = LocalDate.now();
-		int currentWeek = today.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
-
-		Customer.Location location = customerManagement.getCurrentSession().getLocation();
-		if (location == null) {
-			return "redirect:/";
-		}
-		// Umsatz der letzten Woche berechnen
-		model.addAttribute("customers", customerManagement.findAll());
-		model.addAttribute("ovens", ovenManager.getOvens(location.toString()));
-		model.addAttribute("currentWeek", currentWeek);
-		model.addAttribute("revenueLastWeek", orderService.getRevenueLastWeek(location));
-		model.addAttribute("revenueThisWeek", orderService.getRevenueThisWeek(location));
-		model.addAttribute("overloadCount", ovenManager.getOverloadCount(location.toString()));
-		return "management";
-	}
-
-	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
-	@GetMapping("/management/sorted")
-	public String sortOverview(@RequestParam(defaultValue = "name") String sortBy, Model model) {
-
+	public String management(@RequestParam(defaultValue = "name") String sortBy, Model model) {
 		// Aktuelle Kalenderwoche berechnen
 		LocalDate today = LocalDate.now();
 		int currentWeek = today.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
@@ -75,38 +53,38 @@ public class ManagementController {
 		model.addAttribute("revenueLastWeek", orderService.getRevenueLastWeek(location));
 		model.addAttribute("revenueThisWeek", orderService.getRevenueThisWeek(location));
 		model.addAttribute("overloadCount", ovenManager.getOverloadCount(location.toString()));
-
 		return "management";
 	}
 
 	@PostMapping("/management/promote")
-	String promote(Model model, @RequestParam("id") String id) {
+	String promote(Model model, @RequestParam("id") String id, @RequestParam(defaultValue = "name") String sortBy) {
 
 		CustomerIdentifier _id = customerManagement.findAll().filter(customer -> customer.getId().toString().equals(id))
 				.iterator().next().getId();
 
 		customerManagement.promoteToStaff(_id);
 
-		return "redirect:/management";
+		return "redirect:/management?sortBy=" + sortBy;
 	}
 
 	@PostMapping("/management/demote")
-	String demote(Model model, @RequestParam("id") String id) {
+	String demote(Model model, @RequestParam("id") String id, @RequestParam(defaultValue = "name") String sortBy) {
 
 		CustomerIdentifier _id = customerManagement.findAll().filter(customer -> customer.getId().toString().equals(id))
 				.iterator().next().getId();
 
 		customerManagement.demoteToCustomer(_id);
 
-		return "redirect:/management";
+		return "redirect:/management?sortBy=" + sortBy;
 	}
 
 	@PostMapping("/management/deleteUser")
-	String deleteAccount(Model model, @RequestParam("id") String id) {
+	String deleteAccount(Model model, @RequestParam("id") String id,
+			@RequestParam(defaultValue = "name") String sortBy) {
 		CustomerIdentifier _id = customerManagement.findAll().filter(customer -> customer.getId().toString().equals(id))
 				.iterator().next().getId();
 		customerManagement.deleteUser(_id);
-		return "redirect:/management";
+		return "redirect:/management?sortBy=" + sortBy;
 	}
 
 	@PostMapping("/management/addOven")

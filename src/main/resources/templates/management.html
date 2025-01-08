@@ -14,28 +14,28 @@
           <th>
             <a
               th:text="#{register.name}"
-              th:href="@{/management/sorted(sortBy='name')}"
+              th:href="@{/management(sortBy='name')}"
               >First Name</a
             ><a th:if="${sortBy == 'name'}">▲</a>
           </th>
           <th>
             <a
               th:text="#{register.lastname}"
-              th:href="@{/management/sorted(sortBy='lastname')}"
+              th:href="@{/management(sortBy='lastname')}"
               >Last Name</a
             ><a th:if="${sortBy == 'lastname'}">▲</a>
           </th>
           <th>
             <a
               th:text="#{register.mail}"
-              th:href="@{/management/sorted(sortBy='mail')}"
+              th:href="@{/management(sortBy='mail')}"
             ></a
             ><a th:if="${sortBy == 'mail'}">▲</a>
           </th>
           <th>
             <a
               th:text="#{register.address}"
-              th:href="@{/management/sorted(sortBy='address')}"
+              th:href="@{/management(sortBy='address')}"
             ></a
             ><a th:if="${sortBy == 'address'}">▲</a>
           </th>
@@ -46,7 +46,7 @@
           <th sec:authorize="hasRole('BOSS')">
             <a
               th:text="#{management.role}"
-              th:href="@{/management/sorted(sortBy='role')}"
+              th:href="@{/management(sortBy='role')}"
             ></a
             ><a th:if="${sortBy == 'role'}">▲</a>
           </th>
@@ -63,7 +63,7 @@
           <td sec:authorize="hasRole('BOSS')">
             <form
               th:if="${!customer.getUserAccount().hasRole('STAFF') and !customer.getUserAccount().hasRole('BOSS')}"
-              th:action="@{/management/promote}"
+              th:action="@{/management/promote(sortBy=${sortBy})}"
               method="post"
             >
               <input type="hidden" name="id" th:value="${customer.id}" />
@@ -73,7 +73,7 @@
           <td sec:authorize="hasRole('BOSS')">
             <form
               th:if="${customer.getUserAccount().hasRole('STAFF') && !customer.getUserAccount().hasRole('BOSS')}"
-              th:action="@{/management/demote}"
+              th:action="@{/management/demote(sortBy=${sortBy})}"
               method="post"
             >
               <input type="hidden" name="id" th:value="${customer.id}" />
@@ -83,7 +83,7 @@
           <td sec:authorize="hasRole('BOSS')">
             <form
               th:if="${!customer.getUserAccount().hasRole('BOSS')}"
-              th:action="@{/management/deleteUser}"
+              th:action="@{/management/deleteUser(sortBy=${sortBy})}"
               method="post"
             >
               <input type="hidden" name="id" th:value="${customer.id}" />
