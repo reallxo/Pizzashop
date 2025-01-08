@@ -1,7 +1,10 @@
 package kickstart.customer;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.salespointframework.useraccount.Role;
@@ -139,6 +142,7 @@ public class CustomerManagement {
             // check if user is alrdy STAFF or not
             if (!customer.getUserAccount().hasRole(STAFF_ROLE)) {
                 customer.getUserAccount().add(STAFF_ROLE);
+                customer.setRoleRank(2);
                 System.out.println("JEMAND WURDE GERADE PROMOTET: " + customer.getUserAccount().getUsername());
                 userAccounts.save(customer.getUserAccount());
             } else {
@@ -161,6 +165,7 @@ public class CustomerManagement {
             // check if user is alrdy STAFF or not
             if (customer.getUserAccount().hasRole(STAFF_ROLE)) {
                 customer.getUserAccount().remove(STAFF_ROLE);
+                customer.setRoleRank(1);
                 System.out.println("JEMAND WURDE DEMOTED: " + customer.getUserAccount().getUsername());
                 userAccounts.save(customer.getUserAccount());
             } else {
@@ -191,6 +196,51 @@ public class CustomerManagement {
      */
     public Streamable<Customer> findAll() {
         return customers.findAll();
+    }
+
+    public List<Customer> getAllCustomersSortedBy(String sortBy) {
+
+        Streamable<Customer> customers = findAll();
+        List<Customer> result;
+
+        switch (sortBy) {
+            case "firstname":
+                result = customers.stream().sorted(
+                        (o1, o2) -> o1.getUserAccount().getFirstname()
+                                .compareToIgnoreCase(o2.getUserAccount().getFirstname()))
+                        .collect(Collectors.toList());
+                break;
+            case "lastname":
+                result = customers.stream().sorted(
+                        (o1, o2) -> o1.getUserAccount().getLastname()
+                                .compareToIgnoreCase(o2.getUserAccount().getLastname()))
+                        .collect(Collectors.toList());
+                break;
+            case "mail":
+                result = customers.stream().sorted(
+                        (o1, o2) -> o1.getUserAccount().getUsername()
+                                .compareToIgnoreCase(o2.getUserAccount().getUsername()))
+                        .collect(Collectors.toList());
+                break;
+            case "address":
+                result = customers.stream().sorted(
+                        (o1, o2) -> o1.getAddress()
+                                .compareToIgnoreCase(o2.getAddress()))
+                        .collect(Collectors.toList());
+                break;
+            case "role":
+                result = customers.stream().sorted((o1, o2) -> Integer.compare(o2.getRoleRank(), o1.getRoleRank()))
+                        .collect(Collectors.toList());
+                break;
+            default:
+                result = customers.stream().sorted(
+                        (o1, o2) -> o1.getUserAccount().getFirstname()
+                                .compareToIgnoreCase(o2.getUserAccount().getFirstname()))
+                        .collect(Collectors.toList());
+                break;
+        }
+
+        return result;
     }
 
     /**

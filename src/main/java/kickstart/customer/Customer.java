@@ -36,6 +36,8 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	// Chosen location, is null by default
 	private Location location = null;
 
+	private int roleRank;
+
 	@SuppressWarnings("unused")
 	Customer() {
 	}
@@ -55,6 +57,21 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 		this.userAccount = userAccount;
 		this.address = address;
 		this.phone = phone;
+
+		switch (getHighestRole()) {
+			case "BOSS":
+				roleRank = 3;
+				break;
+			case "STAFF":
+				roleRank = 2;
+				break;
+			case "CUSTOMER":
+				roleRank = 1;
+			default:
+				roleRank = 1;
+				break;
+		}
+
 	}
 
 	/**
@@ -87,6 +104,14 @@ public class Customer extends AbstractAggregateRoot<Customer.CustomerIdentifier>
 	 */
 	public String getPhone() {
 		return phone;
+	}
+
+	public int getRoleRank() {
+		return roleRank;
+	}
+
+	public void setRoleRank(int num) {
+		this.roleRank = num;
 	}
 
 	/**
