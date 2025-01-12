@@ -247,45 +247,90 @@ public class CatalogInitializer implements DataInitializer {
 		svs_cola.addOrUpdateIngredient(ing_svs_cola, 1);
 		svs_cola.addCategory("SuedvorstadtDrinks");
 
+		DisplayItem svs_gratiscola = new DisplayItem("Gratis Cola", "SuedvorstadtGratisCola", Metric.UNIT,
+			"/resources/assets/catalog/Cola.jpg");
+		svs_gratiscola.addOrUpdateIngredient(ing_svs_cola, 1);
+		svs_gratiscola.addCategory("SuedvorstadtGratisDrinks");
+
 		DisplayItem as_cola = new DisplayItem("Cola", "AltstadtCola", Metric.UNIT,
 				"/resources/assets/catalog/Cola.jpg");
 		as_cola.addOrUpdateIngredient(ing_as_cola, 1);
 		as_cola.addCategory("AltstadtDrinks");
+
+		DisplayItem as_gratiscola = new DisplayItem("Gratis Cola", "AltstadtGratisCola", Metric.UNIT,
+			"/resources/assets/catalog/Cola.jpg");
+		as_gratiscola.addOrUpdateIngredient(ing_as_cola, 1);
+		as_gratiscola.addCategory("AltstadtGratisDrinks");
 
 		DisplayItem neus_cola = new DisplayItem("Cola", "NeustadtCola", Metric.UNIT,
 				"/resources/assets/catalog/Cola.jpg");
 		neus_cola.addOrUpdateIngredient(ing_neus_cola, 1);
 		neus_cola.addCategory("NeustadtDrinks");
 
+		DisplayItem neus_gratiscola = new DisplayItem("Gratis Cola", "NeustadtGratisCola", Metric.UNIT,
+			"/resources/assets/catalog/Cola.jpg");
+		neus_gratiscola.addOrUpdateIngredient(ing_neus_cola, 1);
+		neus_gratiscola.addCategory("NeustadtGratisDrinks");
+
 		DisplayItem svs_wasser = new DisplayItem("Wasser", "SuedvorstadtWasser", Metric.UNIT,
 				"/resources/assets/catalog/Wasser.jpg");
 		svs_wasser.addOrUpdateIngredient(ing_svs_wasser, 1);
 		svs_wasser.addCategory("SuedvorstadtDrinks");
+
+		DisplayItem svs_gratiswasser = new DisplayItem("Gratis Wasser", "SuedvorstadtGratisWasser", Metric.UNIT,
+			"/resources/assets/catalog/Wasser.jpg");
+		svs_gratiswasser.addOrUpdateIngredient(ing_svs_wasser, 1);
+		svs_gratiswasser.addCategory("SuedvorstadtGratisDrinks");
 
 		DisplayItem as_wasser = new DisplayItem("Wasser", "AltstadtWasser", Metric.UNIT,
 				"/resources/assets/catalog/Wasser.jpg");
 		as_wasser.addOrUpdateIngredient(ing_as_wasser, 1);
 		as_wasser.addCategory("AltstadtDrinks");
 
+		DisplayItem as_gratiswasser = new DisplayItem("Gratis Wasser", "AltstadtGratisWasser", Metric.UNIT,
+			"/resources/assets/catalog/Wasser.jpg");
+		as_gratiswasser.addOrUpdateIngredient(ing_as_wasser, 1);
+		as_gratiswasser.addCategory("AltstadtGratisDrinks");
+
 		DisplayItem neus_wasser = new DisplayItem("Wasser", "NeustadtWasser", Metric.UNIT,
 				"/resources/assets/catalog/Wasser.jpg");
 		neus_wasser.addOrUpdateIngredient(ing_neus_wasser, 1);
 		neus_wasser.addCategory("NeustadtDrinks");
+
+		DisplayItem neus_gratiswasser = new DisplayItem("Gratis Wasser", "NeustadtGratisWasser", Metric.UNIT,
+			"/resources/assets/catalog/Wasser.jpg");
+		neus_gratiswasser.addOrUpdateIngredient(ing_neus_wasser, 1);
+		neus_gratiswasser.addCategory("NeustadtGratisDrinks");
 
 		DisplayItem svs_fanta = new DisplayItem("Fanta", "SuedvorstadtFanta", Metric.UNIT,
 				"/resources/assets/catalog/Fanta.jpg");
 		svs_fanta.addOrUpdateIngredient(ing_svs_fanta, 1);
 		svs_fanta.addCategory("SuedvorstadtDrinks");
 
+		DisplayItem svs_gratisfanta = new DisplayItem("Gratis Fanta", "SuedvorstadtGratisFanta", Metric.UNIT,
+			"/resources/assets/catalog/Fanta.jpg");
+		svs_gratisfanta.addOrUpdateIngredient(ing_svs_fanta, 1);
+		svs_gratisfanta.addCategory("SuedvorstadtGratisDrinks");
+
 		DisplayItem as_fanta = new DisplayItem("Fanta", "AltstadtFanta", Metric.UNIT,
 				"/resources/assets/catalog/Fanta.jpg");
 		as_fanta.addOrUpdateIngredient(ing_as_fanta, 1);
 		as_fanta.addCategory("AltstadtDrinks");
 
+		DisplayItem as_gratisfanta = new DisplayItem("Gratis Fanta", "AltstadtGratisFanta", Metric.UNIT,
+			"/resources/assets/catalog/Fanta.jpg");
+		as_gratisfanta.addOrUpdateIngredient(ing_as_fanta, 1);
+		as_gratisfanta.addCategory("AltstadtGratisDrinks");
+
 		DisplayItem neus_fanta = new DisplayItem("Fanta", "NeustadtFanta", Metric.UNIT,
 				"/resources/assets/catalog/Fanta.jpg");
 		neus_fanta.addOrUpdateIngredient(ing_neus_fanta, 1);
 		neus_fanta.addCategory("NeustadtDrinks");
+
+		DisplayItem neus_gratisfanta = new DisplayItem("Gratis Fanta", "NeustadtGratisFanta", Metric.UNIT,
+			"/resources/assets/catalog/Fanta.jpg");
+		neus_gratisfanta.addOrUpdateIngredient(ing_neus_fanta, 1);
+		neus_gratisfanta.addCategory("NeustadtGratisDrinks");
 
 		DisplayItem svs_set = new DisplayItem("Besteck-Set", "SuedvorstadtSet", Metric.UNIT,
 				"/resources/assets/catalog/Set.jpg");
@@ -312,14 +357,23 @@ public class CatalogInitializer implements DataInitializer {
 		catalog.save(as_pizzaSpeziale);
 		catalog.save(neus_pizzaSpeziale);
 		catalog.save(svs_cola);
+		catalog.save(svs_gratiscola);
 		catalog.save(as_cola);
+		catalog.save(as_gratiscola);
 		catalog.save(neus_cola);
+		catalog.save(neus_gratiscola);
 		catalog.save(svs_wasser);
+		catalog.save(svs_gratiswasser);
 		catalog.save(as_wasser);
+		catalog.save(as_gratiswasser);
 		catalog.save(neus_wasser);
+		catalog.save(neus_gratiswasser);
 		catalog.save(svs_fanta);
+		catalog.save(svs_gratisfanta);
 		catalog.save(as_fanta);
+		catalog.save(as_gratisfanta);
 		catalog.save(neus_fanta);
+		catalog.save(neus_gratisfanta);
 		catalog.save(svs_set);
 		catalog.save(as_set);
 		catalog.save(neus_set);

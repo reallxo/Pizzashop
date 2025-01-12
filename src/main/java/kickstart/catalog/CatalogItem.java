@@ -30,7 +30,7 @@ public abstract class CatalogItem extends Product {
 
 	/**
 	 * This stores the name displayed on the catalog,
-	 * this hides the actual name referencing to the specific branch shop.
+	 * this hides the actual name from {@link Product}, this also references the specific branch shop.
 	 */
 	protected @NonNull String displayName;
 

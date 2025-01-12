@@ -47,14 +47,24 @@
         </tbody>
       </table>
       <br />
+      <form th:if="${gratis == true}" method="post" th:action="@{/addFreeDrink}">
+      <p th:text="#{cart.freedrink}"></p>
+      <select name="item" id="item">
+        <option th:each="drink : ${gratisdrinks}" th:value="${drink.id}" th:text="${drink.getDisplayName()}"></option>
+      </select>
+        <button class="small-button" type="submit" th:text="#{catalog.add}">
+          Hinzufügen
+        </button>
+      </form>
       <form method="post" th:action="@{/addSet}">
         <div style="text-align: center">
           <button class="small-button" type="submit" th:text="#{cart.addSet}">
             Garnitur hinzufügen
           </button>
           <div style="margin-top: 15px;">
-            <h2 th:text="${cart.price}"></h2>
+            <h2 th:text="${sum}"></h2>
           </div>
+        </div>
       </form>
       <form action="/processbeforecheckout" method="post">
         <p th:text="#{cart.question}">
