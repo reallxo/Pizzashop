@@ -31,6 +31,7 @@ import javax.money.MonetaryAmount;
 import static org.salespointframework.core.Currencies.EURO;
 
 import java.util.Iterator;
+import java.util.Objects;
 
 @Controller
 @SessionAttributes("cart")
@@ -82,6 +83,11 @@ public class CartController {
 		return "redirect:/cart";
 	}
 
+	@PostMapping("/addFreeDrink")
+	public String addFreeDrink(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart) {
+		cart.addOrUpdateItem(item, Quantity.of(1));
+		return "redirect:/cart";
+	}
 	/**
 	 * This method takes a {@link CatalogItem]} and adds it to the user's
 	 * {@link Cart} with a quantity of 1
@@ -247,9 +253,24 @@ public class CartController {
 	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String showCart(Model model, @ModelAttribute Cart cart) {
 		model.addAttribute("cart", cart);
-		MonetaryAmount totalPrice = Money.of(0, EURO);
+		Money totalPrice = Money.of(0, EURO);
+		boolean gratis = true;
+		outerloop:
 		for (CartItem item : cart) {
-			totalPrice = totalPrice.multiply(item.getQuantity().getAmount());
+			for (String cat : item.getProduct().getCategories())
+				if (Objects.equals(cat, customerManagement.getCurrentSession().getLocation() + "GratisDrinks")) {
+					gratis = false;
+					continue outerloop;
+				}
+			totalPrice = totalPrice.add(item.getPrice());
+			model.addAttribute("sum", totalPrice);
+		}
+		if (totalPrice.isGreaterThanOrEqualTo(Money.of(30,EURO)) && gratis) {
+			model.addAttribute("gratis", true);
+			model.addAttribute("gratisdrinks", catalog.findByCategory(customerManagement.getCurrentSession().getLocation() + "GratisDrinks"));
+		}
+		else {
+			model.addAttribute("gratis", false);
 		}
 
 		MonetaryAmount ssetprice;
@@ -262,6 +283,7 @@ public class CartController {
 				model.addAttribute("totall", cart.getPrice().multiply(0.9));
 			}
 		}
+
 		return "cart";
 	}
 }

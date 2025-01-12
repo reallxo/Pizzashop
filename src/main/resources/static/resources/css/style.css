@@ -284,6 +284,14 @@ table {
   color: var(--base-clr);
 }
 
+.filterType {
+  margin-top: 10px;
+  font-size: 22px;
+  border-width: 2px;
+  text-align: center;
+}
+
+
 th {
   height: 50px;
   text-align: left;
