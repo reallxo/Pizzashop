@@ -52,9 +52,9 @@ public class CatalogController {
     }
 
     @GetMapping("/changelocation")
-    String changeLocation(@RequestParam("location") String location) {
+    String changeLocation(@RequestParam("location") String location, @ModelAttribute("cart") Cart cart) {
         customerManagement.getCurrentSession().setLocation(Location.of(location));
-
+		cart.clear();
         return "redirect:catalog";
     }
 
