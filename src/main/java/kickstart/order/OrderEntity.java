@@ -2,6 +2,7 @@ package kickstart.order;
 
 import jakarta.persistence.*;
 import kickstart.customer.Customer;
+import org.javamoney.moneta.Money;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderLine;
 import org.salespointframework.payment.PaymentMethod;
@@ -57,6 +58,7 @@ public class OrderEntity extends Order {
 	 */
 	private final boolean willBePickedUp;
 
+	MonetaryAmount totalPrice = Money.of(0, "EUR");
 	/**
 	 * Helps to compare how many products have been processed so far.
 	 */
@@ -130,6 +132,14 @@ public class OrderEntity extends Order {
 		return sumReadyOrders == sumProducts;
 	}
 
+	public MonetaryAmount getTotalPrice() {
+		return totalPrice;
+	}
+
+	public void setTotalPrice(MonetaryAmount totalPrice) {
+		this.totalPrice = totalPrice;
+	}
+
 	/**
 	 * Changes the {@link OrderStatus} to PAID
 	 * <p>
@@ -145,6 +155,23 @@ public class OrderEntity extends Order {
 		}
 		if (orderStatus != OrderStatus.OPEN) {
 			throw new IllegalStateException("Status OPEN expected.");
+		}
+		this.totalPrice = super.getTotal();
+		if (isWillBePickedUp()){
+
+			MonetaryAmount ssetprice;
+
+			for (OrderLine orderline: super.getOrderLines()){
+				if (orderline.getProductName().contains("Set")) {
+					ssetprice = orderline.getPrice();
+					this.totalPrice = super.getTotal().subtract(ssetprice).multiply(0.9).add(ssetprice);
+
+				} else {
+					this.totalPrice =  super.getTotal().multiply(0.9);
+				}
+			}
+		} else {
+			this.totalPrice = super.getTotal();
 		}
 		orderStatus = OrderStatus.PAID;
 		for (OrderLine orderLine : super.getOrderLines()) {
