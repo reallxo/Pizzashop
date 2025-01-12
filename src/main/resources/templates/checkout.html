@@ -141,12 +141,15 @@
             Versandkosten: <span>0,00 €</span>
           </p>
 
+          <p th:if="${order.isWillBePickedUp()}" th:text="#{cart.discount} + ' ' + '10%'">
+            Abholrabatt: <span>0,00 €</span>
+          </p>
+
           <h2>
               <span th:text="#{cart.total}">Gesamtsumme:</span>
-              <span th:text="${order.getTotal()}"></span>
+              <span th:text="${totall}"></span>
           </h2>
           <div>
-        </section>
       </main>
     </div>
   </body>

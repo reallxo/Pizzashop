@@ -1,5 +1,6 @@
 package kickstart.order;
 
+import ch.qos.logback.core.net.SyslogOutputStream;
 import kickstart.catalog.CatalogItem;
 import kickstart.catalog.ProductCatalog;
 import kickstart.customer.Customer;
@@ -12,9 +13,11 @@ import org.salespointframework.order.*;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.CartItem;
+import org.salespointframework.quantity.Metric;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
+import org.springframework.jdbc.datasource.init.ScriptUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.access.prepost.PreFilter;
 import org.springframework.stereotype.Controller;
@@ -114,6 +117,25 @@ public class CartController {
 		return ("redirect:/cart");
 	}
 
+	@PostMapping("/updateDeliveryOption")
+	public String updateDeliveryOption(
+		@RequestParam("deliveryOption") String deliveryOption,
+		Model model, @ModelAttribute Cart cart) {
+
+		MonetaryAmount ssetprice;
+
+		for (CartItem item : cart) {
+			if (item.getProductName().contains("Set")) {
+				ssetprice = item.getPrice();
+				model.addAttribute("totall", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
+			} else {
+				model.addAttribute("totall", cart.getPrice().multiply(0.9));
+			}
+		}
+		model.addAttribute("deliveryOption", deliveryOption);
+		return "cart";
+	}
+
 	/**
 	 * Displays the checkout page and shows the current order status for the user
 	 * Retrieves the current session's customer and user account information
@@ -125,6 +147,7 @@ public class CartController {
 	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String buy(Model model) {
 		OrderStatus orderstatus = null;
+		double y = 1;
 		var x = customerManagement.getCurrentSession().getCustomer().getUserAccount().getId().toString();
 
 		var order = orderService.findOrder(x);
@@ -138,6 +161,23 @@ public class CartController {
 			orderstatus = order.getCurrentOrderStatus();
 		}
 
+		MonetaryAmount totalprice = null;
+
+		MonetaryAmount ssetprice;
+
+		for (OrderLine orderline: order.getOrderLines()){
+			if (orderline.getProductName().contains("Set")) {
+				ssetprice = orderline.getPrice();
+				totalprice = order.getTotal().subtract(ssetprice).multiply(0.9).add(ssetprice);
+			} else {
+				totalprice =  order.getTotal().multiply(0.9);
+			}
+		}
+		if (order.isWillBePickedUp()){
+			model.addAttribute("totall", totalprice);
+		} else {
+			model.addAttribute("totall", order.getTotal());
+		}
 		model.addAttribute("order", order);
 		model.addAttribute("customer", customerManagement.getCurrentSession().getCustomer());
 		model.addAttribute("useraccount", customerManagement.getCurrentSession().getCustomer().getUserAccount());
@@ -232,6 +272,18 @@ public class CartController {
 		else {
 			model.addAttribute("gratis", false);
 		}
+
+		MonetaryAmount ssetprice;
+
+		for (CartItem item : cart) {
+			if (item.getProductName().contains("Set")) {
+				ssetprice = item.getPrice();
+				model.addAttribute("totall", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
+			} else {
+				model.addAttribute("totall", cart.getPrice().multiply(0.9));
+			}
+		}
+
 		return "cart";
 	}
 }

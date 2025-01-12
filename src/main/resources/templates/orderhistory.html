@@ -39,7 +39,7 @@
                     th:text="${orderInformation.customerAccount.address}"
                   ></td>
                   <td th:text="${orderInformation.customerAccount.phone}"></td>
-                  <td th:text="${orderInformation.order.total}"></td>
+                  <td th:text="${orderInformation.order.totalPrice}"></td>
                   <td
                     th:text="${orderInformation.order.borrowedSet.amount}"
                   ></td>
@@ -89,7 +89,7 @@
                     th:text="${orderInformation.customerAccount.address}"
                   ></td>
                   <td th:text="${orderInformation.customerAccount.phone}"></td>
-                  <td th:text="${orderInformation.order.total}"></td>
+                  <td th:text="${orderInformation.order.totalPrice}"></td>
                 </tr>
               </tbody>
             </table>

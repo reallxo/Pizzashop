@@ -1,44 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html
   xmlns:th="http://www.thymeleaf.org"
-  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
   layout:decorate="~{layout.html(title=#{cart.title})}"
 >
-  <head> </head>
+  <head>
+    <title th:text="#{cart.title}">Warenkorb</title>
+  </head>
   <body>
     <section layout:fragment="content">
       <h1 th:text="#{cart.title}"></h1>
       <table class="styled-table">
         <thead>
           <tr>
-            <th>
-              <p th:text="#{cart.table.name}"></p>
-            </th>
-            <th>
-              <p th:text="#{cart.table.price}"></p>
-            </th>
-            <th>
-              <p th:text="#{cart.table.quantity}"></p>
-            </th>
+            <th><p th:text="#{cart.table.name}"></p></th>
+            <th><p th:text="#{cart.table.price}"></p></th>
+            <th><p th:text="#{cart.table.quantity}"></p></th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           <tr th:each="item : ${cart}">
-            <td>
-              <p th:text="${item.getProduct().displayName}"></p>
-            </td>
-            <td>
-              <p th:text="${item.price}"></p>
-            </td>
-            <td>
-              <p th:text="${item.quantity}"></p>
-            </td>
+            <td><p th:text="${item.getProduct().displayName}"></p></td>
+            <td><p th:text="${item.price}"></p></td>
+            <td><p th:text="${item.quantity}"></p></td>
             <td>
               <form method="post" th:action="@{/cart}">
                 <input type="hidden" name="item" th:value="${item.id}" />
-                <button class="small-button" type="submit" th:text="#{cart.remove}">
+                <button
+                  class="small-button"
+                  type="submit"
+                  th:text="#{cart.remove}"
+                >
                   Entfernen
                 </button>
               </form>
@@ -61,12 +54,9 @@
           <button class="small-button" type="submit" th:text="#{cart.addSet}">
             Garnitur hinzufügen
           </button>
-          <div style="margin-top: 15px;">
-            <h2 th:text="${sum}"></h2>
-          </div>
         </div>
       </form>
-      <form action="/processbeforecheckout" method="post">
+      <form action="/updateDeliveryOption" method="post">
         <p th:text="#{cart.question}">
           Möchten Sie die Bestellung abholen oder liefern lassen?
         </p>
@@ -75,6 +65,8 @@
           id="pickup"
           name="deliveryOption"
           value="pickup"
+          th:checked="${deliveryOption == 'pickup'}"
+          onchange="this.form.submit()"
           required
         />
         <label for="pickup" th:text="#{cart.pickup}">Abholen</label><br />
@@ -84,17 +76,39 @@
           id="delivery"
           name="deliveryOption"
           value="delivery"
+          th:checked="${deliveryOption == 'delivery'}"
+          onchange="this.form.submit()"
           required
         />
         <label for="delivery" th:text="#{cart.deliver}">Liefern lassen</label
-        ><br /><br />
-        <button type="submit" class="small-button" th:text="#{cart.buy}">
+        ><br />
+      </form>
+      <div style="margin-top: 15px">
+        <h2
+          th:if="${deliveryOption == 'pickup'}"
+          th:text="${totall}"></h2>
+        <h2
+          th:if="${deliveryOption == 'delivery'}"
+          th:text="${cart.price}"
+        ></h2>
+      </div>
+      <br />
+
+      <form action="/processbeforecheckout" method="post">
+        <input
+          type="hidden"
+          name="deliveryOption"
+          th:value="${deliveryOption}"
+        />
+        <button
+          th:if="${deliveryOption == 'delivery'} or ${deliveryOption == 'pickup'}"
+          thtype="submit"
+          class="small-button"
+          th:text="#{cart.buy}"
+        >
           Kaufen
         </button>
-    </div>
-
       </form>
-      <br />
     </section>
   </body>
 </html>

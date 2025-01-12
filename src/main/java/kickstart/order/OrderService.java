@@ -100,8 +100,10 @@ public class OrderService {
 	public MonetaryAmount getRevenueLastWeek(Customer.Location location) {
 		MonetaryAmount total = Money.of(0, "EUR");
 		for (OrderEntity order : getCompletedOrdersFromLastWeek(location)) {
-			total = total.add(order.getTotal());
+
+				total = total.add(order.getTotalPrice());
 		}
+
 		return total;
 	}
 
@@ -135,8 +137,11 @@ public class OrderService {
 	public MonetaryAmount getRevenueThisWeek(Customer.Location location) {
 		MonetaryAmount total = Money.of(0, "EUR");
 		for (OrderEntity order : getCompletedOrdersFromThisWeek(location)) {
-			total = total.add(order.getTotal());
+
+				total = total.add(order.getTotalPrice());
+
 		}
+
 		return total;
 	}
 
