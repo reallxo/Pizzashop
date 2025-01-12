@@ -29,7 +29,7 @@ public class OrderLineEntity {
 	private final int numberOrder;
 
 	/**
-	 * Removes location's name from productName
+	 * Removes location's name from productName 
 	 * 
 	 * @param orderLine   Salespoint's OrderLine whose values are copied
 	 * @param numberOrder number of order the orderLineEntity belongs to
@@ -37,8 +37,9 @@ public class OrderLineEntity {
 
 	OrderLineEntity(OrderLine orderLine, int numberOrder) {
 		iD = UUID.randomUUID().toString();
-		String displayName = orderLine.getProductName();
-		this.productName = displayName;
+		String name = orderLine.getProductName();
+		String displayName = name.substring(name.indexOf("stadt") + 5);
+		this.productName = displayName.trim();
 		productId = orderLine.getProductIdentifier();
 		quantity = orderLine.getQuantity().getAmount().intValue();
 		this.numberOrder = numberOrder;

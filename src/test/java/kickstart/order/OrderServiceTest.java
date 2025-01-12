@@ -10,6 +10,7 @@ import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Metric;
 import org.salespointframework.useraccount.UserAccount;
 
+import javax.money.MonetaryAmount;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,9 +28,9 @@ class OrderServiceTest {
     @BeforeEach
     void setUp() {
         orderService = new OrderService();
-		DisplayItem displayItem1 = new DisplayItem("Pizza Peperoni", "PizzaPeperoni", Metric.UNIT, "path/to/image");
-		DisplayItem displayItem2 = new DisplayItem("Cola","Cola", Metric.UNIT, "path/to/image");
-    	DisplayItem displayItem3 = new DisplayItem("Fanta", "Fanta", Metric.UNIT, "path/to/image");
+		DisplayItem displayItem1 = new DisplayItem("Pizza Peperoni", "AltstadtPizzaPeperoni", Metric.UNIT, "path/to/image");
+		DisplayItem displayItem2 = new DisplayItem("Cola","AltstadtCola", Metric.UNIT, "path/to/image");
+    	DisplayItem displayItem3 = new DisplayItem("Fanta", "AltstadtFanta", Metric.UNIT, "path/to/image");
 		Cart cart = new Cart();
 
 		UserAccount.UserAccountIdentifier userId = UserAccount.UserAccountIdentifier.of("testUser");
@@ -43,7 +44,7 @@ class OrderServiceTest {
 		testOrder1.pay();
 
 		cart.addOrUpdateItem(displayItem3, 1);
-		testOrder2 = new OrderEntity(userId, Cash.CASH, 2, false, Customer.Location.ALTSTADT);
+		testOrder2 = new OrderEntity(userId, Cash.CASH, 2, true, Customer.Location.ALTSTADT);
 		cart.addItemsTo(testOrder2);
 		cart.clear();
 		testOrder2.pay();
@@ -108,4 +109,54 @@ class OrderServiceTest {
 		assertEquals(1, orderService.getOrders().getFirst().getIncomingOrderLines().getFirst().getQuantity());
 		assertFalse(orderService.processOrderLine("randomIDThatDoesNotExist"));
 	}
+
+
+	@Test
+	void testFilterDelivery() {
+		testOrder1.addToReadyOrderLines(testOrderLine1);
+		orderService.addOrder(testOrder2);
+		testOrder2.addToReadyOrderLines(testOrderLine3);
+
+		List<OrderEntity> pickupOrders = orderService.filterDelivery(Customer.Location.ALTSTADT);
+		assertFalse(pickupOrders.contains(testOrder2));
+		assertTrue(pickupOrders.contains(testOrder1));
+	}
+
+	@Test
+	void testFilterPickup() {
+		testOrder1.addToReadyOrderLines(testOrderLine1);
+		orderService.addOrder(testOrder2);
+		testOrder2.addToReadyOrderLines(testOrderLine3);
+
+    	List<OrderEntity> pickupOrders = orderService.filterPickup(Customer.Location.ALTSTADT);
+
+	    assertFalse(pickupOrders.contains(testOrder1));
+		assertTrue(pickupOrders.contains(testOrder2));
+	}
+
+	@Test
+	void testMoveAndFinalize() {
+    	orderService.moveAndFinalize(testOrder1.getOrderNumber(), "pickup");
+    	assertFalse(orderService.getOrders().contains(testOrder1));
+
+    	assertTrue(orderService.getCompletedOrders().contains(testOrder1));
+	}
+
+	@Test
+	void testFindOrder() {
+		assertEquals(testOrder1, orderService.findOrder(testOrder1.getUserAccountIdentifier().toString()));
+
+		assertNull(orderService.findOrder("nonexistentID"));
+	}
+
+	@Test
+	void testFindCompletedOrder() {
+		orderService.moveAndFinalize(testOrder1.getOrderNumber(), "pickup");
+
+		assertEquals(testOrder1, orderService.findCompletedOrder(testOrder1.getUserAccountIdentifier().toString()));
+
+		assertNull(orderService.findCompletedOrder("nonexistentID"));
+	}
+
+
 }
