@@ -212,6 +212,7 @@ public class CartController {
 			totalPrice = totalPrice.multiply(item.getQuantity().getAmount());
 		}
 		model.addAttribute("sum", totalPrice);
+
 		return "cart";
 	}
 }
