@@ -250,6 +250,7 @@ public class CatalogInitializer implements DataInitializer {
 		DisplayItem svs_gratiscola = new DisplayItem("Gratis Cola", "SuedvorstadtGratisCola", Metric.UNIT,
 			"/resources/assets/catalog/Cola.jpg");
 		svs_gratiscola.addOrUpdateIngredient(ing_svs_cola, 1);
+		svs_gratiscola.setBias(ing_svs_cola.getPrice().negate());
 		svs_gratiscola.addCategory("SuedvorstadtGratisDrinks");
 
 		DisplayItem as_cola = new DisplayItem("Cola", "AltstadtCola", Metric.UNIT,
@@ -260,6 +261,7 @@ public class CatalogInitializer implements DataInitializer {
 		DisplayItem as_gratiscola = new DisplayItem("Gratis Cola", "AltstadtGratisCola", Metric.UNIT,
 			"/resources/assets/catalog/Cola.jpg");
 		as_gratiscola.addOrUpdateIngredient(ing_as_cola, 1);
+		as_gratiscola.setBias(ing_as_cola.getPrice().negate());
 		as_gratiscola.addCategory("AltstadtGratisDrinks");
 
 		DisplayItem neus_cola = new DisplayItem("Cola", "NeustadtCola", Metric.UNIT,
@@ -270,6 +272,7 @@ public class CatalogInitializer implements DataInitializer {
 		DisplayItem neus_gratiscola = new DisplayItem("Gratis Cola", "NeustadtGratisCola", Metric.UNIT,
 			"/resources/assets/catalog/Cola.jpg");
 		neus_gratiscola.addOrUpdateIngredient(ing_neus_cola, 1);
+		neus_gratiscola.setBias(ing_neus_cola.getPrice().negate());
 		neus_gratiscola.addCategory("NeustadtGratisDrinks");
 
 		DisplayItem svs_wasser = new DisplayItem("Wasser", "SuedvorstadtWasser", Metric.UNIT,
@@ -280,6 +283,7 @@ public class CatalogInitializer implements DataInitializer {
 		DisplayItem svs_gratiswasser = new DisplayItem("Gratis Wasser", "SuedvorstadtGratisWasser", Metric.UNIT,
 			"/resources/assets/catalog/Wasser.jpg");
 		svs_gratiswasser.addOrUpdateIngredient(ing_svs_wasser, 1);
+		svs_gratiswasser.setBias(ing_svs_wasser.getPrice().negate());
 		svs_gratiswasser.addCategory("SuedvorstadtGratisDrinks");
 
 		DisplayItem as_wasser = new DisplayItem("Wasser", "AltstadtWasser", Metric.UNIT,
@@ -290,6 +294,7 @@ public class CatalogInitializer implements DataInitializer {
 		DisplayItem as_gratiswasser = new DisplayItem("Gratis Wasser", "AltstadtGratisWasser", Metric.UNIT,
 			"/resources/assets/catalog/Wasser.jpg");
 		as_gratiswasser.addOrUpdateIngredient(ing_as_wasser, 1);
+		as_gratiswasser.setBias(ing_as_wasser.getPrice().negate());
 		as_gratiswasser.addCategory("AltstadtGratisDrinks");
 
 		DisplayItem neus_wasser = new DisplayItem("Wasser", "NeustadtWasser", Metric.UNIT,
@@ -300,6 +305,7 @@ public class CatalogInitializer implements DataInitializer {
 		DisplayItem neus_gratiswasser = new DisplayItem("Gratis Wasser", "NeustadtGratisWasser", Metric.UNIT,
 			"/resources/assets/catalog/Wasser.jpg");
 		neus_gratiswasser.addOrUpdateIngredient(ing_neus_wasser, 1);
+		neus_gratiswasser.setBias(ing_neus_wasser.getPrice().negate());
 		neus_gratiswasser.addCategory("NeustadtGratisDrinks");
 
 		DisplayItem svs_fanta = new DisplayItem("Fanta", "SuedvorstadtFanta", Metric.UNIT,
@@ -310,6 +316,7 @@ public class CatalogInitializer implements DataInitializer {
 		DisplayItem svs_gratisfanta = new DisplayItem("Gratis Fanta", "SuedvorstadtGratisFanta", Metric.UNIT,
 			"/resources/assets/catalog/Fanta.jpg");
 		svs_gratisfanta.addOrUpdateIngredient(ing_svs_fanta, 1);
+		svs_gratisfanta.setBias(ing_svs_fanta.getPrice().negate());
 		svs_gratisfanta.addCategory("SuedvorstadtGratisDrinks");
 
 		DisplayItem as_fanta = new DisplayItem("Fanta", "AltstadtFanta", Metric.UNIT,
@@ -320,6 +327,7 @@ public class CatalogInitializer implements DataInitializer {
 		DisplayItem as_gratisfanta = new DisplayItem("Gratis Fanta", "AltstadtGratisFanta", Metric.UNIT,
 			"/resources/assets/catalog/Fanta.jpg");
 		as_gratisfanta.addOrUpdateIngredient(ing_as_fanta, 1);
+		as_gratisfanta.setBias(ing_as_fanta.getPrice().negate());
 		as_gratisfanta.addCategory("AltstadtGratisDrinks");
 
 		DisplayItem neus_fanta = new DisplayItem("Fanta", "NeustadtFanta", Metric.UNIT,
@@ -330,6 +338,7 @@ public class CatalogInitializer implements DataInitializer {
 		DisplayItem neus_gratisfanta = new DisplayItem("Gratis Fanta", "NeustadtGratisFanta", Metric.UNIT,
 			"/resources/assets/catalog/Fanta.jpg");
 		neus_gratisfanta.addOrUpdateIngredient(ing_neus_fanta, 1);
+		neus_gratisfanta.setBias(ing_neus_fanta.getPrice().negate());
 		neus_gratisfanta.addCategory("NeustadtGratisDrinks");
 
 		DisplayItem svs_set = new DisplayItem("Besteck-Set", "SuedvorstadtSet", Metric.UNIT,

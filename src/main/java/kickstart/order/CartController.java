@@ -253,19 +253,16 @@ public class CartController {
 	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String showCart(Model model, @ModelAttribute Cart cart) {
 		model.addAttribute("cart", cart);
-		Money totalPrice = Money.of(0, EURO);
 		boolean gratis = true;
-		outerloop:
 		for (CartItem item : cart) {
-			for (String cat : item.getProduct().getCategories())
-				if (Objects.equals(cat, customerManagement.getCurrentSession().getLocation() + "GratisDrinks")) {
-					gratis = false;
-					continue outerloop;
+			if(item.getProductName().contains("Gratis")) {
+				gratis = false;
+				if(cart.getPrice().isLessThan(Money.of(30,EURO))) {
+					cart.removeItem(item.getId());
 				}
-			totalPrice = totalPrice.add(item.getPrice());
-			model.addAttribute("sum", totalPrice);
+			}
 		}
-		if (totalPrice.isGreaterThanOrEqualTo(Money.of(30,EURO)) && gratis) {
+		if (cart.getPrice().isGreaterThanOrEqualTo(Money.of(30,EURO)) && gratis) {
 			model.addAttribute("gratis", true);
 			model.addAttribute("gratisdrinks", catalog.findByCategory(customerManagement.getCurrentSession().getLocation() + "GratisDrinks"));
 		}
