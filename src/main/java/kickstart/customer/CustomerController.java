@@ -106,16 +106,17 @@ public class CustomerController {
 			}
 		});
 		boolean order = false;
-		if (orderService.findOrder(customer.getUserAccount().getId().toString()) == null && orderService.findCompletedOrder(customer.getUserAccount().getId().toString()) == null){
+		if (orderService.findOrder(customer.getUserAccount().getId().toString()) == null
+				&& orderService.findCompletedOrder(customer.getUserAccount().getId().toString()) == null) {
 			order = false;
-			} else {
+		} else {
 			OrderEntity cancel = orderService.findCompletedOrder(customer.getUserAccount().getId().toString());
-			if (cancel == null){
+			if (cancel == null) {
 				order = true;
-			}
-			else {if (cancel.isCanceled()){
-				order = true;
-			}
+			} else {
+				if (cancel.isCanceled()) {
+					order = true;
+				}
 			}
 		}
 		model.addAttribute("order", order);
@@ -125,6 +126,9 @@ public class CustomerController {
 		model.addAttribute("customer_address", customer.getAddress());
 		model.addAttribute("customer_phone", customer.getPhone());
 		model.addAttribute("customer_useraccount", customer.getUserAccount());
+
+		// nicht löschen pls
+		model.addAttribute("setWithTimestamps", setWithTimestamps);
 
 		return "account";
 	}

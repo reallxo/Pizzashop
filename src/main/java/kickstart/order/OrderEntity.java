@@ -157,17 +157,17 @@ public class OrderEntity extends Order {
 			throw new IllegalStateException("Status OPEN expected.");
 		}
 		this.totalPrice = super.getTotal();
-		if (isWillBePickedUp()){
+		if (isWillBePickedUp()) {
 
 			MonetaryAmount ssetprice;
 
-			for (OrderLine orderline: super.getOrderLines()){
+			for (OrderLine orderline : super.getOrderLines()) {
 				if (orderline.getProductName().contains("Set")) {
 					ssetprice = orderline.getPrice();
 					this.totalPrice = super.getTotal().subtract(ssetprice).multiply(0.9).add(ssetprice);
 
 				} else {
-					this.totalPrice =  super.getTotal().multiply(0.9);
+					this.totalPrice = super.getTotal().multiply(0.9);
 				}
 			}
 		} else {
@@ -256,9 +256,7 @@ public class OrderEntity extends Order {
 			if (e.equals(orderLineEntity)) {
 				e.incrementQuantity();
 
-				if (orderLineEntity.getProductName() == "SuedvorstadtSet"
-						|| orderLineEntity.getProductName() == "AltstadtSet"
-						|| orderLineEntity.getProductName() == "NeustadtSet") {
+				if (orderLineEntity.getProductName().contains("Set")) {
 					borrowedSet.incrementAmount();
 				}
 
@@ -270,8 +268,7 @@ public class OrderEntity extends Order {
 			throw new IllegalArgumentException("Order number does not match.");
 		}
 
-		if (orderLineEntity.getProductName() == "SuedvorstadtSet" || orderLineEntity.getProductName() == "AltstadtSet"
-				|| orderLineEntity.getProductName() == "NeustadtSet") {
+		if (orderLineEntity.getProductName().contains("Set")) {
 			borrowedSet = new SetWithTimestamp(1);
 		}
 
