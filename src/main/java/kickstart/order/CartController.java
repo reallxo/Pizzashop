@@ -147,18 +147,43 @@ public class CartController {
 	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String buy(Model model) {
 		OrderStatus orderstatus = null;
-		double y = 1;
 		var x = customerManagement.getCurrentSession().getCustomer().getUserAccount().getId().toString();
 
-		var order = orderService.findOrder(x);
-		if (order == null) {
-			order = orderService.findCompletedOrder(x);
-			if (order == null) {
-				return "redirect:";
+		OrderEntity order = orderService.findOrder(x);
+
+		OrderEntity lastMatchingOrder = null;
+
+		for (OrderEntity curOrder : orderService.getOrders()) {
+			String userId;
+			try {
+				userId = curOrder.getUserAccountIdentifier().toString();
+			} catch (NullPointerException e) {
+				continue;
 			}
-			orderstatus = order.getCurrentOrderStatus();
+			if (userId.equals(x)) {
+				lastMatchingOrder = curOrder;
+			}
+		}
+
+		if (lastMatchingOrder == null) {
+
+			for (OrderEntity curOrder : orderService.getCompletedOrders()) {
+				String userId;
+				try {
+					userId = curOrder.getUserAccountIdentifier().toString();
+				} catch (NullPointerException e) {
+					continue;
+				}
+				if (userId.equals(x)) {
+					lastMatchingOrder = curOrder;
+				}
+			}
+		}
+
+		if (lastMatchingOrder != null) {
+			order = lastMatchingOrder;
 		} else {
-			orderstatus = order.getCurrentOrderStatus();
+			return "redirect:";
 		}
 
 		MonetaryAmount totalprice = null;
