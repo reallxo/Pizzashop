@@ -75,6 +75,9 @@ public class CartController {
 		if (customerManagement.getCurrentSession().getLocation() == null) {
 			return "redirect:";
 		}
+		if (cart.isEmpty()) {
+			return "redirect:/cart";
+		}
 		Product set = catalog.findItemByName(
 				String.format("%sSet", customerManagement.getCurrentSession().getLocation().toString()));
 		cart.addOrUpdateItem(set, Quantity.of(1));
@@ -98,6 +101,9 @@ public class CartController {
 	 */
 	@PostMapping("/add")
 	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart) {
+		if (item.getDisplayName().contains("Set") && cart.isEmpty()) {
+			return "redirect:/catalog";
+		}
 		cart.addOrUpdateItem(item, Quantity.of(1));
 		return "redirect:/catalog";
 	}
@@ -280,6 +286,9 @@ public class CartController {
 		model.addAttribute("cart", cart);
 		boolean gratis = true;
 		for (CartItem item : cart) {
+			if(item.getProductName().contains("Set") && cart.get().count() == 1) {
+				cart.removeItem(item.getId());
+			}
 			if(item.getProductName().contains("Gratis")) {
 				gratis = false;
 				if(cart.getPrice().isLessThan(Money.of(30,EURO))) {
