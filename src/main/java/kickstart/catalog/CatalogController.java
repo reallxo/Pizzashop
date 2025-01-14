@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.mysema.commons.lang.Assert;
 
@@ -59,10 +60,11 @@ public class CatalogController {
     }
 
     @GetMapping("/catalog")
-    String catalog(Model model) {
+    String catalog(Model model, RedirectAttributes redirectAttrs) {
         if (customerManagement.getCurrentSession().getLocation() == null) {
             customerManagement.getCurrentSession().setRedirect("redirect:catalog");
-            return "welcome";
+            redirectAttrs.addAttribute("selectLocation", true);
+            return "redirect:";
         }
 
         String location = customerManagement.getCurrentSession().getLocation().toString();
@@ -84,9 +86,10 @@ public class CatalogController {
     }
 
     @GetMapping("/custompizza")
-    String customPizzaInit(Model model) {
+    String customPizzaInit(Model model, RedirectAttributes redirectAttrs) {
         if (customerManagement.getCurrentSession().getLocation() == null) {
             customerManagement.getCurrentSession().setRedirect("redirect:custompizza");
+            redirectAttrs.addAttribute("selectLocation", true);
             return "redirect:";
         }
         if (customerManagement.getCurrentSession().getCustomPizza() == null) {

@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import kickstart.customer.CustomerManagement;
 import kickstart.customer.Customer.CustomerIdentifier;
@@ -35,7 +36,7 @@ public class ManagementController {
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	@GetMapping("/management")
 	public String management(@RequestParam(defaultValue = "name") String sortBy,
-			@RequestParam(defaultValue = "none") String filterType, Model model) {
+			@RequestParam(defaultValue = "none") String filterType, Model model, RedirectAttributes redirectAttrs) {
 		// Aktuelle Kalenderwoche berechnen
 		LocalDate today = LocalDate.now();
 		int currentWeek = today.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
@@ -43,6 +44,7 @@ public class ManagementController {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:management");
+			redirectAttrs.addAttribute("selectLocation", true);
 			return "redirect:/";
 		}
 
@@ -102,10 +104,11 @@ public class ManagementController {
 
 	@PostMapping("/management/addOven")
 	public String addOven(@RequestParam(defaultValue = "name") String sortBy,
-			@RequestParam(defaultValue = "none") String filterType) {
+			@RequestParam(defaultValue = "none") String filterType, RedirectAttributes redirectAttrs) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:management");
+			redirectAttrs.addAttribute("selectLocation", true);
 			return "redirect:/";
 		}
 		ovenManager.addOven(location.toString());
@@ -114,10 +117,11 @@ public class ManagementController {
 
 	@PostMapping("/management/removeOven")
 	public String removeOven(@RequestParam(defaultValue = "name") String sortBy,
-			@RequestParam(defaultValue = "none") String filterType) {
+			@RequestParam(defaultValue = "none") String filterType, RedirectAttributes redirectAttrs) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:management");
+			redirectAttrs.addAttribute("selectLocation", true);
 			return "redirect:/";
 		}
 		ovenManager.removeOven(location.toString());

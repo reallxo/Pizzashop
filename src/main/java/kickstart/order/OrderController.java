@@ -18,6 +18,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 import java.util.*;
 
 @Controller
@@ -42,11 +44,12 @@ public class OrderController {
 	 */
 	@GetMapping("/incoming_orders")
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
-	public String showIncomingOrders(Model model) {
+	public String showIncomingOrders(Model model, RedirectAttributes redirectAttrs) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:incoming_orders");
-			return "welcome";
+			redirectAttrs.addAttribute("selectLocation", true);
+			return "redirect:";
 		}
 		List<OrderEntity> orders = orderService.getDisplayIncomingOrders(location);
 		model.addAttribute("orders", orders);
@@ -142,11 +145,12 @@ public class OrderController {
 	 */
 	@GetMapping("/ready_orders")
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
-	public String readyOrders(Model model) {
+	public String readyOrders(Model model, RedirectAttributes redirectAttrs) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:ready_orders");
-			return "welcome";
+			redirectAttrs.addAttribute("selectLocation", true);
+			return "redirect:";
 		}
 		List<OrderEntity> deliveryOrders = orderService.filterDelivery(location);
 		List<OrderEntity> pickUpOrders = orderService.filterPickup(location);

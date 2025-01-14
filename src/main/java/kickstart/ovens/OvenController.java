@@ -13,6 +13,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 //To-Do: nur Mitarbeiter / BOSS darf die seite sehen
 
@@ -31,10 +32,11 @@ public class OvenController {
 
 	@GetMapping("/ovens")
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
-	public String ovens(Model model) {
+	public String ovens(Model model, RedirectAttributes redirectAttrs) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:ovens");
+			redirectAttrs.addAttribute("selectLocation", true);
 			return "redirect:/";
 		}
 		model.addAttribute("ovens", ovenManager.getOvens(location.toString()));
@@ -42,11 +44,12 @@ public class OvenController {
 	}
 
 	@PostMapping("/ovens/occupy")
-	public String occupyOven(@RequestParam("id") int id) {
+	public String occupyOven(@RequestParam("id") int id, RedirectAttributes redirectAttrs) {
 		OrderLineEntity orderLine = orderService.getNextPizza();
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:ovens");
+			redirectAttrs.addAttribute("selectLocation", true);
 			return "redirect:/";
 		}
 		if (ovenManager.isOvenAvailable(location.toString(), id) && orderLine != null) {
@@ -58,12 +61,13 @@ public class OvenController {
 	}
 
 	@PostMapping("/ovens/process")
-	public String bakeNextPizza(HttpServletRequest request) {
+	public String bakeNextPizza(HttpServletRequest request, RedirectAttributes redirectAttrs) {
 		String pizzaId = (String) request.getAttribute("pizzaId");
 		OrderLineEntity orderLine = orderService.findOrderLine(pizzaId);
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:ovens");
+			redirectAttrs.addAttribute("selectLocation", true);
 			return "redirect:/";
 		}
 		if (ovenManager.isOvenAvailable(location.toString()) && orderLine != null) {
@@ -75,10 +79,11 @@ public class OvenController {
 	}
 
 	@PostMapping("/ovens/free")
-	public String freeOven(@RequestParam("id") int id) {
+	public String freeOven(@RequestParam("id") int id, RedirectAttributes redirectAttrs) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:ovens");
+			redirectAttrs.addAttribute("selectLocation", true);
 			return "redirect:/";
 		}
 		OrderLineEntity orderLine = ovenManager.freeOven(location.toString(), id);
