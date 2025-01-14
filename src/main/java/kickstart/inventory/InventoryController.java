@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import kickstart.customer.CustomerManagement;
 import kickstart.catalog.ProductCatalog;
@@ -32,10 +33,11 @@ class InventoryController {
 
 	@GetMapping("/inventory")
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
-	String inventory(Model model) {
+	String inventory(Model model, RedirectAttributes redirectAttrs) {
 		if (customerManagement.getCurrentSession().getLocation() == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:inventory");
-			return "welcome";
+			redirectAttrs.addAttribute("selectLocation", true);
+			return "redirect:";
 		}
 		model.addAttribute("inventory", getBranchInventory());
 		model.addAttribute("branch", customerManagement.getCurrentSession().getLocation().toString());

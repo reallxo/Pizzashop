@@ -21,6 +21,7 @@ import org.springframework.security.access.prepost.PreFilter;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.querydsl.core.types.Order;
 
@@ -68,10 +69,11 @@ public class CartController {
 	 *             updated
 	 */
 	@PostMapping("/addSet")
-	public String addSet(Model model, @ModelAttribute Cart cart) {
+	public String addSet(Model model, @ModelAttribute Cart cart, RedirectAttributes redirectAttrs) {
 		// Idk how somemight might get here, but just in case
 		if (customerManagement.getCurrentSession().getLocation() == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:cart");
+			redirectAttrs.addAttribute("selectLocation", true);
 			return "redirect:";
 		}
 		if (cart.isEmpty()) {
@@ -84,6 +86,7 @@ public class CartController {
 
 		return "redirect:/cart";
 	}
+
 	/**
 	 * This method takes a {@link CatalogItem]} which always is a free drink,
 	 * this is then added to the user's {@link Cart} with a quantity of 1
@@ -243,7 +246,7 @@ public class CartController {
 	 */
 	@PostMapping("/processbeforecheckout")
 	public String processCheckout(@ModelAttribute Cart cart, @LoggedIn UserAccount userAccount,
-			@RequestParam("deliveryOption") String deliveryOption) {
+			@RequestParam("deliveryOption") String deliveryOption, RedirectAttributes redirectAttrs) {
 		// Check if inventory has enough ingredients
 		for (Iterator<CartItem> cartIter = cart.iterator(); cartIter.hasNext();) {
 			CartItem cartItem = cartIter.next();
@@ -266,7 +269,8 @@ public class CartController {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:cart");
-			return "welcome";
+			redirectAttrs.addAttribute("selectLocation", true);
+			return "redirect:";
 		}
 		boolean isPickup = "pickup".equals(deliveryOption); // Abholen oder Liefern
 
