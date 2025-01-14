@@ -85,7 +85,15 @@ public class CartController {
 
 		return "redirect:/cart";
 	}
-
+	/**
+	 * This method takes a {@link CatalogItem]} which always is a free drink,
+	 * this is then added to the user's {@link Cart} with a quantity of 1
+	 *
+	 * @param item The {@link CatalogItem]} to be added to the cart
+	 * @param cart The {@link Cart} object to which the item should be added or
+	 *             updated
+	 *
+	 */
 	@PostMapping("/addFreeDrink")
 	public String addFreeDrink(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart) {
 		cart.addOrUpdateItem(item, Quantity.of(1));
@@ -283,6 +291,10 @@ public class CartController {
 	@GetMapping("/cart")
 	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String showCart(Model model, @ModelAttribute Cart cart) {
+		if (cart.isEmpty()) {
+			return "redirect:/catalog";
+
+		}
 		model.addAttribute("cart", cart);
 		boolean gratis = true;
 		for (CartItem item : cart) {
