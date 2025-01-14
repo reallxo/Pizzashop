@@ -30,6 +30,7 @@ public class Session {
      * connections of the same user.
      */
     private final String sessionID;
+
     /**
      * Reference to an {@link Customer} if user is registered otherwise
      * null!
@@ -41,6 +42,7 @@ public class Session {
      * selected!
      */
     private Location location = null;
+
     /**
      * Custom pizza object of user, theoretically this should only
      * exist for {@link Customer}s but probably wont cause problems
@@ -51,6 +53,12 @@ public class Session {
      * CustomerAccount via the trySave() method.
      */
     private DisplayItem customPizza = null;
+
+    /**
+     * This attribute saves where the user wants to go after choosing
+     * a {@link Location}.
+     */
+    private String redirect = "redirect:";
 
     /**
      * The constructor of a {@link Session}. This will automatically
@@ -158,12 +166,31 @@ public class Session {
     }
 
     /**
-     * Reurns the custom pizza of a user.
+     * Returns the custom pizza of a user.
      * 
      * @return custom pizza of {@link Session}.
      */
     public DisplayItem getCustomPizza() {
         return customPizza;
+    }
+
+    /**
+     * Returns the path of the page where the user wants to go.
+     * 
+     * @return redirect of this {@link Session}.
+     */
+    public String getRedirect() {
+        return redirect;
+    }
+
+    /**
+     * Sets the redirect of this {@link Session}.
+     * 
+     * @param redirect must not be null!
+     */
+    public void setRedirect(String redirect) {
+        Assert.notNull(redirect, "Redirect must not be null!");
+        this.redirect = redirect;
     }
 
 }

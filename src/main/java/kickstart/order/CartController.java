@@ -11,8 +11,6 @@ import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.order.*;
 import org.salespointframework.payment.Cash;
-import org.salespointframework.order.Cart;
-import org.salespointframework.order.CartItem;
 import org.salespointframework.quantity.Metric;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
@@ -73,6 +71,7 @@ public class CartController {
 	public String addSet(Model model, @ModelAttribute Cart cart) {
 		// Idk how somemight might get here, but just in case
 		if (customerManagement.getCurrentSession().getLocation() == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:cart");
 			return "redirect:";
 		}
 		if (cart.isEmpty()) {
@@ -91,6 +90,7 @@ public class CartController {
 		cart.addOrUpdateItem(item, Quantity.of(1));
 		return "redirect:/cart";
 	}
+
 	/**
 	 * This method takes a {@link CatalogItem]} and adds it to the user's
 	 * {@link Cart} with a quantity of 1
@@ -125,8 +125,8 @@ public class CartController {
 
 	@PostMapping("/updateDeliveryOption")
 	public String updateDeliveryOption(
-		@RequestParam("deliveryOption") String deliveryOption,
-		Model model, @ModelAttribute Cart cart) {
+			@RequestParam("deliveryOption") String deliveryOption,
+			Model model, @ModelAttribute Cart cart) {
 
 		MonetaryAmount ssetprice;
 
@@ -196,15 +196,15 @@ public class CartController {
 
 		MonetaryAmount ssetprice;
 
-		for (OrderLine orderline: order.getOrderLines()){
+		for (OrderLine orderline : order.getOrderLines()) {
 			if (orderline.getProductName().contains("Set")) {
 				ssetprice = orderline.getPrice();
 				totalprice = order.getTotal().subtract(ssetprice).multiply(0.9).add(ssetprice);
 			} else {
-				totalprice =  order.getTotal().multiply(0.9);
+				totalprice = order.getTotal().multiply(0.9);
 			}
 		}
-		if (order.isWillBePickedUp()){
+		if (order.isWillBePickedUp()) {
 			model.addAttribute("totall", totalprice);
 		} else {
 			model.addAttribute("totall", order.getTotal());
@@ -257,6 +257,7 @@ public class CartController {
 
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:cart");
 			return "welcome";
 		}
 		boolean isPickup = "pickup".equals(deliveryOption); // Abholen oder Liefern
@@ -286,21 +287,21 @@ public class CartController {
 		model.addAttribute("cart", cart);
 		boolean gratis = true;
 		for (CartItem item : cart) {
-			if(item.getProductName().contains("Set") && cart.get().count() == 1) {
+			if (item.getProductName().contains("Set") && cart.get().count() == 1) {
 				cart.removeItem(item.getId());
 			}
-			if(item.getProductName().contains("Gratis")) {
+			if (item.getProductName().contains("Gratis")) {
 				gratis = false;
-				if(cart.getPrice().isLessThan(Money.of(30,EURO))) {
+				if (cart.getPrice().isLessThan(Money.of(30, EURO))) {
 					cart.removeItem(item.getId());
 				}
 			}
 		}
-		if (cart.getPrice().isGreaterThanOrEqualTo(Money.of(30,EURO)) && gratis) {
+		if (cart.getPrice().isGreaterThanOrEqualTo(Money.of(30, EURO)) && gratis) {
 			model.addAttribute("gratis", true);
-			model.addAttribute("gratisdrinks", catalog.findByCategory(customerManagement.getCurrentSession().getLocation() + "GratisDrinks"));
-		}
-		else {
+			model.addAttribute("gratisdrinks",
+					catalog.findByCategory(customerManagement.getCurrentSession().getLocation() + "GratisDrinks"));
+		} else {
 			model.addAttribute("gratis", false);
 		}
 
