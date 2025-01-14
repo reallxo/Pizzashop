@@ -34,6 +34,7 @@ class InventoryController {
 	@PreAuthorize("hasAnyRole('BOSS', 'STAFF')")
 	String inventory(Model model) {
 		if (customerManagement.getCurrentSession().getLocation() == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:inventory");
 			return "welcome";
 		}
 		model.addAttribute("inventory", getBranchInventory());

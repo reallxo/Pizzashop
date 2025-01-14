@@ -42,6 +42,7 @@ public class ManagementController {
 
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:management");
 			return "redirect:/";
 		}
 
@@ -104,6 +105,7 @@ public class ManagementController {
 			@RequestParam(defaultValue = "none") String filterType) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:management");
 			return "redirect:/";
 		}
 		ovenManager.addOven(location.toString());
@@ -115,6 +117,7 @@ public class ManagementController {
 			@RequestParam(defaultValue = "none") String filterType) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:management");
 			return "redirect:/";
 		}
 		ovenManager.removeOven(location.toString());

@@ -45,6 +45,7 @@ public class OrderController {
 	public String showIncomingOrders(Model model) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:incoming_orders");
 			return "welcome";
 		}
 		List<OrderEntity> orders = orderService.getDisplayIncomingOrders(location);
@@ -144,6 +145,7 @@ public class OrderController {
 	public String readyOrders(Model model) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:ready_orders");
 			return "welcome";
 		}
 		List<OrderEntity> deliveryOrders = orderService.filterDelivery(location);

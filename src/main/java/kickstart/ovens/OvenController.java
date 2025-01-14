@@ -34,6 +34,7 @@ public class OvenController {
 	public String ovens(Model model) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:ovens");
 			return "redirect:/";
 		}
 		model.addAttribute("ovens", ovenManager.getOvens(location.toString()));
@@ -45,6 +46,7 @@ public class OvenController {
 		OrderLineEntity orderLine = orderService.getNextPizza();
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:ovens");
 			return "redirect:/";
 		}
 		if (ovenManager.isOvenAvailable(location.toString(), id) && orderLine != null) {
@@ -61,6 +63,7 @@ public class OvenController {
 		OrderLineEntity orderLine = orderService.findOrderLine(pizzaId);
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:ovens");
 			return "redirect:/";
 		}
 		if (ovenManager.isOvenAvailable(location.toString()) && orderLine != null) {
@@ -75,6 +78,7 @@ public class OvenController {
 	public String freeOven(@RequestParam("id") int id) {
 		Customer.Location location = customerManagement.getCurrentSession().getLocation();
 		if (location == null) {
+			customerManagement.getCurrentSession().setRedirect("redirect:ovens");
 			return "redirect:/";
 		}
 		OrderLineEntity orderLine = ovenManager.freeOven(location.toString(), id);

@@ -54,13 +54,14 @@ public class CatalogController {
     @GetMapping("/changelocation")
     String changeLocation(@RequestParam("location") String location, @ModelAttribute("cart") Cart cart) {
         customerManagement.getCurrentSession().setLocation(Location.of(location));
-		cart.clear();
-        return "redirect:catalog";
+        cart.clear();
+        return customerManagement.getCurrentSession().getRedirect();
     }
 
     @GetMapping("/catalog")
     String catalog(Model model) {
         if (customerManagement.getCurrentSession().getLocation() == null) {
+            customerManagement.getCurrentSession().setRedirect("redirect:catalog");
             return "welcome";
         }
 
@@ -85,6 +86,7 @@ public class CatalogController {
     @GetMapping("/custompizza")
     String customPizzaInit(Model model) {
         if (customerManagement.getCurrentSession().getLocation() == null) {
+            customerManagement.getCurrentSession().setRedirect("redirect:custompizza");
             return "redirect:";
         }
         if (customerManagement.getCurrentSession().getCustomPizza() == null) {
