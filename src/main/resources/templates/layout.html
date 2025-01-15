@@ -95,8 +95,10 @@
           </svg>
         </a>
       </div>
-      <div style="position:absolute; top: 65px; right: 300px; color: white;">
-        <h3 th:text="${currentLocation}">asda</h3>
+      <div style="position: absolute; top: 6.5vh; right: 25vh; color: white">
+        <a href="/">
+          <h3 class="location-header" th:text="${currentLocation}">asda</h3>
+        </a>
       </div>
       <form
         id="logout-button"
@@ -104,9 +106,7 @@
         th:action="@{/logout}"
         method="post"
       >
-        <button type="submit" class="ui button" th:text="#{nav.logout}">
-          Logout
-        </button>
+        <button type="submit" th:text="#{nav.logout}">Logout</button>
       </form>
       <nav th:insert="~{navigation :: navigation}"></nav>
       <section layout:fragment="content"></section>
