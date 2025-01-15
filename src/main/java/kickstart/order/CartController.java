@@ -136,7 +136,7 @@ public class CartController {
 
 	@PostMapping("/updateDeliveryOption")
 	public String updateDeliveryOption(
-			@RequestParam("deliveryOption") String deliveryOption,
+			@RequestParam("deliveryOption") String deliveryOption,   RedirectAttributes redirectAttributes,
 			Model model, @ModelAttribute Cart cart) {
 
 		MonetaryAmount ssetprice;
@@ -144,13 +144,13 @@ public class CartController {
 		for (CartItem item : cart) {
 			if (item.getProductName().contains("Set")) {
 				ssetprice = item.getPrice();
-				model.addAttribute("totall", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
+				redirectAttributes.addFlashAttribute("totall", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
 			} else {
-				model.addAttribute("totall", cart.getPrice().multiply(0.9));
+				redirectAttributes.addFlashAttribute("totall", cart.getPrice().multiply(0.9));
 			}
 		}
-		model.addAttribute("deliveryOption", deliveryOption);
-		return "cart";
+		redirectAttributes.addFlashAttribute("deliveryOption", deliveryOption);
+		return "redirect:/cart";
 	}
 
 	/**
