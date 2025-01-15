@@ -1,8 +1,12 @@
 package kickstart.order;
 
 import jakarta.persistence.*;
+import kickstart.catalog.CatalogItem;
+import kickstart.catalog.DisplayItem;
 import kickstart.customer.Customer;
 import org.javamoney.moneta.Money;
+import org.salespointframework.catalog.Product;
+import org.salespointframework.order.CartItem;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderLine;
 import org.salespointframework.payment.PaymentMethod;
@@ -30,13 +34,13 @@ public class OrderEntity extends Order {
 	 * products
 	 * that have not been processed yet.
 	 */
-	@OneToMany(cascade = { CascadeType.ALL })
+	@OneToMany(cascade = { CascadeType.PERSIST })
 	private List<OrderLineEntity> incomingOrderLines = new ArrayList<>();
 
 	/**
 	 * Saves the {@link OrderLineEntity} inside a list that are already processed.
 	 */
-	@OneToMany(cascade = { CascadeType.ALL })
+	@OneToMany(cascade = { CascadeType.PERSIST })
 	private List<OrderLineEntity> readyOrderLines = new ArrayList<>();
 
 	@Enumerated(EnumType.STRING)
@@ -86,8 +90,8 @@ public class OrderEntity extends Order {
 	 * @param location              designation for restaurant
 	 */
 	public OrderEntity(UserAccount.UserAccountIdentifier userAccountIdentifier,
-			PaymentMethod paymentMethod, int orderNumber, boolean willBePickedUp,
-			Customer.Location location) {
+					   PaymentMethod paymentMethod, int orderNumber, boolean willBePickedUp,
+					   Customer.Location location, ArrayList<CartItem> products) {
 		super(userAccountIdentifier, paymentMethod);
 		if (orderNumber < 0) {
 			throw new IllegalArgumentException("Order number cannot be negative");
@@ -98,11 +102,35 @@ public class OrderEntity extends Order {
 		this.orderNumber = orderNumber;
 		this.willBePickedUp = willBePickedUp;
 		this.location = location;
+		this.totalPrice = super.getTotal();
+		if (isWillBePickedUp()) {
+			MonetaryAmount ssetprice;
+			for (OrderLine orderline : super.getOrderLines()) {
+				if (orderline.getProductName().contains("Set")) {
+					ssetprice = orderline.getPrice();
+					this.totalPrice = super.getTotal().subtract(ssetprice).multiply(0.9).add(ssetprice);
+
+				} else {
+					this.totalPrice = super.getTotal().multiply(0.9);
+				}
+			}
+		} else {
+			this.totalPrice = super.getTotal();
+		}
+		orderStatus = OrderStatus.PAID;
+
+		for (CartItem cartItem : products) {
+			int quantity = cartItem.getQuantity().getAmount().intValue();
+			sumProducts += quantity;
+			DisplayItem product = (DisplayItem) cartItem.getProduct();
+			incomingOrderLines.add(new OrderLineEntity(product.getId(), product.getDisplayName(), quantity, orderNumber));
+		}
 	}
 
 	/**
 	 * Only relevant for SpringBoot
 	 */
+	@Deprecated
 	public OrderEntity() {
 		super();
 		this.orderNumber = 0;
@@ -149,36 +177,6 @@ public class OrderEntity extends Order {
 	 * @throws IllegalStateException if the state is not OPEN, e.g. if it is already
 	 *                               PAID.
 	 */
-	public void pay() {
-		if (super.getOrderLines().isEmpty()) {
-			return;
-		}
-		if (orderStatus != OrderStatus.OPEN) {
-			throw new IllegalStateException("Status OPEN expected.");
-		}
-		this.totalPrice = super.getTotal();
-		if (isWillBePickedUp()) {
-
-			MonetaryAmount ssetprice;
-
-			for (OrderLine orderline : super.getOrderLines()) {
-				if (orderline.getProductName().contains("Set")) {
-					ssetprice = orderline.getPrice();
-					this.totalPrice = super.getTotal().subtract(ssetprice).multiply(0.9).add(ssetprice);
-
-				} else {
-					this.totalPrice = super.getTotal().multiply(0.9);
-				}
-			}
-		} else {
-			this.totalPrice = super.getTotal();
-		}
-		orderStatus = OrderStatus.PAID;
-		for (OrderLine orderLine : super.getOrderLines()) {
-			sumProducts += orderLine.getQuantity().getAmount().intValue();
-			incomingOrderLines.add(new OrderLineEntity(orderLine, this.orderNumber));
-		}
-	}
 
 	public List<OrderLineEntity> getIncomingOrderLines() {
 		return incomingOrderLines;
