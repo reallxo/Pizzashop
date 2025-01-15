@@ -90,8 +90,8 @@ public class OrderEntity extends Order {
 	 * @param location              designation for restaurant
 	 */
 	public OrderEntity(UserAccount.UserAccountIdentifier userAccountIdentifier,
-					   PaymentMethod paymentMethod, int orderNumber, boolean willBePickedUp,
-					   Customer.Location location, ArrayList<CartItem> products) {
+			PaymentMethod paymentMethod, int orderNumber, boolean willBePickedUp,
+			Customer.Location location) {
 		super(userAccountIdentifier, paymentMethod);
 		if (orderNumber < 0) {
 			throw new IllegalArgumentException("Order number cannot be negative");
@@ -102,9 +102,31 @@ public class OrderEntity extends Order {
 		this.orderNumber = orderNumber;
 		this.willBePickedUp = willBePickedUp;
 		this.location = location;
+	}
+
+	/**
+	 * Only relevant for SpringBoot
+	 */
+	@Deprecated
+	public OrderEntity() {
+		super();
+		this.orderNumber = 0;
+		this.willBePickedUp = false;
+		this.location = null;
+	}
+
+	public void pay(List<CartItem> cartItems) {
+		if (super.getOrderLines().isEmpty()) {
+			return;
+		}
+		if (orderStatus != OrderStatus.OPEN) {
+			throw new IllegalStateException("Status OPEN expected.");
+		}
 		this.totalPrice = super.getTotal();
 		if (isWillBePickedUp()) {
+
 			MonetaryAmount ssetprice;
+
 			for (OrderLine orderline : super.getOrderLines()) {
 				if (orderline.getProductName().contains("Set")) {
 					ssetprice = orderline.getPrice();
@@ -118,24 +140,12 @@ public class OrderEntity extends Order {
 			this.totalPrice = super.getTotal();
 		}
 		orderStatus = OrderStatus.PAID;
-
-		for (CartItem cartItem : products) {
+		for (CartItem cartItem : cartItems) {
 			int quantity = cartItem.getQuantity().getAmount().intValue();
 			sumProducts += quantity;
-			DisplayItem product = (DisplayItem) cartItem.getProduct();
-			incomingOrderLines.add(new OrderLineEntity(product.getId(), product.getDisplayName(), quantity, orderNumber));
+			CatalogItem item = (CatalogItem) cartItem.getProduct();
+			incomingOrderLines.add(new OrderLineEntity(item.getId(), item.getDisplayName(), quantity, this.orderNumber));
 		}
-	}
-
-	/**
-	 * Only relevant for SpringBoot
-	 */
-	@Deprecated
-	public OrderEntity() {
-		super();
-		this.orderNumber = 0;
-		this.willBePickedUp = false;
-		this.location = null;
 	}
 
 	/**
