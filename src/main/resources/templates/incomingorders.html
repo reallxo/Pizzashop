@@ -42,13 +42,22 @@
         </tbody>
       </table>
       <div style="text-align: center">
-        <a
-          class="small-button"
-          href="ovens.html"
-          th:href="@{/ovens}"
-          th:text="#{orders.ovens}"
-          >Ovens</a
-        >
+        <div class="container-buttons">
+          <a
+            class="small-button"
+            href="ovens.html"
+            th:href="@{/ovens}"
+            th:text="#{orders.ovens}"
+            >Ovens</a
+          ><a
+            style="margin-left: 15px"
+            class="small-button"
+            href="readyorders.html"
+            th:href="@{/ready_orders}"
+            th:text="#{order.readyOrder}"
+            >Ovens</a
+          >
+        </div>
       </div>
     </section>
   </body>
