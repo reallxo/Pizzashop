@@ -1,0 +1,102 @@
+= Cross-Testing Feedback
+
+__Durchführende Gruppe: 13
+__Anwendung von Gruppe: 30
+
+== Getestetes System
+Welche Aufgabe/Problemstellung löst die Anwendung.
+
+=== Allgemein
+Bei der Anwendung handelt es sich um eine Website für das Restaurant Papa Pizza. Kunden können auf der Website Pizzen und andere Speisen / Getränke bestellen, während Mitarbeitende die Bestellungen bearbeiten. Außerdem stehen für den Boss der Pizzeria Management-Funktionen zur Verfügung.
+
+=== Konkret
+
+[options="header"]
+|===
+|ID |Beschreibung
+|[UC0000]| Der Login Prozess verläuft fehlerfrei, auch beim Testen von Edge-Cases (2 mal mit gleicher Email anmelden, mit nicht existierenden Daten anmelden).
+|[UC0001]| Logout fehlerfrei.
+|[UC0010]| Registrierung fehlerfrei.
+|[UC0020]| Promoten fehlerfrei.
+|[UC0022]| Konto löschen fehlerfrei.
+|[F0300]| Kundenliste anzeigen für Boss funktioniert
+|[UC0100]| Angebot kann fehlerfrei angesehen werden. 
+|[UC0110], [F0700]| Filialen-Auswahl fehlerfrei möglich. Es ist etwas verwirrend, dass man sowohl durch Klick auf eine Filiale als auch durch Klick auf "Unser Angebot" kommt. 
+|[UC0111]| Eigene Pizza fehlerfrei erstellbar.
+|[UC0112]| Preset auswählen fehlerfrei. 
+|[UC0113]| Beilagen können fehlerfrei hinzugefügt werden. 
+|[UC0120], [F0600]| Preise können grundsätzlich angepasst werden und das auch für jede Filiale getrennt. Aber: Preise werden verändert z.B. 999999999999999999 -> 1000000000000000000 oder 1111111111111111111 -> 1111111111111111200 und z.B. 3,222222 ist möglich.
+|[F0200]| Warenkorb vorhanden
+|[F0210]| Warenkorb ansehen funktioniert
+|[UC0200]| Produkt zum Warenkorb hinzufügen fehlerfrei.
+|[UC0210]| Produkt aus dem Warenkorb entfernen fehlerfrei.
+|[UC0212], [UC1110]| Essgarnitur kann grunsätzlich hinzugefügt und auch zurückgegeben werden  (Problem: [UC0212] Wenn man erst zu einer Pizza beliebig viele Geschirrgarnituren hinzufügt und dann die Pizza wieder löscht lassen sich Garnituren ohne Pizza bestellen, wäre natürlich sehr ungünstig wenn das tatsächlich gehen würde und widerspricht auch der Aufgabenstellung. )
+|[UC0213]| "Lieferung oder Abholen" funktioniert prinzipiell, allerdings sieht der Mitarbeiter, wenn der Kunde für die Abholung in die Filiale kommt, nicht den Namen des Kunden zur Zuordnung. Ähnliches Problem besteht für die Lieferung. Dem Mitarbeiter wird nicht die Adresse angezeigt an welche er liefern soll. 
+|[UC0214]| "Bezahlen" funktioniert fehlerfrei. Aber laut [F0242]: "Das System muss die Möglichkeit bieten, eine bestehende „OFFENE“ Bestellung mit verschiedenen Zahlungsmethoden zu bezahlen." Es gibt keine verschiedenen Zahlungsmethoden.
+|[F0241], [F0245]| Bestellung anlegen funktioniert. ⁠Im Warenkorb bestellen bleibt auf der Seite mit gefüllten Warenkorb(unklar ob es funktioniert oder nicht).
+|[F1000]| Bestllungen stornieren funktioniert nur direkt nach der Bestellung und wenn man die Seite weg drückt kann man icht mehr stornieren. Das ist kein gutes Design.
+|[F0243]| Bestellung archivieren funktioniert
+|[UC0310], [UC0311]| siehe [UC0213]
+|[UC0321], [UC0322], [F0400]| Kaution wird fehlerfrei berechnet.
+|[F0240]| Bestellungen funktioniert
+|[UC0340], [F0244]| "Einsehen" fehlerfrei
+|[F0401]| Rechnungen gibt es nicht
+|[F0402]| Kautionen abhaken funktioniert
+|[UC0400], [F0800]| funktioniert, Zeit sollte aber noch etwas erhöht werden
+|[UC0410], [F0500]| funktioniert fehlerfrei, auch für große Anzahl von Öfen (korrekte HTML/CSS Formatierung)
+|[UC0500], [UC0501], [UC0510], [F0300], [F0101], [F0100]| Bestand ist fehlerfrei einsehbar und wird auch entsprechend aktualisiert. 
+|[F0230]| Ausreichende Bestände validieren funktioniert
+|[F0900]| Lieferstatus aktualisieren
+|===
+
+ad
+|http://localhost:8080/register | Nutzername | Zu lange Eingabe fässt die Anwendung crashen | 2025-01-04T12:05:17.958+01:00  WARN 910 --- [nio-8080-exec-4] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 22001, SQLState: 22001
+2025-01-04T12:05:17.960+01:00 ERROR 910 --- [nio-8080-exec-4] o.h.engine.jdbc.spi.SqlExceptionHelper   : Wert zu groß / lang für Feld "USERNAME CHARACTER VARYING(255)": "'shdsdalhdakashdsdalhdakashdsdalhdakashdsdalhdakashdsdalhdakashdsdalhdakashdsdal... (1603)" Value too long for column "USERNAME CHARACTER VARYING(255)": "'shdsdalhdakashdsdalhdakashdsdalhdakashdsdalhdakashdsdalhdakashdsdalhdakashdsdal... (1603)"; SQL statement: 
+|http://localhost:8080/inventory|neue Menge (Zahl)|Eingabe einer sehr langen Zahl (9000000000) im Zahlenfeld|Whitelabel Error
+|http://localhost:8080/catalog|neuer Preis (Zahl)|keine Eingabe und submit|Whitelabel Error|===
+
+== Sonstiges
+
+=== Allgemeines
+Das Pflichtenheft wurde nicht als PDF abgegeben. Wir können keine Diagramme (z.B. Use Case Diagramme) einsehen.
+
+=== Optik der Anwendung
+Die Gestaltung der Website ist grunsätzlich gut, insbesondere die Angebotsseite. Etwas unübersichtlich finden wir die Unterteilung für eingehende Bestellungen, Öfen und Ready Orders. Unter "Eingehende Bestellungen" sind noch Bullet Points zu sehen. 
+
+[options="header"]
+|===
+|Pfad |Parameter |Beschreibung |Rückgabe
+| http://localhost:8080/account | … | UI Kaputt |
+| http://localhost:8080/canceled | … | UI Kaputt |
+| http://localhost:8080/ | Bei login mit Boss | UI Kaputt |
+| http://localhost:8080/incoming_orders | … | Buttons falsch beschriftet mit "bearbeiten" anstatt "stonieren" |
+
+|===
+
+* Abmelden Button rechts außerhalb des Bildschirmes
+* Kein einheitlicher Header
+* Header/ (bzw je nach Seite auch die ganze Website) je nach Gerät oben Links abgeschnitten
+* Wenn nach jedem Button-Drücken die ganze Seite neu laden muss und mann wieder bis zum Ende der Seite scrollen muss, ist das keine schöne Nutzererfahrung
+
+
+=== Fehlende Features
+[options="header"]
+|===
+|ID |Beschreibung
+|[UC0002]| "Eigenes Konto schließen." Beim Testen konnten wir dieses Feature nirgends finden. Falls es doch vorhanden ist, sollte es womöglich an anderer Stelle zu finden sein. Wir haben die Funktion in "Mein Konto" gesucht.
+|[UC0021]| "Daten sehen". Wir haben den „Nutzerdaten“-Button nicht gefunden. Daher nehmen wir an, dass dieses Feature durch die Kundenübersicht unter Management realisiert wurde. Der Boss kann nicht alle Daten des Kunden einsehen. Der Boss sieht in der Kundenübersicht des Managements: Name, Adresse, Telefon & Rolle. Der Boss sieht aber NICHT: Name (!= Email) & Anzahl der Bestellungen 
+|[UC0211]| "Gratisgetränk wählen" scheint nicht zu funktionieren. Wir haben das wie folgt getestet: Produkte so lange zum Warenkorb hinzugefügt, bis 30€ überschritten wurden. Es wurde kein Gratisgetränk hinzugefügt. Danach schauten wir, ob möglicherweise ein manuell hinzugefügtes Getränk gratis ist. Auch das ist nicht der Fall. Sollte diese Funktion doch vorhanden sein, so ist sie aus Kundenperspektive schwer aufzufinden und somit schlecht nutzbar. Auch kommt nirgends ein Hinweis, dass nun ein Gratisgetränk hinzugefügt wurde. Die im Pflichtenheft angegebenen Schritte "Kunde drückt auf „Warenkorb“, Kunde wählt Gratisgetränk aus" funktionieren nicht. 
+|[UC0320]| Der Rabatt für "Abholung" wird nicht berechnet. Wir haben das wie folgt getestet: 1) Custom Pizza für 1000€ als Boss hinzugefügt 2) Kunde bestellt eine dieser Custom Pizzas 3) Kunde wählt "Abholung 4) Mitarbeiter bearbeitet Bestellung 5) Der Kunde sieht unter Bestellverlauf - abgeschlossene Bestellungen die Bestellung für 1000€ und NICHT wie erwartet für 900€. 
+|[UC0330]| Stornieren-Option wird nicht angezeigt
+|[F0910]| Lieferzeitraum angeben gibt es nicht
+|===
+
+=== Interaktion mit der Anwendung (Usability)
+* Die Website reagiert schnell & ist überwiegend übersichtlich.
+* Anmeldung ist erforderlich, aber ist nicht intuitiv ersichtlich das es notwendig ist
+* Es wäre schön, wenn die aktuell ausgewählte Filiale angezeigt wird.
+
+== Verbesserungsvorschläge
+* Es sollte vielleicht nicht möglich sein, bei Produkten im Catalog den Preis auf 0 EUR zu setzen
+* Außerdem ist es aktuell möglich, als Menge gebrochene Zahlen bei den Bestecksets einzugeben, indem man z.B. 08 eingibt
+* Es wäre hilfreich, wenn es auf der Startseite oder im Header einen Button zum Wechseln der Sprache gäbe
