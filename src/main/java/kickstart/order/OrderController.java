@@ -123,9 +123,13 @@ public class OrderController {
 		orderService.moveAndFinalize(orderNumber, orderType);
 		return "redirect:/ready_orders";
 	}
-
-	@PostMapping("/different_action")
-	public String differentAction(Model model, @RequestParam("id") int orderNumber) {
+	/**
+	 * Updates the status of a specific order to "in delivery" and redirects to the ready orders page
+	 *
+	 * @param orderNumber The number identifying the order to be updated
+	 */
+	@PostMapping("/start_Order_Delivery")
+	public String startOrderDelivery(Model model, @RequestParam("id") int orderNumber) {
 		OrderEntity movingOrder = null;
 		for (OrderEntity order : orderService.orders) {
 			if (order.getOrderNumber() == orderNumber) {

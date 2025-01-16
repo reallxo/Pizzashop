@@ -1,8 +1,7 @@
-package management;
+package kickstart.management;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import kickstart.management.Time;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -38,7 +37,7 @@ class TimeTest {
 
 		int[] lastCalendarWeek = time.getLastCalendarWeek();
 
-		assertArrayEquals(new int[]{expectedLastWeek, expectedLastYear}, lastCalendarWeek);
+		assertArrayEquals(new int[] { expectedLastWeek, expectedLastYear }, lastCalendarWeek);
 	}
 
 	@Test
@@ -51,7 +50,7 @@ class TimeTest {
 
 		int[] calendarWeek = time.getCalendarWeek();
 
-		assertArrayEquals(new int[]{expectedWeek, expectedYear}, calendarWeek);
+		assertArrayEquals(new int[] { expectedWeek, expectedYear }, calendarWeek);
 	}
 
 	@Test
@@ -65,11 +64,11 @@ class TimeTest {
 		time = new Time() {
 			@Override
 			public int[] getLastCalendarWeek() {
-				return new int[]{expectedLastWeek, expectedLastYear};
+				return new int[] { expectedLastWeek, expectedLastYear };
 			}
 		};
 
 		int[] lastCalendarWeek = time.getLastCalendarWeek();
-		assertArrayEquals(new int[]{expectedLastWeek, expectedLastYear}, lastCalendarWeek);
+		assertArrayEquals(new int[] { expectedLastWeek, expectedLastYear }, lastCalendarWeek);
 	}
 }

@@ -51,8 +51,6 @@ public class ManagementController {
 		List<Customer> customers_sorted = customerManagement.getAllCustomersSortedBy(sortBy);
 		List<Customer> customers_filtered_sorted = customerManagement.filterCustomers(filterType, customers_sorted);
 
-		System.out.println("filtertyp im controller: " + filterType);
-
 		model.addAttribute("customers", customers_filtered_sorted);
 		model.addAttribute("sortBy", sortBy);
 		model.addAttribute("filterType", filterType);
@@ -109,7 +107,7 @@ public class ManagementController {
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:management");
 			redirectAttrs.addAttribute("selectLocation", true);
-			return "redirect:/";
+			return "redirect:";
 		}
 		ovenManager.addOven(location.toString());
 		return "redirect:/management?sortBy=" + sortBy + "&filterType=" + filterType;

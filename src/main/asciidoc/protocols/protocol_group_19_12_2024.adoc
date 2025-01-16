@@ -1,0 +1,62 @@
+= Protokoll Gruppe 30
+
+Treffen am 19.12.2024
+
+Ort:      online
+Beginn:   21:00
+Ende:     21:30
+
+__Schriftführer:__ Marius Tranitz
+
+*Nächstes Treffen:* +
+07.01.2025, 19 Uhr, online
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Sergey Kreis (Scrum Master)
+- Clemens Böse
+- Khanh Nam Ha
+- Louis Jörg Großholz
+- Marius Tranitz
+- Max Schlesinger
+- Maximilian Bär
+- Oliver Fritz
+
+== Bemerkungen
+- letzte Schritte zur Abgabe an die andere Gruppe
+- kleinere Besprechungen und Upload
+- Deadline ist bis Freitag
+- alles soll in eine ZIP-Datei, das Pflichtenheft als PDF, Anwendung als JAR (vorher testen), Textdatei mit Passwörtern, Hinweisen, unfertigen Muss-Kriterien usw.
+- Crosstesting Report: Gruppe 13 ersetzen, gesammelt alle Kritikpunkte uä. eintragen, danach in den Datashare Ordner laden, bis Ende der Ferien
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|-     |-       |-      |-
+|===
+
+
+== Aktueller Stand
+Projekt ist praktisch bereit an die andere Gruppe weitergegeben zu werden, letzter Feinschliff und dann pünktliche Abgabe.
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#25     |Create coherent GUI      |GUI isn't coherent            |Louis                |Planned
+|#26     |Make it possible to complete orders     |Orders can't get finished right now, they are only 'paid' but not delivered etc.          |Maximilian und Max                |Planned
+|#27     |Borrow set and calculate caution      |Add possibility to rent 'Essgarnitur' for 15€           |Oliver, Clemens und Maximilian                |Planned
+|#29     |Useraccount Data Rework      |Multiple changes for the account settings, details on the issue page           |Sergey und Marius                |Planned
+|#30     |Improve user management     |Multiple changes for the user management settings, details on the issue page           |Oliver               |Planned
+|#31     |Improve oven functionality     |Multiple changes for the oven functionality, details on the issue page           |Oliver                |Planned
+|#32     |Attach Image to DisplayItem     |Add a link between DisplayItems and pictures and Change UI accordingly       |Oliver                |Planned
+|===

@@ -99,15 +99,16 @@
         <a href="/">
           <h3 class="location-header" th:text="${currentLocation}">asda</h3>
         </a>
+        <form
+          id="logout-button"
+          sec:authorize="isAuthenticated()"
+          th:action="@{/logout}"
+          method="post"
+        >
+          <button type="submit" th:text="#{nav.logout}">Logout</button>
+        </form>
       </div>
-      <form
-        id="logout-button"
-        sec:authorize="isAuthenticated()"
-        th:action="@{/logout}"
-        method="post"
-      >
-        <button type="submit" th:text="#{nav.logout}">Logout</button>
-      </form>
+
       <nav th:insert="~{navigation :: navigation}"></nav>
       <section layout:fragment="content"></section>
     </div>

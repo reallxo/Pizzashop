@@ -77,6 +77,7 @@ public class CartController {
 			return "redirect:";
 		}
 		if (cart.isEmpty()) {
+			redirectAttrs.addAttribute("addSetFirst", true);
 			return "redirect:/cart";
 		}
 		Product set = catalog.findItemByName(
@@ -105,23 +106,20 @@ public class CartController {
 	/**
 	 * This method takes a {@link CatalogItem]} and adds it to the user's
 	 * {@link Cart} with a quantity of 1
-	 * 
+	 *
 	 * @param item The {@link CatalogItem]} to be added to the cart
 	 * @param cart The {@link Cart} object to which the item should be added or
 	 *             updated
 	 */
 	@PostMapping("/add")
-	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart) {
-		if (item.getDisplayName().contains("Set") && cart.isEmpty()) {
-			return "redirect:/catalog";
-		}
+	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart, RedirectAttributes redirectAttr) {
 		cart.addOrUpdateItem(item, Quantity.of(1));
 		return "redirect:/catalog";
 	}
 
 	/**
 	 * Removes an item from the {@link Cart} or decreases its quantity
-	 * 
+	 *
 	 * @param cartItemId The ID of the item to be removed from the cart
 	 * @param cart       The {@link Cart} object from which the item should be
 	 *                   removed or its quantity decreased
@@ -134,6 +132,15 @@ public class CartController {
 		return ("redirect:/cart");
 	}
 
+	/**
+	 * Updates the delivery option for the current {@link Cart}
+	 * Recalculates the total price based on the selected delivery option and applies a discount if applicable
+	 * Adds the updated total price and the delivery option to the redirect attributes
+	 *
+	 * @param deliveryOption       The selected delivery option.
+	 * @param redirectAttributes   Flash attributes to carry data to the redirected view
+	 * @param cart                 The current {@link Cart} containing items and prices
+	 */
 	@PostMapping("/updateDeliveryOption")
 	public String updateDeliveryOption(
 			@RequestParam("deliveryOption") String deliveryOption,   RedirectAttributes redirectAttributes,
@@ -144,9 +151,9 @@ public class CartController {
 		for (CartItem item : cart) {
 			if (item.getProductName().contains("Set")) {
 				ssetprice = item.getPrice();
-				redirectAttributes.addFlashAttribute("totall", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
+				redirectAttributes.addFlashAttribute("totalprice", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
 			} else {
-				redirectAttributes.addFlashAttribute("totall", cart.getPrice().multiply(0.9));
+				redirectAttributes.addFlashAttribute("totalprice", cart.getPrice().multiply(0.9));
 			}
 		}
 		redirectAttributes.addFlashAttribute("deliveryOption", deliveryOption);
@@ -216,9 +223,9 @@ public class CartController {
 			}
 		}
 		if (order.isWillBePickedUp()) {
-			model.addAttribute("totall", totalprice);
+			model.addAttribute("totalprice", totalprice);
 		} else {
-			model.addAttribute("totall", order.getTotal());
+			model.addAttribute("totalprice", order.getTotal());
 		}
 		model.addAttribute("order", order);
 		model.addAttribute("customer", customerManagement.getCurrentSession().getCustomer());
@@ -238,7 +245,7 @@ public class CartController {
 	 * A new order is then created with the user's account, chosen delivery option
 	 * (pickup or delivery), and items from the cart
 	 * The order is then paid, and the cart is cleared
-	 * 
+	 *
 	 * @param cart           The {@link Cart} object containing the items to be
 	 *                       processed
 	 * @param userAccount    userAccount The logged-in user's account
@@ -278,7 +285,7 @@ public class CartController {
 
 		cart.addItemsTo(order);
 		orderManagement.payOrder(order);
-		order.pay();
+		order.pay(cart.stream().toList());
 		cart.clear();
 		orderService.addOrder(order);
 
@@ -290,29 +297,34 @@ public class CartController {
 	 * Displays the cart with its items and total price
 	 * This method retrieves the current cart object from the model and calculates
 	 * the total price
-	 * 
+	 *
 	 * @param cart The {@link Cart} object containing the items to be displayed.
 	 */
 	@GetMapping("/cart")
 	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
-	public String showCart(Model model, @ModelAttribute Cart cart) {
+	public String showCart(Model model, @ModelAttribute Cart cart, RedirectAttributes redirectAttrs) {
 		if (cart.isEmpty()) {
-			return "redirect:/catalog";
-
+			redirectAttrs.addAttribute("cartEmpty", true);
+			return "redirect:catalog";
 		}
 		model.addAttribute("cart", cart);
 		boolean gratis = true;
 		for (CartItem item : cart) {
 			if (item.getProductName().contains("Set") && cart.get().count() == 1) {
-				cart.removeItem(item.getId());
+				redirectAttrs.addAttribute("addSetFirst", true);
+				return "redirect:catalog";
 			}
 			if (item.getProductName().contains("Gratis")) {
 				gratis = false;
 				if (cart.getPrice().isLessThan(Money.of(30, EURO))) {
 					cart.removeItem(item.getId());
+					redirectAttrs.addAttribute("freeDrinkRemoved", true);
+					return "redirect:cart";
 				}
 			}
 		}
+
+
 		if (cart.getPrice().isGreaterThanOrEqualTo(Money.of(30, EURO)) && gratis) {
 			model.addAttribute("gratis", true);
 			model.addAttribute("gratisdrinks",
@@ -326,9 +338,9 @@ public class CartController {
 		for (CartItem item : cart) {
 			if (item.getProductName().contains("Set")) {
 				ssetprice = item.getPrice();
-				model.addAttribute("totall", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
+				model.addAttribute("totalprice", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
 			} else {
-				model.addAttribute("totall", cart.getPrice().multiply(0.9));
+				model.addAttribute("totalprice", cart.getPrice().multiply(0.9));
 			}
 		}
 
