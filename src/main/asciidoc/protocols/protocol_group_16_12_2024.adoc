@@ -37,12 +37,6 @@ __Teilnehmer:__
 [option="headers"]
 |===
 |Issue |Aufgabe |Status |Bemerkung
-|#25     |Create coherent GUI                     |Closed |-
-|#29     |Useraccount Data Rework                     |Closed|-
-|#28     |Show loans of customers in "management" tab                |Closed|-
-|#30     |Improve user management                  |Closed|-
-|#32     |Attach Image to DisplayItem                   |Closed|-
-|#34     |Fix error messages in registration form overlapping                |Closed|-
 |#26     |Make it possible to complete orders                    |Closed |-
 |#36     |Add price bias to DisplayItems               |Closed |- 
 |#38     |Add session system                 |Closed |- 
