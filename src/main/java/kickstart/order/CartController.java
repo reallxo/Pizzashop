@@ -105,7 +105,7 @@ public class CartController {
 	/**
 	 * This method takes a {@link CatalogItem]} and adds it to the user's
 	 * {@link Cart} with a quantity of 1
-	 * 
+	 *
 	 * @param item The {@link CatalogItem]} to be added to the cart
 	 * @param cart The {@link Cart} object to which the item should be added or
 	 *             updated
@@ -121,7 +121,7 @@ public class CartController {
 
 	/**
 	 * Removes an item from the {@link Cart} or decreases its quantity
-	 * 
+	 *
 	 * @param cartItemId The ID of the item to be removed from the cart
 	 * @param cart       The {@link Cart} object from which the item should be
 	 *                   removed or its quantity decreased
@@ -249,7 +249,7 @@ public class CartController {
 	 * A new order is then created with the user's account, chosen delivery option
 	 * (pickup or delivery), and items from the cart
 	 * The order is then paid, and the cart is cleared
-	 * 
+	 *
 	 * @param cart           The {@link Cart} object containing the items to be
 	 *                       processed
 	 * @param userAccount    userAccount The logged-in user's account
@@ -289,7 +289,7 @@ public class CartController {
 
 		cart.addItemsTo(order);
 		orderManagement.payOrder(order);
-		order.pay();
+		order.pay(cart.stream().toList());
 		cart.clear();
 		orderService.addOrder(order);
 
@@ -301,7 +301,7 @@ public class CartController {
 	 * Displays the cart with its items and total price
 	 * This method retrieves the current cart object from the model and calculates
 	 * the total price
-	 * 
+	 *
 	 * @param cart The {@link Cart} object containing the items to be displayed.
 	 */
 	@GetMapping("/cart")

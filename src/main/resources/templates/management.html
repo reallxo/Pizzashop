@@ -5,7 +5,35 @@
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
   layout:decorate="~{layout.html}"
 >
-  <head> </head>
+  <head>
+  <style>
+    #small-button-add:hover{
+      cursor: pointer;
+      background-color: #499f75;
+      color: white;
+    }
+    #small-button-promote:hover{
+           cursor: pointer;
+           background-color: #499f75;
+           color: white;
+         }
+    #small-button-remove:hover{
+      cursor: pointer;
+      background-color: #e53524;
+      color: white;
+    }
+    #small-button-delete:hover{
+      cursor: pointer;
+      background-color: #e53524;
+      color: white;
+    }
+    #small-button-demote:hover{
+      cursor: pointer;
+      background-color: #81130a;
+      color: white;
+    }
+  </style>
+  </head>
   <body>
     <section layout:fragment="content">
       <h1 th:text="#{management.title}">Kundenübersicht</h1>
@@ -105,7 +133,7 @@
               method="post"
             >
               <input type="hidden" name="id" th:value="${customer.id}" />
-              <button class="small-button" type="submit">Promote</button>
+              <button id="small-button-promote" class="small-button" type="submit">Promote</button>
             </form>
           </td>
           <td sec:authorize="hasRole('BOSS')">
@@ -115,7 +143,7 @@
               method="post"
             >
               <input type="hidden" name="id" th:value="${customer.id}" />
-              <button class="small-button" type="submit">Demote</button>
+              <button id="small-button-demote" class="small-button" type="submit">Demote</button>
             </form>
           </td>
           <td sec:authorize="hasRole('BOSS')">
@@ -125,7 +153,7 @@
               method="post"
             >
               <input type="hidden" name="id" th:value="${customer.id}" />
-              <button class="small-button" type="submit">Delete User</button>
+              <button id="small-button-delete" class="small-button" type="submit">Delete User</button>
             </form>
           </td>
           <td
@@ -180,6 +208,7 @@
           >
             <div style="margin-bottom: 15px">
               <button
+                id="small-button-add"
                 th:text="#{management.addOven}"
                 class="small-button"
                 type="submit"
@@ -189,11 +218,13 @@
             </div>
           </form>
           <form
+            style="margin-bottom: 15px; margin-top: 15px; "
             action="#"
             th:action="@{/management/removeOven(sortBy=${sortBy}, filterType=${filterType})}"
             method="post"
           >
             <button
+              id="small-button-remove"
               th:text="#{management.deleteOven}"
               class="small-button"
               type="submit"

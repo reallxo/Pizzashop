@@ -4,59 +4,57 @@
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
   layout:decorate="~{layout.html}"
 >
-  <head> </head>
-  <body>
-    <section layout:fragment="content">
-      <h1>Ofen Übersicht</h1>
-      <div id="oven-container">
-        <div class="oven" th:each="oven : ${ovens}">
-          <h3 th:text="${oven.id}">Ofen</h3>
-          <p
-            th:text="${oven.status}"
-            th:classappend="'status-' + ${oven.status.toString().toLowerCase()}"
-          ></p>
-          <div th:switch="${oven.status}">
-            <div th:case="${T(kickstart.ovens.Status).OCCUPIED}">
-              <p th:if="${oven.remainingTime > 0}">
-                Noch [[${oven.remainingTime}]] Sekunden
-              </p>
-              <p th:text="${oven.productName}"></p>
-            </div>
-            <div th:case="${T(kickstart.ovens.Status).EMPTY}">
-              <form th:action="@{/ovens/occupy}" method="post">
-                <input type="hidden" name="id" th:value="${oven.id}" />
-                <button type="submit">Belegen</button>
-              </form>
-            </div>
-            <div th:case="${T(kickstart.ovens.Status).FINISHED}">
-              <form th:action="@{/ovens/free}" method="post">
-                <input type="hidden" name="id" th:value="${oven.id}" />
-                <button type="submit">Freigeben</button>
-              </form>
-            </div>
-          </div>
+<head> </head>
+<body>
+<section layout:fragment="content">
+  <h1 th:text="#{oven.overview}">Ofen Übersicht</h1>
+  <div id="oven-container">
+    <div class="oven" th:each="oven : ${ovens}">
+      <h3 th:text="${oven.id}">Ofen</h3>
+      <p th:text="#{'status.' + ${oven.status}}"
+         th:classappend="'status-' + ${oven.status.toString().toLowerCase()}"></p>
+      <div th:switch="${oven.status}">
+        <div th:case="${T(kickstart.ovens.Status).OCCUPIED}">
+          <p th:if="${oven.remainingTime > 0}"
+             th:text="#{oven.remainingTime(${oven.remainingTime})}">
+            Noch [[${oven.remainingTime}]] Sekunden
+          </p>
+          <p th:text="${oven.productName}"></p>
+        </div>
+        <div th:case="${T(kickstart.ovens.Status).EMPTY}">
+          <form th:action="@{/ovens/occupy}" method="post">
+            <input type="hidden" name="id" th:value="${oven.id}" />
+            <button type="submit" th:text="#{oven.occupy}">Belegen</button>
+          </form>
+        </div>
+        <div th:case="${T(kickstart.ovens.Status).FINISHED}">
+          <form th:action="@{/ovens/free}" method="post">
+            <input type="hidden" name="id" th:value="${oven.id}" />
+            <button type="submit" th:text="#{oven.free}">Freigeben</button>
+          </form>
         </div>
       </div>
-      <div style="text-align: center; margin-top: 10px">
-        <div class="container-buttons">
-          <a
-            class="small-button"
-            href="ready_orders.html"
-            th:href="@{/ready_orders}"
-            th:text="#{order.readyOrder}"
-          >
-            Ready Orders
-          </a>
-          <a
-            class="small-button"
-            href="ovens.html"
-            th:href="@{/incoming_orders}"
-            th:text="#{incomingorders.title}"
-            style="margin-left: 15px"
-            >Ovens</a
-          >
-        </div>
-      </div>
-    </section>
-  </body>
+    </div>
+  </div>
+  <div style="text-align: center; margin-top: 10px">
+    <div class="container-buttons">
+      <a
+        class="small-button"
+        th:href="@{/ready_orders}"
+        th:text="#{order.readyOrder}"
+      >
+        Ready Orders
+      </a>
+      <a
+        class="small-button"
+        th:href="@{/incoming_orders}"
+        th:text="#{incomingorders.title}"
+        style="margin-left: 15px"
+      >
+        Ovens
+      </a>
+    </div>
+  </div>
+</section>
+</body>
 </html>

@@ -6,6 +6,24 @@
 >
   <head>
     <title th:text="#{cart.title}">Warenkorb</title>
+    <style>
+      #small-button-remove:hover{
+        cursor: pointer;
+        background-color: #e53524;
+        color: white;}
+      #small-button-add:hover{
+        cursor: pointer;
+        background-color: #499f75;
+        color: white;
+      }
+      .radio-group{
+        text-align: left;
+        transform: translateX(48vw);
+      }
+      .radio-group:hover{
+        cursor: pointer;
+      }
+    </style>
   </head>
   <body>
     <section layout:fragment="content">
@@ -28,6 +46,7 @@
               <form method="post" th:action="@{/cart}">
                 <input type="hidden" name="item" th:value="${item.id}" />
                 <button
+                  id="small-button-remove"
                   class="small-button"
                   type="submit"
                   th:text="#{cart.remove}"
@@ -61,14 +80,14 @@
               th:text="${drink.getDisplayName()}"
             ></option>
           </select>
-          <button class="small-button" type="submit" th:text="#{catalog.add}">
+          <button id="small-button-add" class="small-button" type="submit" th:text="#{catalog.add}">
             Hinzufügen
           </button>
         </form>
       </div>
       <form method="post" th:action="@{/addSet}">
         <div style="text-align: center; margin-top: -25px">
-          <button class="small-button" type="submit" th:text="#{cart.addSet}">
+          <button id="small-button-add" class="small-button" type="submit" th:text="#{cart.addSet}">
             Garnitur hinzufügen
           </button>
         </div>
@@ -78,6 +97,7 @@
           <p th:text="#{cart.question}">
             Möchten Sie die Bestellung abholen oder liefern lassen?
           </p>
+          <div class="radio-group">
           <input
             type="radio"
             id="pickup"
@@ -99,7 +119,9 @@
             required
           />
           <label for="delivery" th:text="#{cart.deliver}">Liefern lassen</label
-          ><br />
+          >
+          </div>
+            <br />
         </form>
         <div style="margin-top: 15px">
           <h2 th:if="${deliveryOption == 'pickup'}" th:text="${totalprice}"></h2>
