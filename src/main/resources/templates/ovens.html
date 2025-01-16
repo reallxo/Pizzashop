@@ -11,10 +11,9 @@
       <div id="oven-container">
         <div class="oven" th:each="oven : ${ovens}">
           <h3 th:text="${oven.id}">Ofen</h3>
-          <p
-            th:text="${oven.status}"
-            th:classappend="'status-' + ${oven.status.toString().toLowerCase()}"
-          ></p>
+          <p th:text="#{'status.' + ${oven.status}}"
+             th:classappend="'status-' + ${oven.status.toString().toLowerCase()}"></p>
+          </p>
           <div th:switch="${oven.status}">
             <div th:case="${T(kickstart.ovens.Status).OCCUPIED}">
               <p th:if="${oven.remainingTime > 0}">
