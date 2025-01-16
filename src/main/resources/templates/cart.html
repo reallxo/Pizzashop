@@ -102,7 +102,7 @@
           ><br />
         </form>
         <div style="margin-top: 15px">
-          <h2 th:if="${deliveryOption == 'pickup'}" th:text="${totall}"></h2>
+          <h2 th:if="${deliveryOption == 'pickup'}" th:text="${totalprice}"></h2>
           <h2
             th:if="${deliveryOption == 'delivery'}"
             th:text="${cart.price}"
