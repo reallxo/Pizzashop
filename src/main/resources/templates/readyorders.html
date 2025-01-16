@@ -136,6 +136,26 @@
           </table>
         </div>
       </div>
+      <div style="text-align: center; margin-top: 10px">
+        <div class="container-buttons">
+          <a
+            class="small-button"
+            href="ovens.html"
+            th:href="@{/ovens}"
+            th:text="#{orders.ovens}"
+          >
+            Ready Orders
+          </a>
+          <a
+            class="small-button"
+            href="incomingorders.html"
+            th:href="@{/incoming_orders}"
+            th:text="#{incomingorders.title}"
+            style="margin-left: 15px"
+            >Incoming Orders</a
+          >
+        </div>
+      </div>
     </section>
   </body>
 </html>

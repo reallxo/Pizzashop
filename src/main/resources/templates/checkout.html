@@ -24,7 +24,7 @@
             Wir haben Ihnen eine Bestellbestätigung per E-Mail geschickt.
           </h3>
 
-          <div th:switch="${orderStatus}">
+          <div th:switch="${order.getCurrentOrderStatus()}">
             <p
               th:case="${T(kickstart.order.OrderStatus).PAID}"
               th:text="#{orders.paidMessage}"
@@ -71,7 +71,7 @@
             <button  
               type="submit"
               class="delete-button"
-              th:if="${orderStatusIsPaid}"
+              th:if="${order.getCurrentOrderStatus().PAID}"
               th:text="#{orders.cancel}"
               style="margin-bottom: 15px;"
             >
