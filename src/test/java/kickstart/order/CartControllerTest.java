@@ -18,6 +18,7 @@ import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.ui.Model;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap;
 
 import java.util.Iterator;
 import java.util.Map;
@@ -50,7 +51,7 @@ class CartControllerTest {
 		Cart cart = mock(Cart.class);
 		when(cart.isEmpty()).thenReturn(false);
 
-		String view = cartController.addToCart(item, cart);
+		String view = cartController.addToCart(item, cart, null);
 
 		assertEquals("redirect:/catalog", view);
 		verify(cart).addOrUpdateItem(eq(item), any());
@@ -60,9 +61,11 @@ class CartControllerTest {
     void testShowCart_EmptyCart() {
         when(cart.isEmpty()).thenReturn(true);
 
-        String view = cartController.showCart(model, cart);
+        var redirectAttr = new RedirectAttributesModelMap();
+        redirectAttr.addAttribute("cartEmpty", true);
+        String view = cartController.showCart(model, cart, redirectAttr);
 
-        assertEquals("redirect:/catalog", view);
+        assertEquals("redirect:catalog", view);
     }
 
     @Test
