@@ -6,24 +6,25 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 // See http://asciidoctor.org/docs/user-manual/#tables
 [option="headers"]
 |===
-|Woche |Max 1 |Max 2 |Sergey |Louis |Nam |Marius |Oliver |Clemens |Meeting
+|Woche |Maximilian |Max  |Sergey |Louis |Nam |Marius |Oliver |Clemens |Meeting
 |1  |60   |60   |60    |70   |150   |120     |60    |...  |100
 |2  |210   |240    |215    |200    |90    |200    |200    |...    |120  
-
 |3  |540   |120    |560    |200    |150    |240    |560    |420  |120   
-|4  |180   |180    |105    |300    |90    |105    |250    |360 |160   
-|5  |240   |400   |555    |600    |400    |240    |330    |330    |280    
-|6  |420   |200    |250    |200    |120    |120    |200    |180    |230    
-
+|4  |180   |180    |105    |300    |90    |110    |250    |360 |160   
+|5  |240   |400   |555    |600    |400    |320    |330    |330    |280    
+|6  |420   |200    |250    |200    |120    |150    |200    |180    |230    
 |7  |60   |60   |60    |80      |60   |60    |60    |180    |110    
 |8  |360   |200   |320    |150    |60     |120    |300    |180    |90     
 |9  |480   |400    |65    |200    |180    |60    |…    |180    |100   
-|10  |120   |…    |280    |380    |400    |…    |…    |180    |...    
-|11  |…   |…    |405    |…    |…    |…    |…    |150    |...    
-|12  |…   |…    |155    |…    |…    |…    |…    |240    |...    
+|10  |120   |…    |280    |380    |400    |240    |…    |180    |60    
+|11  |…   |…    |405    |…    |…    |120    |…    |150    |75    
+|12  |…   |…    |155    |…    |…    |180    |…    |240    |250  
+|Gesamt  |…   |…    |3030    |…    |…    |1900    |…    |2400    |1695    
+|Schnitt pro Woche  |…   |…    |253    |…    |…    |158    |…    |240    |141   
 |===
 
 Bitte tragen Sie am Ende des Praktikums noch folgende weitere Werte ein:
+
 Summe der Arbeitsstunden pro Student:
 
 SUMME(SPALTE(DevX))
