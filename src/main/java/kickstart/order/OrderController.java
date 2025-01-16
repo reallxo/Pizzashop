@@ -5,6 +5,7 @@ import kickstart.catalog.CatalogItem;
 import kickstart.catalog.ProductCatalog;
 import kickstart.customer.Customer;
 import kickstart.customer.CustomerManagement;
+
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.order.Order;
@@ -123,13 +124,8 @@ public class OrderController {
 		return "redirect:/ready_orders";
 	}
 
-	/**
-	 * Updates the status of a specific order to "in delivery" and redirects to the ready orders page
-	 *
-	 * @param orderNumber The number identifying the order to be updated
-	 */
-	@PostMapping("/start_Order_Delivery")
-	public String startOrderDelivery(Model model, @RequestParam("id") int orderNumber) {
+	@PostMapping("/different_action")
+	public String differentAction(Model model, @RequestParam("id") int orderNumber) {
 		OrderEntity movingOrder = null;
 		for (OrderEntity order : orderService.orders) {
 			if (order.getOrderNumber() == orderNumber) {

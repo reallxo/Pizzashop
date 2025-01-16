@@ -134,15 +134,6 @@ public class CartController {
 		return ("redirect:/cart");
 	}
 
-	/**
-	 * Updates the delivery option for the current {@link Cart}
-	 * Recalculates the total price based on the selected delivery option and applies a discount if applicable
-	 * Adds the updated total price and the delivery option to the redirect attributes
-	 *
-	 * @param deliveryOption       The selected delivery option.
-	 * @param redirectAttributes   Flash attributes to carry data to the redirected view
-	 * @param cart                 The current {@link Cart} containing items and prices
-	 */
 	@PostMapping("/updateDeliveryOption")
 	public String updateDeliveryOption(
 			@RequestParam("deliveryOption") String deliveryOption,   RedirectAttributes redirectAttributes,
@@ -153,9 +144,9 @@ public class CartController {
 		for (CartItem item : cart) {
 			if (item.getProductName().contains("Set")) {
 				ssetprice = item.getPrice();
-				redirectAttributes.addFlashAttribute("totalprice", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
+				redirectAttributes.addFlashAttribute("totall", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
 			} else {
-				redirectAttributes.addFlashAttribute("totalprice", cart.getPrice().multiply(0.9));
+				redirectAttributes.addFlashAttribute("totall", cart.getPrice().multiply(0.9));
 			}
 		}
 		redirectAttributes.addFlashAttribute("deliveryOption", deliveryOption);
@@ -172,7 +163,6 @@ public class CartController {
 	@GetMapping("/checkout")
 	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
 	public String buy(Model model) {
-
 		OrderStatus orderstatus = null;
 		var x = customerManagement.getCurrentSession().getCustomer().getUserAccount().getId().toString();
 
@@ -226,11 +216,10 @@ public class CartController {
 			}
 		}
 		if (order.isWillBePickedUp()) {
-			model.addAttribute("totalprice", totalprice);
+			model.addAttribute("totall", totalprice);
 		} else {
-			model.addAttribute("totalprice", order.getTotal());
+			model.addAttribute("totall", order.getTotal());
 		}
-		System.out.println(order.getCurrentOrderStatus());
 		model.addAttribute("order", order);
 		model.addAttribute("customer", customerManagement.getCurrentSession().getCustomer());
 		model.addAttribute("useraccount", customerManagement.getCurrentSession().getCustomer().getUserAccount());
@@ -337,9 +326,9 @@ public class CartController {
 		for (CartItem item : cart) {
 			if (item.getProductName().contains("Set")) {
 				ssetprice = item.getPrice();
-				model.addAttribute("totalprice", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
+				model.addAttribute("totall", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
 			} else {
-				model.addAttribute("totalprice", cart.getPrice().multiply(0.9));
+				model.addAttribute("totall", cart.getPrice().multiply(0.9));
 			}
 		}
 
