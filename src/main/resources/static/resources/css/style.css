@@ -475,7 +475,10 @@ div.login-wrapper {
 .container-buttons {
   gap: 15px;
 }
-
+.small-button:hover{
+  cursor: pointer; }
+.small-button-2:hover{
+  cursor: pointer;}
 .delete-button {
   font-size: 16px;
   font-weight: bold;
