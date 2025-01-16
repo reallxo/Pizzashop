@@ -28,6 +28,9 @@
   <body>
     <section layout:fragment="content">
       <h1 th:text="#{cart.title}"></h1>
+      <div style="text-align: center;">
+        <h2 th:if="${param.freeDrinkRemoved}" th:text="#{cart.freedrinkremoved}" style="text-align: center; margin-bottom: 60px; color: red;">Warenkorb leer!</h2>
+      </div>
       <table class="styled-table">
         <thead>
           <tr>

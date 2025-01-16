@@ -77,6 +77,7 @@ public class CartController {
 			return "redirect:";
 		}
 		if (cart.isEmpty()) {
+			redirectAttrs.addAttribute("addSetFirst", true);
 			return "redirect:/cart";
 		}
 		Product set = catalog.findItemByName(
@@ -111,10 +112,7 @@ public class CartController {
 	 *             updated
 	 */
 	@PostMapping("/add")
-	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart) {
-		if (item.getDisplayName().contains("Set") && cart.isEmpty()) {
-			return "redirect:/catalog";
-		}
+	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart, RedirectAttributes redirectAttr) {
 		cart.addOrUpdateItem(item, Quantity.of(1));
 		return "redirect:/catalog";
 	}
@@ -295,24 +293,29 @@ public class CartController {
 	 */
 	@GetMapping("/cart")
 	@PreAuthorize("hasAnyRole('BOSS','STAFF','CUSTOMER')")
-	public String showCart(Model model, @ModelAttribute Cart cart) {
+	public String showCart(Model model, @ModelAttribute Cart cart, RedirectAttributes redirectAttrs) {
 		if (cart.isEmpty()) {
-			return "redirect:/catalog";
-
+			redirectAttrs.addAttribute("cartEmpty", true);
+			return "redirect:catalog";
 		}
 		model.addAttribute("cart", cart);
 		boolean gratis = true;
 		for (CartItem item : cart) {
 			if (item.getProductName().contains("Set") && cart.get().count() == 1) {
-				cart.removeItem(item.getId());
+				redirectAttrs.addAttribute("addSetFirst", true);
+				return "redirect:catalog";
 			}
 			if (item.getProductName().contains("Gratis")) {
 				gratis = false;
 				if (cart.getPrice().isLessThan(Money.of(30, EURO))) {
 					cart.removeItem(item.getId());
+					redirectAttrs.addAttribute("freeDrinkRemoved", true);
+					return "redirect:cart";
 				}
 			}
 		}
+
+
 		if (cart.getPrice().isGreaterThanOrEqualTo(Money.of(30, EURO)) && gratis) {
 			model.addAttribute("gratis", true);
 			model.addAttribute("gratisdrinks",
