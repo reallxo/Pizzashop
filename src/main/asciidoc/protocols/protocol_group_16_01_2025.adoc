@@ -4,12 +4,12 @@ Treffen am 16.01.2025
 
 Ort:      online
 Beginn:   21:00
-Ende:     21:
+Ende:     23:30
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-tba
+-
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
@@ -36,7 +36,53 @@ __Teilnehmer:__
 [option="headers"]
 |===
 |Issue |Aufgabe |Status |Bemerkung
-|-     |-       |-      |-
+|#25     |Create coherent GUI                     |Closed |-
+|#29     |Useraccount Data Rework                     |Closed|-
+|#28     |Show loans of customers in "management" tab                |Closed|-
+|#30     |Improve user management                  |Closed|-
+|#32     |Attach Image to DisplayItem                   |Closed|-
+|#34     |Fix error messages in registration form overlapping                |Closed|-
+|#26     |Make it possible to complete orders                    |Closed |-
+|#36     |Add price bias to DisplayItems               |Closed |- 
+|#38     |Add session system                 |Closed |- 
+|#40     |Register screen not getting text from message.properties               |Closed|-
+|#43     |add Tests to customer package            |Closed|-
+|#44     |multiple inventories and catalog for different pizza stores               |Closed |-
+|#31     |Improve oven functionality                   |Closed |-
+|#51     |Track your order                 |Closed |-
+|#52     |Distinguish orders based on restaurant               |Closed |-
+|#53     |Cancel order                 |Closed |-
+|#55     |Navbar                |Closed |-
+|#56     |Upgrade UI                 |Closed |-
+|#57     |Display Revenue from the Last Calendar Week                 |Closed |-
+|#60     |Fix Staff View                 |Closed |-
+|#61     |Make Banner a little smaller  |Closed |-
+|#62     |Fix non existing error page                  |Closed |-
+|#64     |Improve table views               |Closed |-
+|#70     |Show current location on page                   |Closed|- 
+|#71     |display oven overflow               |Closed |-
+|#76     |fix my account view                  |Closed |-
+|#77     |fix register view                |Closed |-
+|#78     |fix nav bar               |Closed |-
+|#80     |Fix revenue               |Closed |-
+|#84     |Delete My Account button                  |Closed |-
+|#85     |Free Drink at 30€ Total                  |Closed |-
+|#86     |Fix Management View                 |Closed |-
+|#87     |10% Off on Order Pickup                  |Closed |-
+|#88     |Show Current Location                |Closed |-
+|#89     |Fix Crash Too Long Username & Too Big Inventory Numbers                    |Closed |-
+|#93     |Change UI of Paid Order                |Closed |-
+|#97     |Add Filter Options to Management User Overview & Sorting Optionss                |Closed |-
+|#99     |Empty cart between locations              |Closed |-
+|#101     |Display correct product name                 |Closed |-
+|#105     |Better redirect after choice of location               |Closed |-
+|#106     |Ovens: enum values as message properties               |Closed |-
+|#108     |Add error message when user needs to choose a location             |Closed |-
+|#110     |Fix UI on Catalog & general changes to UI                |Closed |-
+|#27     |Borrow set and calculate caution                    |Closed |-
+|#111     |Display product names correctly                 |Closed |-
+|#115     |improve controller test coverage                |Closed |-
+|#118     |add tests                 |Closed |-
 |===
 
 
@@ -50,11 +96,4 @@ Morgen soll alles fertig sein. Es fehlen wie gesagt nur noch kleine Änderungen 
 [option="headers"]
 |===
 |Issue |Titel |Beschreibung |Verantwortlicher |Status
-|#25     |Create coherent GUI      |GUI isn't coherent            |Louis                |Planned
-|#26     |Make it possible to complete orders     |Orders can't get finished right now, they are only 'paid' but not delivered etc.          |Maximilian und Max                |Planned
-|#27     |Borrow set and calculate caution      |Add possibility to rent 'Essgarnitur' for 15€           |Oliver, Clemens und Maximilian                |Planned
-|#29     |Useraccount Data Rework      |Multiple changes for the account settings, details on the issue page           |Sergey und Marius                |Planned
-|#30     |Improve user management     |Multiple changes for the user management settings, details on the issue page           |Oliver               |Planned
-|#31     |Improve oven functionality     |Multiple changes for the oven functionality, details on the issue page           |Oliver                |Planned
-|#32     |Attach Image to DisplayItem     |Add a link between DisplayItems and pictures and Change UI accordingly       |Oliver                |Planned
 |===
