@@ -1,15 +1,15 @@
 = Protokoll Gruppe 30
 
-Treffen am 19.12.2024
+Treffen am 07.01.2025
 
 Ort:      online
-Beginn:   21:00
-Ende:     21:30
+Beginn:   19:00
+Ende:     20:00
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-07.01.2025, 19 Uhr, online
+08.01.2025, 13 Uhr, SE2/102
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
@@ -24,11 +24,9 @@ __Teilnehmer:__
 - Oliver Fritz
 
 == Bemerkungen
-- letzte Schritte zur Abgabe an die andere Gruppe
-- kleinere Besprechungen und Upload
-- Deadline ist bis Freitag
-- alles soll in eine ZIP-Datei, das Pflichtenheft als PDF, Anwendung als JAR (vorher testen), Textdatei mit Passwörtern, Hinweisen, unfertigen Muss-Kriterien usw.
-- Crosstesting Report: Gruppe 13 ersetzen, gesammelt alle Kritikpunkte uä. eintragen, danach in den Datashare Ordner laden, bis Ende der Ferien
+- Zusammentragen aller Bemerkungen und Hinweise die an die andere Gruppe gegeben werden sollen
+- Beratung und Upload was letztendlich abgegeben wird
+- kurze Besprechung was uns die andere Gruppe für Hinweise gegeben hat und Aufgabenverteilung wie und wer diese Aufgaben übernimmt
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -43,7 +41,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Projekt ist praktisch bereit an die andere Gruppe weitergegeben zu werden, letzter Feinschliff und dann pünktliche Abgabe.
+Verbesserungsvorschläge der anderen Gruppe wurden analysiert und sollen umgesetzt werden. Morgen wird der Kundenwunsch mitgeteilt, der dann umgesetzt werden soll.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
