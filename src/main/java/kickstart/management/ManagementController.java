@@ -62,7 +62,7 @@ public class ManagementController {
 		model.addAttribute("revenueLastWeek", orderService.getRevenueLastWeek(location));
 		model.addAttribute("revenueThisWeek", orderService.getRevenueThisWeek(location));
 		model.addAttribute("overloadCount", ovenManager.getOverloadCount(location.toString()));
-		return "redirect:/management?sortBy=" + sortBy + "&filterType=" + filterType;
+		return "management";
 	}
 
 	@PostMapping("/management/promote")
