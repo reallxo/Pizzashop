@@ -18,7 +18,7 @@ import org.springframework.data.util.Streamable;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-class ManagementControllerTest {
+class ManagementControllerUnitTest {
 
     @Mock
     private CustomerManagement customerManagement;
