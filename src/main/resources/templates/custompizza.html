@@ -5,7 +5,30 @@
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
   layout:decorate="~{layout.html}"
 >
-  <head> </head>
+  <head>
+  <style>
+    #small-button-add:hover{
+      cursor: pointer;
+      background-color: #499f75;
+      color: white;
+    }
+    #small-button-add-cart:hover{
+      cursor: pointer;
+
+      background-color: #30694d;
+      color: white;
+    }
+    #small-button-remove:hover{
+      cursor: pointer;
+      background-color: #e53524;
+      color: white;}
+    #small-button-discard:hover{
+      cursor: pointer;
+      background-color: #81130a;
+      color: white;
+    }
+  </style>
+  </head>
   <body>
     <section layout:fragment="content">
       <h1 th:text="#{custompizza.title}"></h1>
@@ -28,6 +51,7 @@
             <td>
               <form th:action="@{/custompizza_changequantity}" method="post">
                 <button
+                  id="small-button-add"
                   type="submit"
                   class="small-button"
                   th:text="#{custompizza.incrementquantity}"
@@ -39,6 +63,7 @@
             <td>
               <form th:action="@{/custompizza_changequantity}" method="post">
                 <button
+                  id="small-button-remove"
                   type="submit"
                   class="small-button"
                   th:text="#{custompizza.decrementquantity}"
@@ -60,6 +85,7 @@
       <div style="text-align: center">
         <form method="post" th:action="@{/custompizza_addtocart}">
           <button
+            id="small-button-add-cart"
             class="small-button"
             type="submit"
             th:text="#{custompizza.addtocart}"
@@ -68,6 +94,7 @@
         <form method="post" th:action="@{/custompizza_cancel}">
           <div style="margin-top: 15px">
             <button
+              id="small-button-discard"
               class="small-button"
               type="submit"
               th:text="#{custompizza.discard}"

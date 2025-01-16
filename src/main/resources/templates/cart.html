@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html
   xmlns:th="http://www.thymeleaf.org"
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
@@ -6,6 +6,24 @@
 >
   <head>
     <title th:text="#{cart.title}">Warenkorb</title>
+    <style>
+      #small-button-remove:hover{
+        cursor: pointer;
+        background-color: #e53524;
+        color: white;}
+      #small-button-add:hover{
+        cursor: pointer;
+        background-color: #499f75;
+        color: white;
+      }
+      .radio-group{
+        text-align: left;
+        transform: translateX(48vw);
+      }
+      .radio-group:hover{
+        cursor: pointer;
+      }
+    </style>
   </head>
   <body>
     <section layout:fragment="content">
@@ -28,6 +46,7 @@
               <form method="post" th:action="@{/cart}">
                 <input type="hidden" name="item" th:value="${item.id}" />
                 <button
+                  id="small-button-remove"
                   class="small-button"
                   type="submit"
                   th:text="#{cart.remove}"
@@ -40,75 +59,95 @@
         </tbody>
       </table>
       <br />
-      <form th:if="${gratis == true}" method="post" th:action="@{/addFreeDrink}">
-      <p th:text="#{cart.freedrink}"></p>
-      <select name="item" id="item">
-        <option th:each="drink : ${gratisdrinks}" th:value="${drink.id}" th:text="${drink.getDisplayName()}"></option>
-      </select>
-        <button class="small-button" type="submit" th:text="#{catalog.add}">
-          Hinzufügen
-        </button>
-      </form>
+      <div
+        th:if="${gratis == true}"
+        style="text-align: center; margin-bottom: 50px"
+      >
+        <form
+          th:if="${gratis == true}"
+          method="post"
+          th:action="@{/addFreeDrink}"
+        >
+          <p th:text="#{cart.freedrink}"></p>
+          <select
+            style="font-weight: bold; font-size: 15px"
+            name="item"
+            id="item"
+          >
+            <option
+              th:each="drink : ${gratisdrinks}"
+              th:value="${drink.id}"
+              th:text="${drink.getDisplayName()}"
+            ></option>
+          </select>
+          <button id="small-button-add" class="small-button" type="submit" th:text="#{catalog.add}">
+            Hinzufügen
+          </button>
+        </form>
+      </div>
       <form method="post" th:action="@{/addSet}">
-        <div style="text-align: center">
-          <button class="small-button" type="submit" th:text="#{cart.addSet}">
+        <div style="text-align: center; margin-top: -25px">
+          <button id="small-button-add" class="small-button" type="submit" th:text="#{cart.addSet}">
             Garnitur hinzufügen
           </button>
         </div>
       </form>
-      <form action="/updateDeliveryOption" method="post">
-        <p th:text="#{cart.question}">
-          Möchten Sie die Bestellung abholen oder liefern lassen?
-        </p>
-        <input
-          type="radio"
-          id="pickup"
-          name="deliveryOption"
-          value="pickup"
-          th:checked="${deliveryOption == 'pickup'}"
-          onchange="this.form.submit()"
-          required
-        />
-        <label for="pickup" th:text="#{cart.pickup}">Abholen</label><br />
+      <div style="text-align: center; margin-top: 15px">
+        <form action="/updateDeliveryOption" method="post">
+          <p th:text="#{cart.question}">
+            Möchten Sie die Bestellung abholen oder liefern lassen?
+          </p>
+          <div class="radio-group">
+          <input
+            type="radio"
+            id="pickup"
+            name="deliveryOption"
+            value="pickup"
+            th:checked="${deliveryOption == 'pickup'}"
+            onchange="this.form.submit()"
+            required
+          />
+          <label for="pickup" th:text="#{cart.pickup}">Abholen</label><br />
 
-        <input
-          type="radio"
-          id="delivery"
-          name="deliveryOption"
-          value="delivery"
-          th:checked="${deliveryOption == 'delivery'}"
-          onchange="this.form.submit()"
-          required
-        />
-        <label for="delivery" th:text="#{cart.deliver}">Liefern lassen</label
-        ><br />
-      </form>
-      <div style="margin-top: 15px">
-        <h2
-          th:if="${deliveryOption == 'pickup'}"
-          th:text="${totall}"></h2>
-        <h2
-          th:if="${deliveryOption == 'delivery'}"
-          th:text="${cart.price}"
-        ></h2>
+          <input
+            type="radio"
+            id="delivery"
+            name="deliveryOption"
+            value="delivery"
+            th:checked="${deliveryOption == 'delivery'}"
+            onchange="this.form.submit()"
+            required
+          />
+          <label for="delivery" th:text="#{cart.deliver}">Liefern lassen</label
+          >
+          </div>
+            <br />
+        </form>
+        <div style="margin-top: 15px">
+          <h2 th:if="${deliveryOption == 'pickup'}" th:text="${totall}"></h2>
+          <h2
+            th:if="${deliveryOption == 'delivery'}"
+            th:text="${cart.price}"
+          ></h2>
+        </div>
+        <br />
+
+        <form action="/processbeforecheckout" method="post">
+          <input
+            type="hidden"
+            name="deliveryOption"
+            th:value="${deliveryOption}"
+          />
+          <button
+            th:if="${deliveryOption == 'delivery'} or ${deliveryOption == 'pickup'}"
+            thtype="submit"
+            class="small-button"
+            th:text="#{cart.buy}"
+          >
+            Kaufen
+          </button>
+        </form>
       </div>
-      <br />
-
-      <form action="/processbeforecheckout" method="post">
-        <input
-          type="hidden"
-          name="deliveryOption"
-          th:value="${deliveryOption}"
-        />
-        <button
-          th:if="${deliveryOption == 'delivery'} or ${deliveryOption == 'pickup'}"
-          thtype="submit"
-          class="small-button"
-          th:text="#{cart.buy}"
-        >
-          Kaufen
-        </button>
-      </form>
     </section>
   </body>
 </html>

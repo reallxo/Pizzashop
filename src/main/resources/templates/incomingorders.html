@@ -41,25 +41,23 @@
           </tr>
         </tbody>
       </table>
-      <div style="display: flex; justify-content: center">
-        <div style="text-align: center; margin: 10px">
+      <div style="text-align: center">
+        <div class="container-buttons">
           <a
             class="small-button"
             href="ovens.html"
             th:href="@{/ovens}"
             th:text="#{orders.ovens}"
             >Ovens</a
-          >
-        </div>
-        <div style="text-align: center; margin: 10px">
           <a
+            style="margin-left: 15px"
             class="small-button"
-            href="ready_orders.html"
+            href="readyorders.html"
             th:href="@{/ready_orders}"
             th:text="#{order.readyOrder}"
+            >Ovens</a
           >
-            Ready Orders
-          </a>
+        </div>
       </div>
     </section>
   </body>

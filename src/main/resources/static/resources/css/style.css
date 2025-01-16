@@ -34,7 +34,7 @@ img,
 [onclick],
 input[type="button"],
 input[type="submit"] {
-    pointer !important;
+    cursor: pointer !important;
 }
 input {
   cursor: text !important;
@@ -69,10 +69,27 @@ header img {
 }
 h1 {
   font-size: 3em;
-  line-height: 3.2em;
+  line-height: 2.5em;
   text-align: center;
   color: black;
 }
+
+.location-header {
+  display: block;
+  font-size: 2em;
+  margin-top: 0em;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  font-weight: bold;
+  color: white;
+}
+.location-header:hover{
+    text-shadow: 0 0 10px rgb(227, 227, 227);
+    cursor: pointer; 
+}
+
+
 #intro h2 {
   margin-left: 20px;
 }
@@ -120,10 +137,10 @@ main p {
   top: -3vh;
 }
 .flex-item img {
-  width: 240px; /* you can use % */
+  width:340px; /* you can use % */
   height: auto;
   border-radius: 0px;
-  border: 0px solid var(--base-clr);
+  border: 1x solid var(--base-clr);
 }
 .flex-item h3 {
   text-align: center;
@@ -152,6 +169,7 @@ main p {
   display: flex;
   gap: 2vw;
   position: absolute;
+  margin: 2em;
 }
 .socials a {
   background-color: white;
@@ -200,14 +218,13 @@ main p {
 
 #logout-button button {
   padding: 20px;
-  border: none;
   border-radius: 0px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
-  top: -12vh;
-  right: -180vh;
+  top: -9vh;
+  left: 90%;
   font-size: 20px;
   font-weight: 700;
   background-color: black;
@@ -362,7 +379,7 @@ div.login-wrapper {
   height: 50px;
   border-radius: 1000px;
   font-size: 20px;
-  border: 1;
+  border: 1px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -445,14 +462,23 @@ div.login-wrapper {
   font-size: 16px;
   background-color: #d8d8d8;
   padding: 12px 28px;
+  border-width: 1px;
 }
 .small-button-2 {
   font-size: 16px;
   background-color: #d8d8d8;
   padding: 6px 28px;
+  border-width: 1px;
   margin-top: 10px;
 }
 
+.container-buttons {
+  gap: 15px;
+}
+.small-button:hover{
+  cursor: pointer; }
+.small-button-2:hover{
+  cursor: pointer;}
 .delete-button {
   font-size: 16px;
   font-weight: bold;

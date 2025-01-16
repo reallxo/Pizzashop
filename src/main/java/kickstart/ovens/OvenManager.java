@@ -1,6 +1,7 @@
 package kickstart.ovens;
 
 import kickstart.order.OrderLineEntity;
+import kickstart.order.OrderService;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -10,10 +11,13 @@ import java.util.HashMap;
 public class OvenManager {
 	private HashMap<String, ArrayList<Oven>> ovensByLocation;
 	private HashMap<String,Integer> ovensOverload;
+	private OrderService orderService;
 
-	public OvenManager() {
+	public OvenManager(OrderService orderService) {
 		this.ovensByLocation = new HashMap<>();
 		this.ovensOverload = new HashMap<String, Integer>();
+		this.orderService = orderService;
+
 		/**
 		 * initialize oven hashmap by location, every location starts with 4 ovens
 		 */
@@ -127,7 +131,8 @@ public class OvenManager {
 
 	public void checkOverload(String location) {
 		ArrayList<Oven> ovens = getOvenListForLocation(location);
-		if(!isOvenRemovable(location)) {
+		OrderLineEntity orderLine = orderService.getNextPizza();
+		if(!isOvenAvailable(location) && orderLine != null) {
 			ovensOverload.put(location, ovensOverload.get(location) + 1);
 		}
 	}

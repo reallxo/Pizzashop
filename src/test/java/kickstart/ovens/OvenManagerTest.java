@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import kickstart.order.OrderLineEntity;
+import kickstart.order.OrderService;
 
 import java.util.ArrayList;
 import java.util.NoSuchElementException;
@@ -12,10 +13,13 @@ import java.util.NoSuchElementException;
 class OvenManagerTest {
 
 	private OvenManager ovenManager;
+	private OrderService orderServiceMock; // Mock für OrderService
 
 	@BeforeEach
 	void setUp() {
-		ovenManager = new OvenManager();
+		// Mock für OrderService erstellen
+		orderServiceMock = Mockito.mock(OrderService.class);
+		ovenManager = new OvenManager(orderServiceMock);
 	}
 
 	@Test
@@ -87,14 +91,23 @@ class OvenManagerTest {
 
 	@Test
 	void testCheckOverload() {
+		// Keine Pizzen in der Warteschlange → Überlastung bleibt bei 0
+		Mockito.when(orderServiceMock.getNextPizza()).thenReturn(null);
 		ovenManager.checkOverload("Suedvorstadt");
 		assertEquals(0, ovenManager.getOverloadCount("Suedvorstadt"));
 
+		// Jetzt eine Pizza in der Warteschlange simulieren
 		OrderLineEntity orderLine = Mockito.mock(OrderLineEntity.class);
-		ovenManager.occupyOven("Suedvorstadt", orderLine);
-		ovenManager.checkOverload("Suedvorstadt");
+		Mockito.when(orderServiceMock.getNextPizza()).thenReturn(orderLine);
 
-		assertEquals(0, ovenManager.getOverloadCount("Suedvorstadt"));
+		// Alle Öfen besetzen
+		for (int i = 0; i < 4; i++) {
+			ovenManager.occupyOven("Suedvorstadt", i + 1, orderLine);
+		}
+
+		// Jetzt sollte eine Überlastung erkannt werden
+		ovenManager.checkOverload("Suedvorstadt");
+		assertEquals(1, ovenManager.getOverloadCount("Suedvorstadt"));
 	}
 
 	@Test
