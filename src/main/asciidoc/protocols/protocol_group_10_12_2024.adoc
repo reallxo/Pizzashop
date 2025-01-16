@@ -73,4 +73,9 @@ Account:
 |#26     |Make it possible to complete orders     |Orders can't get finished right now, they are only 'paid' but not delivered etc.          |Maximilian und Max                |Planned
 |#27     |Borrow set and calculate caution      |Add possibility to rent 'Essgarnitur' for 15€           |Oliver, Clemens und Maximilian                |Planned
 |#31     |Improve oven functionality     |Multiple changes for the oven functionality, details on the issue page           |Oliver                |Planned
+|#36     |Add price bias to DisplayItems    |Add price bias to DisplayItems           |Oliver                |Planned
+|#38     |Add session system    |Add session system           |Oliver                |Planned
+|#40     |Register screen not getting text from message.properties    |Register screen not getting text from message.properties          |Louis                |Planned
+|#43     |add Tests to customer package    |add Tests to customer package          |Sergey und Marius                |Planned
+|#44     |multiple inventories and catalog for different pizza stores    |multiple inventories and catalog for different pizza stores          |Clemens                |Planned
 |===
