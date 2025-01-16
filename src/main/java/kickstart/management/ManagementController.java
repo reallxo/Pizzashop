@@ -51,8 +51,6 @@ public class ManagementController {
 		List<Customer> customers_sorted = customerManagement.getAllCustomersSortedBy(sortBy);
 		List<Customer> customers_filtered_sorted = customerManagement.filterCustomers(filterType, customers_sorted);
 
-		System.out.println("filtertyp im controller: " + filterType);
-
 		model.addAttribute("customers", customers_filtered_sorted);
 		model.addAttribute("sortBy", sortBy);
 		model.addAttribute("filterType", filterType);

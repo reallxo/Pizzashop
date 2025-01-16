@@ -1,11 +1,18 @@
 package kickstart.management;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+import java.util.List;
+
 import kickstart.customer.Customer;
 import kickstart.customer.CustomerManagement;
+import kickstart.customer.Session;
 import kickstart.customer.Customer.CustomerIdentifier;
 import kickstart.order.OrderService;
 import kickstart.ovens.OvenManager;
@@ -14,9 +21,11 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.util.Streamable;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.ui.Model;
 
 class ManagementControllerUnitTest {
 
@@ -32,12 +41,43 @@ class ManagementControllerUnitTest {
     @InjectMocks
     private ManagementController managementController;
 
+    @Mock
+    private Model model;
+
     private MockMvc mockMvc;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
         mockMvc = MockMvcBuilders.standaloneSetup(managementController).build();
+    }
+
+    @Test
+    void testManagementPage() {
+        Session mockSession = mock(Session.class);
+        UserAccount mockUserAccount = mock(UserAccount.class);
+
+        when(customerManagement.getCurrentSession()).thenReturn(mockSession);
+        when(mockSession.getLocation()).thenReturn(Customer.Location.NEUTSTADT);
+
+        List<Customer> mockCustomers = List.of(new Customer(mockUserAccount, "test-address", "123456789010")); // Beispielkunden
+        when(customerManagement.getAllCustomersSortedBy("name")).thenReturn(mockCustomers);
+        when(customerManagement.filterCustomers("none", mockCustomers)).thenReturn(mockCustomers);
+
+        Model model = mock(Model.class);
+
+        String view = managementController.management("name", "none", model, null);
+
+        assertEquals("management", view);
+
+        verify(model).addAttribute("customers", mockCustomers);
+        verify(model).addAttribute("sortBy", "name");
+        verify(model).addAttribute("filterType", "none");
+        verify(model).addAttribute(eq("currentWeek"), anyInt());
+        verify(model).addAttribute(eq("revenueLastWeek"), any());
+        verify(model).addAttribute(eq("revenueThisWeek"), any());
+        verify(model).addAttribute(eq("overloadCount"), any());
+        verify(model).addAttribute(eq("ovens"), any());
     }
 
     @Test
