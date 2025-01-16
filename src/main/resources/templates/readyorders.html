@@ -41,7 +41,7 @@
                 <td class="incoming-order-cell">
                   <form
                     th:if="${order.currentOrderStatus == T(kickstart.order.OrderStatus).READY}"
-                    th:action="@{/different_action}"
+                    th:action="@{/start_Order_Delivery}"
                     method="post"
                   >
                     <input

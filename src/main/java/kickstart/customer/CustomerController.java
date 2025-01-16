@@ -9,6 +9,7 @@ import kickstart.order.OrderService;
 import java.util.ArrayList;
 import java.util.List;
 
+import kickstart.order.OrderStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -106,19 +107,40 @@ public class CustomerController {
 			}
 		});
 		boolean order = false;
-		if (orderService.findOrder(customer.getUserAccount().getId().toString()) == null
-				&& orderService.findCompletedOrder(customer.getUserAccount().getId().toString()) == null) {
-			order = false;
-		} else {
-			OrderEntity cancel = orderService.findCompletedOrder(customer.getUserAccount().getId().toString());
-			if (cancel == null) {
-				order = true;
-			} else {
-				if (cancel.isCanceled()) {
-					order = true;
+
+		var x = customer.getUserAccount().getId().toString();
+		OrderEntity lastMatchingOrder = null;
+
+		for (OrderEntity curOrder : orderService.getOrders()) {
+			String userId;
+			try {
+				userId = curOrder.getUserAccountIdentifier().toString();
+			} catch (NullPointerException e) {
+				continue;
+			}
+			if (userId.equals(x)) {
+				lastMatchingOrder = curOrder;
+			}
+		}
+
+		if (lastMatchingOrder == null) {
+
+			for (OrderEntity curOrder : orderService.getCompletedOrders()) {
+				String userId;
+				try {
+					userId = curOrder.getUserAccountIdentifier().toString();
+				} catch (NullPointerException e) {
+					continue;
+				}
+				if (userId.equals(x)) {
+					lastMatchingOrder = curOrder;
 				}
 			}
 		}
+
+		order = lastMatchingOrder != null && !lastMatchingOrder.getCurrentOrderStatus().equals(OrderStatus.CANCELLED);
+
+
 		model.addAttribute("order", order);
 		model.addAttribute("customer_firstname", customer.getUserAccount().getFirstname());
 		model.addAttribute("customer_lastname", customer.getUserAccount().getLastname());

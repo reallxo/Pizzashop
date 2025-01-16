@@ -171,7 +171,7 @@ public class OrderEntity extends Order {
 	}
 
 	public MonetaryAmount getTotalPrice() {
-		return totalPrice;
+		return totalPrice.add(bias);
 	}
 
 	public void setTotalPrice(MonetaryAmount totalPrice) {
@@ -296,7 +296,7 @@ public class OrderEntity extends Order {
 
 	@Override
 	public MonetaryAmount getTotal() {
-		return super.getTotal().add(bias);
+		return super.getTotal();
 	}
 
 	/**
