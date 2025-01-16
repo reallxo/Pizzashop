@@ -36,29 +36,6 @@ __Teilnehmer:__
 [option="headers"]
 |===
 |Issue |Aufgabe |Status |Bemerkung
-|#25     |Create coherent GUI                     |Closed |-
-|#29     |Useraccount Data Rework                     |Closed|-
-|#28     |Show loans of customers in "management" tab                |Closed|-
-|#30     |Improve user management                  |Closed|-
-|#32     |Attach Image to DisplayItem                   |Closed|-
-|#34     |Fix error messages in registration form overlapping                |Closed|-
-|#26     |Make it possible to complete orders                    |Closed |-
-|#36     |Add price bias to DisplayItems               |Closed |- 
-|#38     |Add session system                 |Closed |- 
-|#40     |Register screen not getting text from message.properties               |Closed|-
-|#43     |add Tests to customer package            |Closed|-
-|#44     |multiple inventories and catalog for different pizza stores               |Closed |-
-|#31     |Improve oven functionality                   |Closed |-
-|#51     |Track your order                 |Closed |-
-|#52     |Distinguish orders based on restaurant               |Closed |-
-|#53     |Cancel order                 |Closed |-
-|#55     |Navbar                |Closed |-
-|#56     |Upgrade UI                 |Closed |-
-|#57     |Display Revenue from the Last Calendar Week                 |Closed |-
-|#60     |Fix Staff View                 |Closed |-
-|#61     |Make Banner a little smaller  |Closed |-
-|#62     |Fix non existing error page                  |Closed |-
-|#64     |Improve table views               |Closed |-
 |#70     |Show current location on page                   |Closed|- 
 |#71     |display oven overflow               |Closed |-
 |===
