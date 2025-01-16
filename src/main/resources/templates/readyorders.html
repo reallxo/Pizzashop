@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html
   xmlns:th="http://www.thymeleaf.org"
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
@@ -41,7 +41,7 @@
                 <td class="incoming-order-cell">
                   <form
                     th:if="${order.currentOrderStatus == T(kickstart.order.OrderStatus).READY}"
-                    th:action="@{/start_Order_Delivery}"
+                    th:action="@{/different_action}"
                     method="post"
                   >
                     <input

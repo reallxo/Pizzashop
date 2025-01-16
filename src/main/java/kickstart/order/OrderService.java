@@ -257,7 +257,6 @@ public class OrderService {
 		movingOrder.setPickup();
 		completedOrders.add(movingOrder);
 		orders.remove(movingOrder);
-		System.out.println(movingOrder.getCurrentOrderStatus());
 	}
 
 	/**

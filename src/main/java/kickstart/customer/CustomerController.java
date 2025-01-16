@@ -9,7 +9,6 @@ import kickstart.order.OrderService;
 import java.util.ArrayList;
 import java.util.List;
 
-import kickstart.order.OrderStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -106,20 +105,20 @@ public class CustomerController {
 				}
 			}
 		});
-
 		boolean order = false;
-
-		OrderEntity openOrder = orderService.findOrder(customer.getUserAccount().getId().toString());
-		if (openOrder != null) {
-			order = true;
+		if (orderService.findOrder(customer.getUserAccount().getId().toString()) == null
+				&& orderService.findCompletedOrder(customer.getUserAccount().getId().toString()) == null) {
+			order = false;
 		} else {
-
-			OrderEntity completedOrder = orderService.findCompletedOrder(customer.getUserAccount().getId().toString());
-			if (completedOrder != null && !completedOrder.getCurrentOrderStatus().equals(OrderStatus.CANCELLED)) {
+			OrderEntity cancel = orderService.findCompletedOrder(customer.getUserAccount().getId().toString());
+			if (cancel == null) {
 				order = true;
+			} else {
+				if (cancel.isCanceled()) {
+					order = true;
+				}
 			}
 		}
-
 		model.addAttribute("order", order);
 		model.addAttribute("customer_firstname", customer.getUserAccount().getFirstname());
 		model.addAttribute("customer_lastname", customer.getUserAccount().getLastname());
