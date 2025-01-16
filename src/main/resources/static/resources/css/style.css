@@ -34,7 +34,7 @@ img,
 [onclick],
 input[type="button"],
 input[type="submit"] {
-    pointer !important;
+    pointer: !important;
 }
 input {
   cursor: text !important;
