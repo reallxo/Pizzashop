@@ -29,23 +29,6 @@ public class OrderLineEntity {
 	private final int numberOrder;
 
 	/**
-	 * Removes location's name from productName
-	 * 
-	 * @param orderLine   Salespoint's OrderLine whose values are copied
-	 * @param numberOrder number of order the orderLineEntity belongs to
-	 */
-
-	OrderLineEntity(OrderLine orderLine, int numberOrder) {
-		iD = UUID.randomUUID().toString();
-		String name = orderLine.getProductName();
-		String displayName = name.substring(name.indexOf("stadt") + 5);
-		this.productName = displayName.trim();
-		productId = orderLine.getProductIdentifier();
-		quantity = orderLine.getQuantity().getAmount().intValue();
-		this.numberOrder = numberOrder;
-	}
-
-	/**
 	 * This constructor's purpose is to clone the values of an already existing
 	 * orderLineEntity but setting its quantity to 1
 	 * <p>
@@ -64,15 +47,7 @@ public class OrderLineEntity {
 		this.numberOrder = numberOrder;
 	}
 
-	/**
-	 * Constructor is not supposed to be used, but is relevant for existing tests
-	 *
-	 * @param productId   product id
-	 * @param displayName product name
-	 * @param quantity    product quantity
-	 * @param numberOrder number of order the entity belongs to
-	 */
-	@Deprecated
+
 	public OrderLineEntity(Product.ProductIdentifier productId, String displayName, int quantity, int numberOrder) {
 		iD = UUID.randomUUID().toString();
 		this.productId = productId;

@@ -6,10 +6,12 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.order.Cart;
+import org.salespointframework.order.CartItem;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Metric;
 import org.salespointframework.useraccount.UserAccount;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -31,11 +33,15 @@ class OrderEntityTest {
 		orderLineTest1 = new OrderLineEntity(product1.getId(), product1.getName(), 2, 1);
 		orderLineTest2 = new OrderLineEntity(product2.getId(), product2.getName(), 2, 1);
 
+		ArrayList<CartItem> cartItems = new ArrayList<>();
 		Cart cart = new Cart();
 		cart.addOrUpdateItem(product1, orderLineTest1.getQuantity());
 		cart.addOrUpdateItem(product2, orderLineTest2.getQuantity());
 		cart.addItemsTo(orderTest);
-		orderTest.pay();
+		for(CartItem item : cart) {
+			cartItems.add(item);
+		}
+		orderTest.pay(cartItems);
 	}
 
 	@AfterEach
