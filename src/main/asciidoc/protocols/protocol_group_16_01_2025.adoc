@@ -1,20 +1,19 @@
 = Protokoll Gruppe 30
 
-Treffen am 08.01.2025
+Treffen am 16.01.2025
 
-Ort:      SE2/102
-Beginn:   13:00
-Ende:     13:15
+Ort:      online
+Beginn:   21:00
+Ende:     21:
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-14.01.2025, 19 Uhr, online
+tba
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
-- Simon Minch (Tutor/Kunde)
 - Sergey Kreis (Scrum Master)
 - Clemens Böse
 - Khanh Nam Ha
@@ -25,11 +24,9 @@ __Teilnehmer:__
 - Oliver Fritz
 
 == Bemerkungen
-- Kundenwunsch: In der Leiste mit Kundendaten, eingehenden Bestellungen etc. soll man filtern und sortieren können, z.B. nach Anfangsbuchstaben
-- Checkfelder zum filtern
-- Testabdeckung muss wieder auf über 60%
-- Präsentation soll nicht zu stark vom Endprodukt abweichen
-- Termin am 05.02.2025. 3. DS
+- nochmal ein paar neu aufgetretene Probleme beheben
+- Test Coverage nochmal erhöht
+- finale Änderungen
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -44,7 +41,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Kundenwunsch muss umgesetzt werden, außerdem weitere Kritikpunkte die angegangen werden soll. Bis Freitag soll das Projekt endgültig werden sein. Es muss auch die Präsentation noch fertiggestellt werden und sämtliche Dokumentationsdateien.
+Morgen soll alles fertig sein. Es fehlen wie gesagt nur noch kleine Änderungen um die wir uns gerade kümmern.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
