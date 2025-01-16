@@ -59,8 +59,8 @@ __Teilnehmer:__
 |#61     |Make Banner a little smaller  |Closed |-
 |#62     |Fix non existing error page                  |Closed |-
 |#64     |Improve table views               |Closed |-
-|#70     |Show current location on page                   |Planned|- 
-|#71     |display oven overflow               |Planned |-
+|#70     |Show current location on page                   |Closed|- 
+|#71     |display oven overflow               |Closed |-
 |===
 
 
