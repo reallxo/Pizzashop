@@ -171,7 +171,7 @@ public class OrderEntity extends Order {
 	}
 
 	public MonetaryAmount getTotalPrice() {
-		return totalPrice;
+		return totalPrice.add(bias);
 	}
 
 	public void setTotalPrice(MonetaryAmount totalPrice) {
@@ -187,6 +187,36 @@ public class OrderEntity extends Order {
 	 * @throws IllegalStateException if the state is not OPEN, e.g. if it is already
 	 *                               PAID.
 	 */
+
+	public void pay() {
+		if (super.getOrderLines().isEmpty()) {
+			return;
+		}
+		if (orderStatus != OrderStatus.OPEN) {
+			throw new IllegalStateException("Status OPEN expected.");
+		}
+		this.totalPrice = super.getTotal();
+		if (isWillBePickedUp()) {
+
+			MonetaryAmount ssetprice;
+
+			for (OrderLine orderline : super.getOrderLines()) {
+				if (orderline.getProductName().contains("Set")) {
+					ssetprice = orderline.getPrice();
+					this.totalPrice = super.getTotal().subtract(ssetprice).multiply(0.9).add(ssetprice);
+				} else {
+					this.totalPrice = super.getTotal().multiply(0.9);
+				}
+			}
+		} else {
+			this.totalPrice = super.getTotal();
+		}
+		orderStatus = OrderStatus.PAID;
+		for (OrderLine orderLine : super.getOrderLines()) {
+			sumProducts += orderLine.getQuantity().getAmount().intValue();
+			incomingOrderLines.add(new OrderLineEntity(orderLine, this.orderNumber));
+		}
+	}
 
 	public List<OrderLineEntity> getIncomingOrderLines() {
 		return incomingOrderLines;
@@ -296,7 +326,7 @@ public class OrderEntity extends Order {
 
 	@Override
 	public MonetaryAmount getTotal() {
-		return super.getTotal().add(bias);
+		return super.getTotal();
 	}
 
 	/**
