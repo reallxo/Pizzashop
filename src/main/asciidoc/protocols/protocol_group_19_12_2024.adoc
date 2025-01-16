@@ -1,20 +1,19 @@
 = Protokoll Gruppe 30
 
-Treffen am 18.12.2024
+Treffen am 19.12.2024
 
 Ort:      online
-Beginn:   13:00
-Ende:     13:30
+Beginn:   21:00
+Ende:     21:30
 
 __Schriftführer:__ Marius Tranitz
 
 *Nächstes Treffen:* +
-19.12.2024, 21 Uhr, online
+07.01.2025, 19 Uhr, online
 
 __Teilnehmer:__
 //Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
 
-- Simon Minch (Tutor/Kunde)
 - Sergey Kreis (Scrum Master)
 - Clemens Böse
 - Khanh Nam Ha
@@ -25,7 +24,8 @@ __Teilnehmer:__
 - Oliver Fritz
 
 == Bemerkungen
-- jede Gruppe hat wieder ihre Änderungen und Fortschritte vorgestellt
+- letzte Schritte zur Abgabe an die andere Gruppe
+- kleinere Besprechungen und Upload
 - Deadline ist bis Freitag
 - alles soll in eine ZIP-Datei, das Pflichtenheft als PDF, Anwendung als JAR (vorher testen), Textdatei mit Passwörtern, Hinweisen, unfertigen Muss-Kriterien usw.
 - Crosstesting Report: Gruppe 13 ersetzen, gesammelt alle Kritikpunkte uä. eintragen, danach in den Datashare Ordner laden, bis Ende der Ferien
@@ -43,7 +43,7 @@ __Teilnehmer:__
 
 
 == Aktueller Stand
-Wir arbeiten auf die provisorische Fertigstellung für den Gruppenaustausch hin. Bis Ende der Woche soll alles fertig sein, vieles ist bereits fertig.
+Projekt ist praktisch bereit an die andere Gruppe weitergegeben zu werden, letzter Feinschliff und dann pünktliche Abgabe.
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
