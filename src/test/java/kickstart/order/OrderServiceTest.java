@@ -6,6 +6,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.order.Cart;
+import org.salespointframework.order.CartItem;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Metric;
 import org.salespointframework.useraccount.UserAccount;
@@ -33,21 +34,30 @@ class OrderServiceTest {
     	DisplayItem displayItem3 = new DisplayItem("Fanta", "AltstadtFanta", Metric.UNIT, "path/to/image");
 		Cart cart = new Cart();
 
+		ArrayList<CartItem> cartItems = new ArrayList<>();
 		UserAccount.UserAccountIdentifier userId = UserAccount.UserAccountIdentifier.of("testUser");
 
 		cart.addOrUpdateItem(displayItem1, 1);
 		cart.addOrUpdateItem(displayItem2, 2);
+		for (CartItem cartItem : cart) {
+			cartItems.add(cartItem);
+		}
 		testOrder1 = new OrderEntity(userId, Cash.CASH, 1, false, Customer.Location.ALTSTADT);
 		cart.addItemsTo(testOrder1);
 		cart.clear();
 		orderService.addOrder(testOrder1);
-		testOrder1.pay();
+		testOrder1.pay(cartItems);
 
+
+		cartItems.clear();
 		cart.addOrUpdateItem(displayItem3, 1);
+		for (CartItem cartItem : cart) {
+			cartItems.add(cartItem);
+		}
 		testOrder2 = new OrderEntity(userId, Cash.CASH, 2, true, Customer.Location.ALTSTADT);
 		cart.addItemsTo(testOrder2);
 		cart.clear();
-		testOrder2.pay();
+		testOrder2.pay(cartItems);
 
 		testOrderLine1 = testOrder1.getIncomingOrderLines().getFirst();
 		testOrderLine2 = testOrder1.getIncomingOrderLines().getLast();
