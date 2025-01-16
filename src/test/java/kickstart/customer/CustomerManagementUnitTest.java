@@ -13,11 +13,7 @@ import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.data.util.Streamable;
 
-import kickstart.customer.Customer;
 import kickstart.customer.Customer.CustomerIdentifier;
-import kickstart.customer.CustomerManagement;
-import kickstart.customer.CustomerRepository;
-import kickstart.customer.RegistrationForm;
 
 import java.util.Optional;
 
