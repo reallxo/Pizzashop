@@ -62,7 +62,7 @@ public class ManagementController {
 		model.addAttribute("revenueLastWeek", orderService.getRevenueLastWeek(location));
 		model.addAttribute("revenueThisWeek", orderService.getRevenueThisWeek(location));
 		model.addAttribute("overloadCount", ovenManager.getOverloadCount(location.toString()));
-		return "management";
+		return "redirect:/management?sortBy=" + sortBy + "&filterType=" + filterType;
 	}
 
 	@PostMapping("/management/promote")
@@ -109,7 +109,7 @@ public class ManagementController {
 		if (location == null) {
 			customerManagement.getCurrentSession().setRedirect("redirect:management");
 			redirectAttrs.addAttribute("selectLocation", true);
-			return "redirect:/";
+			return "redirect:";
 		}
 		ovenManager.addOven(location.toString());
 		return "redirect:/management?sortBy=" + sortBy + "&filterType=" + filterType;
