@@ -168,7 +168,7 @@ image::./models/design/Entwurfsklasse_Catalog.jpg[title="Entwurfsklassendiagramm
 
 Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Order Packages:
 
-image::./models/design/Entwurf_Order.png[title="Entwurfsklassendiagramm für Package Order"]
+image::./models/design/Entwurfsklasse_Order.png[title="Entwurfsklassendiagramm für Package Order"]
 
 ==== Management
 
