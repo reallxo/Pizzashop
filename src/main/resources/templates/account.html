@@ -29,14 +29,16 @@
 
       <h3 th:text="#{myaccount.phone}">Telefon</h3>
       <span th:text="${customer_phone}"></span><br>
-
+      <div style="height: 10px;"></div>
+      <div class="container-buttons">
       <a th:if="${order}"
-        class="item"
+        class="small-button"
         href="checkout.html"
         th:href="@{/checkout}"
         th:text="#{myaccount.checkout}"
       >Aktuelle Bestellung</a
       >
+      </div>
       <div>
         <br>
       </div>
