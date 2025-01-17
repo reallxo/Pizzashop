@@ -123,8 +123,10 @@ public class OrderController {
 		orderService.moveAndFinalize(orderNumber, orderType);
 		return "redirect:/ready_orders";
 	}
+
 	/**
-	 * Updates the status of a specific order to "in delivery" and redirects to the ready orders page
+	 * Updates the status of a specific order to "in delivery" and redirects to the
+	 * ready orders page
 	 *
 	 * @param orderNumber The number identifying the order to be updated
 	 */
@@ -197,6 +199,12 @@ public class OrderController {
 		return "orderhistory";
 	}
 
+	/**
+	 * This post mapping is called when a customer returns a cutlery set
+	 * they borrowed. This method then adds an offset to the corresponding
+	 * orders monetary value in order to account for the returned
+	 * cauton.
+	 */
 	@PostMapping("/returnborrowedset")
 	public String returnBorrowedSet(@RequestParam("order") OrderEntity order) {
 		orderService.completedOrders.forEach(foundOrder -> {

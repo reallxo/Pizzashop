@@ -28,11 +28,12 @@ public abstract class CatalogItem extends Product {
      */
     protected @NonNull Metric _metric;
 
-	/**
-	 * This stores the name displayed on the catalog,
-	 * this hides the actual name from {@link Product}, this also references the specific branch shop.
-	 */
-	protected @NonNull String displayName;
+    /**
+     * This stores the name displayed on the catalog,
+     * this hides the actual name from {@link Product}, this also references the
+     * specific branch shop.
+     */
+    protected @NonNull String displayName;
 
     @SuppressWarnings({ "deprecation" })
     public CatalogItem() {
@@ -48,7 +49,7 @@ public abstract class CatalogItem extends Product {
      */
     public CatalogItem(@NotNull String displayName, String name, MonetaryAmount price, Metric metric) {
         super(name, price, metric);
-		this.displayName = displayName;
+        this.displayName = displayName;
         this._metric = metric;
     }
 
@@ -83,7 +84,11 @@ public abstract class CatalogItem extends Product {
      */
     abstract public Map<CatalogItem, Quantity> getIngredients();
 
-	public String getDisplayName() {
-		return displayName;
-	}
+    /**
+     * Returns the display name of this {@link CatalogItem}.
+     * This name should be displayed in the frontend.
+     */
+    public String getDisplayName() {
+        return displayName;
+    }
 }
