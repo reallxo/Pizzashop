@@ -20,7 +20,7 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 |11  |…   |…    |405    |…    |…    |150    |300    |150    |75    
 |12  |…   |…    |155    |…    |…    |180    |180    |240    |250  
 |Gesamt  |…   |…    |3030    |…    |…    |2020    |2790    |2400    |1695    
-|Schnitt pro Woche  |…   |…    |253    |…    |…    |168    |233    |240    |141   
+|Schnitt pro Woche  |…   |…    |300    |…    |…    |168    |233    |240    |141   
 |===
 
 Bitte tragen Sie am Ende des Praktikums noch folgende weitere Werte ein:

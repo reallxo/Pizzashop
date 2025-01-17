@@ -140,7 +140,6 @@ public class CustomerController {
 
 		order = lastMatchingOrder != null && !lastMatchingOrder.getCurrentOrderStatus().equals(OrderStatus.CANCELLED);
 
-
 		model.addAttribute("order", order);
 		model.addAttribute("customer_firstname", customer.getUserAccount().getFirstname());
 		model.addAttribute("customer_lastname", customer.getUserAccount().getLastname());

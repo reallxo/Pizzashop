@@ -146,11 +146,11 @@ image::./models/analysis/context-and-top-level/top_level_arch.jpg[title="Top-Lev
 
 === Entwurfsklassendiagramme der einzelnen Packages
 
-==== Account
+==== Customer
 
-Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Account Packages:
+Folgendes Diagramm zeigt die das Entwurfsklassendiagramm des Customer Packages:
 
-image::./models/design/Entwurfsklasse_Account.jpg[title="Entwurfsklassendiagramm für Package Account"]
+image::./models/design/Entwurfsklasse_Customer.jpg[title="Entwurfsklassendiagramm für Package Customer"]
 
 ==== Inventory
 
