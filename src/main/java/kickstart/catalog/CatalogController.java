@@ -39,7 +39,13 @@ public class CatalogController {
                 customerManagement.getCurrentSession().getLocation().toString())), 1);
         customPizza.setBias(Money.of(5, EURO));
         customPizza.addCategory("customPizza");
-        customPizza.setName("Pizza " + customPizza.getId().toString().substring(0, 5));
+        customPizza.setName("Pizza " + customPizza.getId().toString());
+
+        // Add the created custom pizza to the catalog,
+        // so we can display its name in the frontend
+        // There might be a problem, where there
+        // is a duplicate name but probably wont happen an
+        catalog.save(customPizza);
 
         return customPizza;
     }

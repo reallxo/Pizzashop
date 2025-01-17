@@ -112,7 +112,11 @@ public class CartController {
 	 *             updated
 	 */
 	@PostMapping("/add")
-	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart, RedirectAttributes redirectAttr) {
+	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart,
+			RedirectAttributes redirectAttr) {
+		if (customerManagement.getCurrentSession().getCustomer() == null) {
+			return "redirect:login";
+		}
 		cart.addOrUpdateItem(item, Quantity.of(1));
 		return "redirect:/catalog";
 	}
@@ -134,16 +138,20 @@ public class CartController {
 
 	/**
 	 * Updates the delivery option for the current {@link Cart}
-	 * Recalculates the total price based on the selected delivery option and applies a discount if applicable
-	 * Adds the updated total price and the delivery option to the redirect attributes
+	 * Recalculates the total price based on the selected delivery option and
+	 * applies a discount if applicable
+	 * Adds the updated total price and the delivery option to the redirect
+	 * attributes
 	 *
-	 * @param deliveryOption       The selected delivery option.
-	 * @param redirectAttributes   Flash attributes to carry data to the redirected view
-	 * @param cart                 The current {@link Cart} containing items and prices
+	 * @param deliveryOption     The selected delivery option.
+	 * @param redirectAttributes Flash attributes to carry data to the redirected
+	 *                           view
+	 * @param cart               The current {@link Cart} containing items and
+	 *                           prices
 	 */
 	@PostMapping("/updateDeliveryOption")
 	public String updateDeliveryOption(
-			@RequestParam("deliveryOption") String deliveryOption,   RedirectAttributes redirectAttributes,
+			@RequestParam("deliveryOption") String deliveryOption, RedirectAttributes redirectAttributes,
 			Model model, @ModelAttribute Cart cart) {
 
 		MonetaryAmount ssetprice;
@@ -151,7 +159,8 @@ public class CartController {
 		for (CartItem item : cart) {
 			if (item.getProductName().contains("Set")) {
 				ssetprice = item.getPrice();
-				redirectAttributes.addFlashAttribute("totalprice", cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
+				redirectAttributes.addFlashAttribute("totalprice",
+						cart.getPrice().subtract(ssetprice).multiply(0.9).add(ssetprice));
 			} else {
 				redirectAttributes.addFlashAttribute("totalprice", cart.getPrice().multiply(0.9));
 			}
@@ -232,6 +241,7 @@ public class CartController {
 		model.addAttribute("useraccount", customerManagement.getCurrentSession().getCustomer().getUserAccount());
 		model.addAttribute("orderStatus", orderstatus);
 		model.addAttribute("orderStatusIsPaid", orderstatus == OrderStatus.PAID);
+		model.addAttribute("catalog", catalog);
 		return "checkout";
 	}
 
@@ -323,7 +333,6 @@ public class CartController {
 				}
 			}
 		}
-
 
 		if (cart.getPrice().isGreaterThanOrEqualTo(Money.of(30, EURO)) && gratis) {
 			model.addAttribute("gratis", true);
