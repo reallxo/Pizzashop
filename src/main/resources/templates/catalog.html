@@ -16,13 +16,14 @@
             <div style="text-align: center;">
               <h2 th:if="${param.cartEmpty}" th:text="#{catalog.cartempty}" style="text-align: center; margin-bottom: 60px; color: red;">Warenkorb leer!</h2>
               <h2 th:if="${param.addSetFirst}" th:text="#{catalog.addsetfirst}" style="text-align: center; margin-bottom: 60px; color: red;">Nicht Set zuerst hinzufügen</h2>
-              <h2>Nicht zufrieden mit unserer Auswahl? Ganz einfach eine eigene Pizza erstellen!</h2>
+              <h2 th:text="#{catalog.customPizzatext1}">Nicht zufrieden mit unserer Auswahl? Ganz einfach eine eigene Pizza erstellen!</h2>
               <div style="margin-top: 20px;">
               <a
           style="font-size: 20px;"
           class="small-button"
           href="custompizza.html"
           th:href="@{/custompizza}"
+          th:text="#{catalog.customPizzatext2}"
           >Eigene Pizza erstellen</a
         ></div>
             </div>>

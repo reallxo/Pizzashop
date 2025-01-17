@@ -12,7 +12,9 @@
         <div class="order-table-container">
           <div class="order-table-container">
             <div style="text-align: center">
-              <h2>Bestellungen mit offener Garnitur</h2>
+              <h2 th:text="#{orders.opencutlery}">
+                Bestellungen mit offener Garnitur
+              </h2>
             </div>
             <table class="styled-table">
               <thead>
@@ -65,7 +67,9 @@
             </table>
 
             <div style="text-align: center">
-              <h2>Abgeschlossene Bestellungen</h2>
+              <h2 th:text="#{orders.donecutlery}">
+                Abgeschlossene Bestellungen
+              </h2>
             </div>
             <table class="styled-table">
               <thead>
