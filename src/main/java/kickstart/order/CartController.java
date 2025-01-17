@@ -265,6 +265,9 @@ public class CartController {
 	public String processCheckout(@ModelAttribute Cart cart, @LoggedIn UserAccount userAccount,
 			@RequestParam("deliveryOption") String deliveryOption, RedirectAttributes redirectAttrs) {
 		// Check if inventory has enough ingredients
+		if(redirectAttrs.getFlashAttributes().containsKey("inventoryMsg")){
+			redirectAttrs.addFlashAttribute("inventoryMsg");
+		}
 		for (Iterator<CartItem> cartIter = cart.iterator(); cartIter.hasNext();) {
 			CartItem cartItem = cartIter.next();
 			CatalogItem catalogItem = (CatalogItem) cartItem.getProduct();
@@ -275,6 +278,7 @@ public class CartController {
 						.isGreaterThanOrEqualTo(ingredientAmount)) {
 					// not enough ingredients
 					// does nothing silently
+					redirectAttrs.addFlashAttribute("inventoryMsg", true);
 					return "redirect:cart";
 				}
 				// this might cause the ingredients to be partially decreased when

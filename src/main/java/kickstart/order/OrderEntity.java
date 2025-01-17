@@ -115,6 +115,11 @@ public class OrderEntity extends Order {
 		this.location = null;
 	}
 
+	/**
+	 * This method changes the OrderStatus state, copies the values of the cart items
+	 * and calculates the discount for choosing to pick it up.
+	 * @param cartItems {@link CartItem} that contain required information for orderLines
+	 */
 	public void pay(List<CartItem> cartItems) {
 		if (super.getOrderLines().isEmpty()) {
 			return;

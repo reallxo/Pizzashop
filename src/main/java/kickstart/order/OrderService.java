@@ -212,6 +212,10 @@ public class OrderService {
 		return null;
 	}
 
+	/**
+	 * @param id of {@link OrderEntity}
+	 * @return either matching {@link OrderEntity} or null
+	 */
 	public OrderEntity findCompletedOrder(String id) {
 		for (OrderEntity order : completedOrders) {
 			if (order.getUserAccountIdentifier().toString().equals(id)) {
