@@ -16,6 +16,7 @@ import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.ui.Model;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap;
@@ -45,17 +46,17 @@ class CartControllerTest {
 
     @Test
     void testAddToCart_ValidItem() {
-		CatalogItem item = mock(CatalogItem.class);
-		when(item.getDisplayName()).thenReturn("Test Item");
+        CatalogItem item = mock(CatalogItem.class);
+        when(item.getDisplayName()).thenReturn("Test Item");
 
-		Cart cart = mock(Cart.class);
-		when(cart.isEmpty()).thenReturn(false);
+        Cart cart = mock(Cart.class);
+        when(cart.isEmpty()).thenReturn(false);
 
-		String view = cartController.addToCart(item, cart, null);
+        String view = cartController.addToCart(item, cart, null);
 
-		assertEquals("redirect:/catalog", view);
-		verify(cart).addOrUpdateItem(eq(item), any());
-	}
+        assertEquals("redirect:/catalog", view);
+        verify(cart).addOrUpdateItem(eq(item), any());
+    }
 
     @Test
     void testShowCart_EmptyCart() {

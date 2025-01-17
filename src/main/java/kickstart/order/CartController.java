@@ -114,7 +114,7 @@ public class CartController {
 	@PostMapping("/add")
 	public String addToCart(@RequestParam("item") CatalogItem item, @ModelAttribute Cart cart,
 			RedirectAttributes redirectAttr) {
-		if (customerManagement.getCurrentSession().getCustomer() == null) {
+		if (customerManagement != null && customerManagement.getCurrentSession().getCustomer() == null) {
 			return "redirect:login";
 		}
 		cart.addOrUpdateItem(item, Quantity.of(1));
