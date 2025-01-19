@@ -5,8 +5,10 @@
 
 **Von:**
 Max Schlesinger
+
 **Gruppe:**
 30
+
 == Was habe ich gelernt 
 - arbeiten in einer Gruppe an einem gemeinsamen Projekt
 - arbeiten mit Github
