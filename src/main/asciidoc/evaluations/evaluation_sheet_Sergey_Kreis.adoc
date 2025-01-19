@@ -1,0 +1,40 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von:** Sergey Kreis
+
+**Gruppe:** 30
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+// Ausführung der positiven und negativen Erfahrungen, die im Softwarepraktikum gesammelt wurden
+Gelernt: Java-Skills, Teamwork, Github-Erfahrung, Erfahrung im Umgang mit Frameworks, Scrummaster-Position einnehmen, Visual Paradigm Skills
+
+Nicht gelernt: Pair-Programming
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+// Kurze Beschreibung der Zusammenarbeit im Team. Was lief gut? Was war verbesserungswürdig? Was würden Sie das nächste Mal anders machen?
+Im Aspekt Zusammenarbeit im Team bin völlig zufrieden. Die Aufgabenverteilung lief stets gut & jeder hat sich meist das genommen, wovon er ausging, dass er es umsetzen kann. Selbst wenn Kleinigkeiten gefehlt haben, wurden diese direkt bei Nachfrage innerhalb kurzer Zeit erledigt.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+// Einschätzung der Arbeit mit den bereitgestellten und zusätzlich genutzten Frameworks. Was War gut? Was war verbesserungswürdig?
+Die Arbeit mit den bereitgestellten Frameworks war angenehm. Ab & zu musste man sich eben mal in der Dokumentation einlesen, doch dies dauerte meist nicht lange & man kam schon sehr gut voran.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+// Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
+All in all bin ich ziemlich zufrieden mit dem Projekt. Ich denke, auch wenn es ab & zu ziemlich stressig wurde, dass gerade solche Situationen einen prägen. Teilweise saß man dann eben stundenlang in Visual Paradigm oder in der IDE einfach, doch irgendwie hatte das auch einfach etwas, wenn man eine Deadline hatte & gewisse Features bis dahin umsetzen musste.
+
+Die Mindestfeature-Anzahl für den Prototypen empfand ich als etwas merkwürdig. 12 Feature bzw. große Funktionalitäten sorgten meist dafür, dass die meisten Gruppen bereits zur Prototyp-Vorstellung im grundegenommen fertig waren & kurz daraufhin stagnierte die Motivation im Projekt & es wurde etwas träge. Ich denke, dass man an dieser Zahl etwas schrauben könnte.
+
+Was ich gar nicht verstehe, ist dass permanent die Rede vom Pair-Programming ist, was großteils kaum gemacht wurde, weil das den Entwicklungsprozess einfach nur verlangsamt.
+
+== Feedback für den Tutor
+// Fühlten Sie sich durch den vom Lehrstuhl bereitgestellten Tutor gut betreut? Was war positiv? Was war verbesserungswürdig?
+Mit dem Tutor denke ich, dass wir ziemlich viel Glück hatten. Unser Tutor war ziemlich gelassen, sehr gut erreichbar per Mail, kam uns oft in stressigen Situationen entgegen & sorgte dafür, dass wir Fortschritte machten ohne das Ganze viel zu ernst zu nehmen & wie ein Bootcamp darzustellen. Auch das Drüberschauen über die Website kurz vor Deadline hat uns echt weitergeholfen & auch da war er Tutor stets erreichbar.
+
+Ganz selten wurde eine Info etwas spontan gedroppt, aber meist waren wir bereit & setzten bspw. gefragte Features oder Dokumente problemlos um.
+
+== Sonstiges und Anmerkungen
+// Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?
+/
