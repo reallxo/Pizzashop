@@ -1,0 +1,31 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2024/25
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von: Clemens Böse**
+
+**Gruppe: 30**
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+Gezieltes Arbeiten an bestimmten Features mithilfe des Pair-Programming, weitgehender Umgang mit den verwendeten Frameworks, projektbezogene Gruppenarbeit in einer realistischen Gesamtsituation
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+Am Anfang war das Pair-Programming noch stockend und uneffektiv, mit der Zeit allerdings bessere Umsetzung der einzelnen Pairs. Aufteilung der Zuständigkeiten und Plannung zum Umfang des Sprint-Ziele erst mit Zeit realistisch, anfangs noch zu ungeplant. Nächstes Mal mehr Zeit in der genauen Einschätzung des Umfangs einzelner Packages
+// Kurze Beschreibung der Zusammenarbeit im Team. Was lief gut? Was war verbesserungswürdig? Was würden Sie das nächste Mal anders machen?
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+Frameworks auf den ersten Blick verwirrend und nicht richtig einfach anwendbar, mit der Zeit allerdings sehr intuitiv einsetz- und erweiterbar. SalesPoint als projektbezogene Umsetzung des "Online Shop" Umfelds zwar nicht komplett einsetzbar, aber eine solide Grundlage
+// Einschätzung der Arbeit mit den bereitgestellten und zusätzlich genutzten Frameworks. Was War gut? Was war verbesserungswürdig?
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+Weniger Zeitstress in der Plannungsphase, gegen Ende des Projekts sehr wenig Aufgabenumfang, dafür Zeitaufwand in den ersten Wochen des Projekts zu hoch für alle Mitglieder des Projekts. Vorallem durch die Anforderung aller "Hauptfunktionalitäten" zur Zwischenpräsentation
+// Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
+
+== Feedback für den Tutor
+Herr Minch hat uns äußerst gut betreut, ging in den Meetings immer gut auf unsere Fragen ein und weißte uns auch meistens frühzeitig auf unsere Defizite hin. Vorallem positiv war seine durchgehende schnelle Erreichbarkeit auch außerhalb der Meetingszeiten sogar am Wochenende
+// Fühlten Sie sich durch den vom Lehrstuhl bereitgestellten Tutor gut betreut? Was war positiv? Was war verbesserungswürdig?
+
+== Sonstiges und Anmerkungen
+Keine
+// Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?
