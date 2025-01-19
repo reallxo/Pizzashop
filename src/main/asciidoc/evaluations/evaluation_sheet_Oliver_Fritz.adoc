@@ -1,0 +1,38 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von:** Oliver Fritz
+
+**Gruppe:** 30
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+// Ausführung der positiven und negativen Erfahrungen, die im Softwarepraktikum gesammelt wurden
+Gelernt: Teamwork, Java-Skills, Entwurf von komplexeren Softwaresystemen, Testen von Code, Arbeiten mit und erweitern von Frameworks
+
+Nicht gelernt: Pair-Programming
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+// Kurze Beschreibung der Zusammenarbeit im Team. Was lief gut? Was war verbesserungswürdig? Was würden Sie das nächste Mal anders machen?
+Generell fand ich die Zusammenarbeit im Team ziemlich gut, was hauptsächlich daran lag, dass ich gute Teammitglieder hatte, die ihre Aufgaben erfüllt haben. Ich könnte mir aber auch vorstellen, dass man sehr viel Unglück bei diesen Punkt haben könnte und viele Leute ins Team bekommt, die nichts tun. Ich habe jedenfalls gelernt, wie ich mich mit meinen Teamkameraden über softwaretechnische Probleme gut und effizient austausche und wie man ein großes Problem unterteilt, sodass man es in der vorgegebenen Zeit schafft. Ich denke dass Pair-Programming eine nette Idee ist, die aber ziemlich schwer ist wirklich umzusetzen, einfach aus dem Fakt, da sonst alles viel zu lange dauern würde.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+// Einschätzung der Arbeit mit den bereitgestellten und zusätzlich genutzten Frameworks. Was War gut? Was war verbesserungswürdig?
+Ich persönlich hatte eigentlich keine großartigen Probleme mit Salespoint, Spring, etc. Am Anfang ist es logischerweise immer schwer erstmals durchzublicken, aber ich denke dass die 2 Beispielprojekte am Anfang einen die Libraries eigentlich gut beigebracht haben. Nichtsdestotrotz finde ich die Dokumentation von Salespoint ziemlich unübersichtlich an vielen Stellen - es fehlen Code Beispiele und generell ist die Doku schlecht sortiert für jemanden der einfach nur ein einzelnes Problem schnell lösen möchte. Ich fand es effizienter einfach in meiner IDE die Javadocs von verschiedenen Methoden zu überfliegen, bis ich etwas brauchbares gefunden habe.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+// Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
+Generell würde ich die Zeitplanung des Projekts überarbeiten – es gab Zeiten wie der Analyseteil oder das Programmieren des Prototyps, zu welchen man gefühlt 6 Stunden täglich am Projekt saß und dann gab es teilweise Wochen in der OOP Phase wo man gar nichts gemacht hat. Ich würde vielleicht generell für die Analysephase eine extra Woche Zeit geben und möglicher Weise den Prototyp komplett raus nehmen, da zumindest von den Kommilitonen mit denen ich geredet habe, jeder seinen Prototyp übernommen hatte, vor allem das Backend.
+
+Weiterhin fand ich, dass die Unterteilung der Programms in Packages an sich eine sehr gute Idee ist, aber die strikte Vorgabe von 2 Personen pro Package nicht wirklich in der Realität funktioniert. Zum Beispiel hatten wir ein Package „Management“ was so stark von anderen Packages abhängig war, dass es für die Leute die es bearbeiten haben ziemlich schwer war irgendwas zu coden (zu der Zeit des Prototyps) und vor allem auf die 2-3 Funktionalitäten zu kommen. Man könnte jetzt argumentieren, dass unsere Planung das „Management“ Package zu machen schlecht war, aber es ist sehr schwer zur Analysephase sich sinnvolle Packages auszudenken, weil man ab dem Punkt die Softwarearchitektur und die Stellen die viel/wenig Zeit brauchen kaum einschätzen kann. Ich würde vielleicht die Packages im Nachhinein veränderbar machen bzw. es auch zulassen, dass weniger Packages existieren.
+
+Auch finde ich die 2-3 Funktionalitäten Vorgabe pro Package ein schlechtes Ziel. Zum Beispiel, habe ich mich um den Katalog gekümmert, wobei wir eine Art Composite-Pattern implementiert haben, was verschiedene Items im Katalog auf weniger Grundzutaten im Inventar abbildet (eg. 1 Salami-Pizza (Katalog) → 1x Teig, 1x Salami, 1x Käse (Inventar)). Das ganze hat dazu geführt, dass ich während des Prototyps mehr oder weniger die ganze Zeit daran beschäftigt war, das Backend zu implementieren und kaum sinnvolle Funktionalitäten gefunden habe. Ich denke hierfür sollte man sich einfach eine andere Metrik ausdenken Projektfortschritt zu messen.
+
+== Feedback für den Tutor
+// Fühlten Sie sich durch den vom Lehrstuhl bereitgestellten Tutor gut betreut? Was war positiv? Was war verbesserungswürdig?
+Ich fand unser Tutor hat einen guten Job grundsätzlich gemacht. Wir haben alle Informationen bekommen und Hilfe/Klarstellungen wenn wir sie brauchten. Sonst scheint mir das Projekt generell mehr wie eine persönliche bzw. Teamaufgabe.
+
+== Sonstiges und Anmerkungen
+// Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?
+/
