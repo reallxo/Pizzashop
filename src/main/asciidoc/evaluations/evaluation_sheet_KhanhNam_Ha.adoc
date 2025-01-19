@@ -23,7 +23,7 @@
 
 == Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
 - lange Einlesezeit in die Frameworks (Spring, SalesPoint, Thymeleaf)
-- gute Dokumentationen und viele Ressourcen (außer SalesPoint)
+- gute Dokumentationen und viele Ressourcen (SalesPoint wenig Ressourcen aber Dokumentation reicht)
 - wichtig für das Projekt 
 
 == Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
