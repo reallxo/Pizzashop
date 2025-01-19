@@ -1,0 +1,27 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von: Louis Jörg Großholz**
+**Gruppe:30**
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+Gelerntes: Java ausführlicher, Teamwork im größeren Umfang, zum ersten Mal HTML und CSS, arbeiten mit frameworks in Java
+
+Nicht gelernt: Pair-Programming
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+Anfangs mussten wir uns erstmal als Team etwas kennenlernen bevor wir richtig zusammen arbeiten konnten. Ab dann konnten wir uns aufeinander verlassen, dass wenn Leuten Aufträgen gegeben worden sie diese problemlos erfüllen konnten oder im Notfall nach Hilfe gefragt haben. Umso länger das Projekt lief umso besser war das Teamwork imo.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+Sehr praktisch und unabdingbar für größere Projekte. Auch ohne Salespoint wäre das Projekt wahrscheinlich nur schwer umsetzbar neben dem Studium.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+Kein Java.
+
+== Feedback für den Tutor
+Simon ist super, hoffe er macht auch in den nächsten Jahren den Tutor.
+
+== Sonstiges und Anmerkungen
+Nix.
