@@ -1,0 +1,39 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von: Maximilian Bär**
+
+
+**Gruppe: 30**
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+Ich war schon zuvor aufgrund von freizeitlichem Interesse an Programmierung beschäftigt mit Java-Programmierung und zusätzlich hat das Modul Softwaretechnologie diese Kenntnisse beschäftigt.
+Allerdings waren die Bibliotheken Springboot und Salespoint Neuland für mich.
+Oberflächliche Git Kenntnisse besaß ich zuvor, aber nicht im Umfang vom Verwenden von Issues, Merges und Feature-Branches.
+Es ist mein (ausgenommen vom Robolab Praktikum) erstes Softwareprojekt, bei dem das Team so groß und die Anwendung vergleichsweise umfangreich war.
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+Es war eine Herausforderung, die Aufgabenaufteilung angemessen an den jeweiligen Kenntnisstand meiner Teamkameraden aufzuteilen.
+Auch regelmäßige und spontane Meetings zu machen, bei denen jeder Beteiligte Zeit hatte, war schwierig.
+Sonst verlief das Projekt weitgehend reibungslos und das dank einiger sehr fleißigen Mates, die sich freiwillig und ohne Aufforderung einem Problem oder Bug gewidmet haben.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+SpringBoot hat im Videoshop ersteinmal ungewohnt gewirkt. Thymesleaf, Dependency Injections und das MVC Pattern waren anfangs schwer nachvollziehbar aber nach Videoshop war ich gut eingearbeitet.
+Salespoint hat uns viele Probleme bereitet. Da ich größtenteils an Order beteiligt war, kann ich nur darüber berichten. Die OrderLine Klasse und Order Klasse waren in ihren Funktionalitäten eingeschränkt und schwer erweiterbar, weswegen ich die OrderLine Klasse komplett neu programmieren musste, da der Konstruktor von OrderLine package-private war. 
+Für ein Projekt im Umfang von Videoshop ist Salespoint ideal, aber sobald man zu bereits bestehenden Klassen die Funktionalitäten erweitern will, wurde es echt unangenehm und der Code wurde gerade gegen Ende hin dirty.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+Auch wenn es laut Prof. Aßmann finanzielle Probleme waren und es sich vermutlich nicht anders lösen ließ, finde ich eine Gruppengröße von 8 zu groß und die Aufgabenteilung selbst und das Pairprogramming selbst war leider eine Verkomplizierung in der Planung, auf die ich lieber verzichtet hätte.
+In mehreren Fällen hätte die Verwendung von JavaScript Problemlösungen vereinfacht. Man könnte es in geringem Umfang erlauben und große Bibliotheken wie React oder Angular dafür verbieten.
+
+== Feedback für den Tutor
+Simon Minch war ein sehr angenehmer Tutor, der unsere Aufgabenstellungen verständlich vermittelt hat und unsere Rückfragen gut erwidert hat.
+Er war immer überpünktlich zu unseren Meetings anwesend und stand uns zu Fragen über seine Anforderungen und Features zur Verfügung.
+Als kleiner Verbesserungstipp würde ich anmerken, dass wir uns gegen Ende regelmäßiger und etwas weniger oberflächlich es Feedback zu unserer Seite gewünscht hätten.
+Allerdings hat das für uns keine weitere Konsequenzen gehabt.
+
+== Sonstiges und Anmerkungen
+Ich finde es sehr gut, dass gerade unerfahrene von uns sich im Laufe des Projekts enorm in ihren Programmierkenntnissen verbessert haben und gegen Ende deutlich mehr zum Fortschritt beitragen konnten.
+Videoshop war auch eine innovative Idee, an das Thema von Frontend- und Backendprogrammierung herangeführt zu werden.
