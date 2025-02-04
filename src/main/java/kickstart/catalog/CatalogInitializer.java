@@ -147,6 +147,82 @@ public class CatalogInitializer implements DataInitializer {
 				Metric.UNIT);
 		ing_neus_set.addCategory("NeustadtIngredient");
 
+		// Präsi
+		Ingredient ing_svs_champingons = new Ingredient("Champingons", "Ingredient:SuedvorstadtChampingons",
+				Money.of(2, EURO), Metric.KILOGRAM);
+		ing_svs_champingons.addCategory("SuedvorstadtIngredient");
+		ing_svs_champingons.addCategory("pizzaIngredient");
+
+		Ingredient ing_as_champingons = new Ingredient("Champingons", "Ingredient:AltstadtChampingons",
+				Money.of(2, EURO), Metric.KILOGRAM);
+		ing_as_champingons.addCategory("AltstadtIngredient");
+		ing_as_champingons.addCategory("pizzaIngredient");
+
+		Ingredient ing_neus_champingons = new Ingredient("Champingons", "Ingredient:NeustadtIngredientChampingons",
+				Money.of(2, EURO), Metric.KILOGRAM);
+		ing_neus_champingons.addCategory("NeustadtIngredient");
+		ing_neus_champingons.addCategory("pizzaIngredient");
+
+		Ingredient ing_svs_ananas = new Ingredient("Ananas", "Ingredient:SuedvorstadtAnanas", Money.of(2, EURO),
+				Metric.KILOGRAM);
+		ing_svs_ananas.addCategory("SuedvorstadtIngredient");
+		ing_svs_ananas.addCategory("pizzaIngredient");
+
+		Ingredient ing_as_ananas = new Ingredient("Ananas", "Ingredient:AltstadtAnanas", Money.of(2, EURO),
+				Metric.KILOGRAM);
+		ing_as_ananas.addCategory("AltstadtIngredient");
+		ing_as_ananas.addCategory("pizzaIngredient");
+
+		Ingredient ing_neus_ananas = new Ingredient("Ananas", "Ingredient:NeustadtIngredientAnanas", Money.of(2, EURO),
+				Metric.KILOGRAM);
+		ing_neus_ananas.addCategory("NeustadtIngredient");
+		ing_neus_ananas.addCategory("pizzaIngredient");
+
+		Ingredient ing_svs_peperoni = new Ingredient("Peperoni", "Ingredient:SuedvorstadtPeperoni", Money.of(2, EURO),
+				Metric.KILOGRAM);
+		ing_svs_peperoni.addCategory("SuedvorstadtIngredient");
+		ing_svs_peperoni.addCategory("pizzaIngredient");
+
+		Ingredient ing_neus_peperoni = new Ingredient("Peperoni", "Ingredient:AltstadtPeperoni", Money.of(2, EURO),
+				Metric.KILOGRAM);
+		ing_neus_peperoni.addCategory("AltstadtIngredient");
+		ing_neus_peperoni.addCategory("pizzaIngredient");
+
+		Ingredient ing_as_peperoni = new Ingredient("Peperoni", "Ingredient:NeustadtIngredientPeperoni",
+				Money.of(2, EURO), Metric.KILOGRAM);
+		ing_as_peperoni.addCategory("NeustadtIngredient");
+		ing_as_peperoni.addCategory("pizzaIngredient");
+
+		Ingredient ing_svs_tomaten = new Ingredient("Tomaten", "Ingredient:SuedvorstadtTomaten", Money.of(2, EURO),
+				Metric.KILOGRAM);
+		ing_svs_tomaten.addCategory("SuedvorstadtIngredient");
+		ing_svs_tomaten.addCategory("pizzaIngredient");
+
+		Ingredient ing_neus_tomaten = new Ingredient("Tomaten", "Ingredient:AltstadtTomaten", Money.of(2, EURO),
+				Metric.KILOGRAM);
+		ing_neus_tomaten.addCategory("AltstadtIngredient");
+		ing_neus_tomaten.addCategory("pizzaIngredient");
+
+		Ingredient ing_as_tomaten = new Ingredient("Tomaten", "Ingredient:NeustadtIngredientTomaten", Money.of(2, EURO),
+				Metric.KILOGRAM);
+		ing_as_tomaten.addCategory("NeustadtIngredient");
+		ing_as_tomaten.addCategory("pizzaIngredient");
+
+		Ingredient ing_svs_fischkopf = new Ingredient("Fischkopf", "Ingredient:SuedvorstadtFischkopf",
+				Money.of(5, EURO), Metric.KILOGRAM);
+		ing_svs_fischkopf.addCategory("SuedvorstadtIngredient");
+		ing_svs_fischkopf.addCategory("pizzaIngredient");
+
+		Ingredient ing_neus_fischkopf = new Ingredient("Fischkopf", "Ingredient:AltstadtFischkopf", Money.of(5, EURO),
+				Metric.KILOGRAM);
+		ing_neus_fischkopf.addCategory("AltstadtIngredient");
+		ing_neus_fischkopf.addCategory("pizzaIngredient");
+
+		Ingredient ing_as_fischkopf = new Ingredient("Fischkopf", "Ingredient:NeustadtIngredientFischkopf",
+				Money.of(5, EURO), Metric.KILOGRAM);
+		ing_as_fischkopf.addCategory("NeustadtIngredient");
+		ing_as_fischkopf.addCategory("pizzaIngredient");
+
 		catalog.save(ing_svs_salami);
 		catalog.save(ing_as_salami);
 		catalog.save(ing_neus_salami);
@@ -174,6 +250,21 @@ public class CatalogInitializer implements DataInitializer {
 		catalog.save(ing_svs_set);
 		catalog.save(ing_as_set);
 		catalog.save(ing_neus_set);
+		catalog.save(ing_svs_champingons);
+		catalog.save(ing_as_champingons);
+		catalog.save(ing_neus_champingons);
+		catalog.save(ing_svs_ananas);
+		catalog.save(ing_as_ananas);
+		catalog.save(ing_neus_ananas);
+		catalog.save(ing_svs_peperoni);
+		catalog.save(ing_as_peperoni);
+		catalog.save(ing_neus_peperoni);
+		catalog.save(ing_svs_tomaten);
+		catalog.save(ing_as_tomaten);
+		catalog.save(ing_neus_tomaten);
+		catalog.save(ing_svs_fischkopf);
+		catalog.save(ing_as_fischkopf);
+		catalog.save(ing_neus_fischkopf);
 
 		// --------------------------------------------------------------------
 		// Initialize DisplayItems for location and save them to catalog
@@ -248,7 +339,7 @@ public class CatalogInitializer implements DataInitializer {
 		svs_cola.addCategory("SuedvorstadtDrinks");
 
 		DisplayItem svs_gratiscola = new DisplayItem("Gratis Cola", "SuedvorstadtGratisCola", Metric.UNIT,
-			"/resources/assets/catalog/Cola.jpg");
+				"/resources/assets/catalog/Cola.jpg");
 		svs_gratiscola.addOrUpdateIngredient(ing_svs_cola, 1);
 		svs_gratiscola.setBias(ing_svs_cola.getPrice().negate());
 		svs_gratiscola.addCategory("SuedvorstadtGratisDrinks");
@@ -259,7 +350,7 @@ public class CatalogInitializer implements DataInitializer {
 		as_cola.addCategory("AltstadtDrinks");
 
 		DisplayItem as_gratiscola = new DisplayItem("Gratis Cola", "AltstadtGratisCola", Metric.UNIT,
-			"/resources/assets/catalog/Cola.jpg");
+				"/resources/assets/catalog/Cola.jpg");
 		as_gratiscola.addOrUpdateIngredient(ing_as_cola, 1);
 		as_gratiscola.setBias(ing_as_cola.getPrice().negate());
 		as_gratiscola.addCategory("AltstadtGratisDrinks");
@@ -270,7 +361,7 @@ public class CatalogInitializer implements DataInitializer {
 		neus_cola.addCategory("NeustadtDrinks");
 
 		DisplayItem neus_gratiscola = new DisplayItem("Gratis Cola", "NeustadtGratisCola", Metric.UNIT,
-			"/resources/assets/catalog/Cola.jpg");
+				"/resources/assets/catalog/Cola.jpg");
 		neus_gratiscola.addOrUpdateIngredient(ing_neus_cola, 1);
 		neus_gratiscola.setBias(ing_neus_cola.getPrice().negate());
 		neus_gratiscola.addCategory("NeustadtGratisDrinks");
@@ -281,7 +372,7 @@ public class CatalogInitializer implements DataInitializer {
 		svs_wasser.addCategory("SuedvorstadtDrinks");
 
 		DisplayItem svs_gratiswasser = new DisplayItem("Gratis Wasser", "SuedvorstadtGratisWasser", Metric.UNIT,
-			"/resources/assets/catalog/Wasser.jpg");
+				"/resources/assets/catalog/Wasser.jpg");
 		svs_gratiswasser.addOrUpdateIngredient(ing_svs_wasser, 1);
 		svs_gratiswasser.setBias(ing_svs_wasser.getPrice().negate());
 		svs_gratiswasser.addCategory("SuedvorstadtGratisDrinks");
@@ -292,7 +383,7 @@ public class CatalogInitializer implements DataInitializer {
 		as_wasser.addCategory("AltstadtDrinks");
 
 		DisplayItem as_gratiswasser = new DisplayItem("Gratis Wasser", "AltstadtGratisWasser", Metric.UNIT,
-			"/resources/assets/catalog/Wasser.jpg");
+				"/resources/assets/catalog/Wasser.jpg");
 		as_gratiswasser.addOrUpdateIngredient(ing_as_wasser, 1);
 		as_gratiswasser.setBias(ing_as_wasser.getPrice().negate());
 		as_gratiswasser.addCategory("AltstadtGratisDrinks");
@@ -303,7 +394,7 @@ public class CatalogInitializer implements DataInitializer {
 		neus_wasser.addCategory("NeustadtDrinks");
 
 		DisplayItem neus_gratiswasser = new DisplayItem("Gratis Wasser", "NeustadtGratisWasser", Metric.UNIT,
-			"/resources/assets/catalog/Wasser.jpg");
+				"/resources/assets/catalog/Wasser.jpg");
 		neus_gratiswasser.addOrUpdateIngredient(ing_neus_wasser, 1);
 		neus_gratiswasser.setBias(ing_neus_wasser.getPrice().negate());
 		neus_gratiswasser.addCategory("NeustadtGratisDrinks");
@@ -314,7 +405,7 @@ public class CatalogInitializer implements DataInitializer {
 		svs_fanta.addCategory("SuedvorstadtDrinks");
 
 		DisplayItem svs_gratisfanta = new DisplayItem("Gratis Fanta", "SuedvorstadtGratisFanta", Metric.UNIT,
-			"/resources/assets/catalog/Fanta.jpg");
+				"/resources/assets/catalog/Fanta.jpg");
 		svs_gratisfanta.addOrUpdateIngredient(ing_svs_fanta, 1);
 		svs_gratisfanta.setBias(ing_svs_fanta.getPrice().negate());
 		svs_gratisfanta.addCategory("SuedvorstadtGratisDrinks");
@@ -325,7 +416,7 @@ public class CatalogInitializer implements DataInitializer {
 		as_fanta.addCategory("AltstadtDrinks");
 
 		DisplayItem as_gratisfanta = new DisplayItem("Gratis Fanta", "AltstadtGratisFanta", Metric.UNIT,
-			"/resources/assets/catalog/Fanta.jpg");
+				"/resources/assets/catalog/Fanta.jpg");
 		as_gratisfanta.addOrUpdateIngredient(ing_as_fanta, 1);
 		as_gratisfanta.setBias(ing_as_fanta.getPrice().negate());
 		as_gratisfanta.addCategory("AltstadtGratisDrinks");
@@ -336,7 +427,7 @@ public class CatalogInitializer implements DataInitializer {
 		neus_fanta.addCategory("NeustadtDrinks");
 
 		DisplayItem neus_gratisfanta = new DisplayItem("Gratis Fanta", "NeustadtGratisFanta", Metric.UNIT,
-			"/resources/assets/catalog/Fanta.jpg");
+				"/resources/assets/catalog/Fanta.jpg");
 		neus_gratisfanta.addOrUpdateIngredient(ing_neus_fanta, 1);
 		neus_gratisfanta.setBias(ing_neus_fanta.getPrice().negate());
 		neus_gratisfanta.addCategory("NeustadtGratisDrinks");
