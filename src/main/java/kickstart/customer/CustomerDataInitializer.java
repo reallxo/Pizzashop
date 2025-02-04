@@ -40,22 +40,22 @@ class CustomerDataInitializer implements DataInitializer {
 		var password = "123";
 
 		List.of(
-				new RegistrationForm("max", "mustermann", "max@gmail.com", "01729190123", "Max-Mustermann-Straße 84",
+				new RegistrationForm("Max", "Mustermann", "max@gmail.com", "01729190123", "Max-Mustermann-Straße 84",
 						password,
 						password),
-				new RegistrationForm("tim", "testo", "tim@gmail.com", "01927452991", "Tim-Test-Straße 23", password,
+				new RegistrationForm("Tim", "Testo", "tim@gmail.com", "01927452991", "Tim-Test-Straße 23", password,
 						password))
 				.forEach(customerManagement::createCustomer);
 
 		// Boss erstellen
 		customerManagement
 				.createBoss(
-						new RegistrationForm("boss", "bossi", "boss@gmail.com", "0172-BOSS", "Bossmann-Straße 69",
+						new RegistrationForm("Rainer", "Winkler", "boss@gmail.com", "0172-BOSS", "Bossmann-Straße 169",
 								password, password));
 		// Staff erstellen
 		customerManagement
 				.createStaff(
-						new RegistrationForm("staff", "staffman", "staff@gmail.com", "0172-STAFF", "Staff-Straße 69",
+						new RegistrationForm("Mario", "Sack", "staff@gmail.com", "0172-STAFF", "Staff-Straße 169",
 								password, password));
 	}
 }

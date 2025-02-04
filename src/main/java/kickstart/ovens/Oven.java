@@ -40,7 +40,7 @@ public class Oven {
 	public boolean occupy(OrderLineEntity orderLine) {
 		if (status == Status.EMPTY) {
 			this.orderLine = orderLine;
-			remainingTime = 1;
+			remainingTime = 5;
 			status = Status.OCCUPIED;
 			return true;
 		}
